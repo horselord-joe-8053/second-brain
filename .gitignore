@@ -1,3 +1,6 @@
+# Repo agent config is versioned (do not add blanket .cursor/ or .agents/ ignores):
+#   .cursor/rules/, .cursor/skills/, .agents/skills/
+
 .env
 .env.local
 .env.*.local
