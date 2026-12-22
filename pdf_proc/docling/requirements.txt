@@ -1,0 +1,10 @@
+# Pinned for reproducible pdf_proc/docling runs (bump intentionally).
+docling>=2.50.0,<3
+# macOS x86_64 PyPI only ships torch 2.2.x for py3.12; arm64 may get 2.4+.
+torch>=2.2.2,<3
+torchvision>=0.19.0,<1; python_version>='3.13' or platform_machine!='x86_64'
+torchvision>=0.17.0,<1; platform_machine=='x86_64'
+# torch 2.2 wheels were built against NumPy 1.x; NumPy 2.x often SIGSEGVs at runtime.
+numpy>=1.26.0,<2
+# transformers 5.x treats torch<2.4 as unavailable on macOS; docling layout then crashes.
+transformers>=4.46.0,<5
