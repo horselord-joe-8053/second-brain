@@ -57,7 +57,7 @@ def _parse_simple_yaml(text: str) -> dict[str, Any]:
         val = rest.strip()
 
         if not val:
-            if key.endswith("_keys") or key in ("sync_env_keys",):
+            if key.endswith("_keys") or key in ("sync_env_keys", "args"):
                 parent[key] = []
                 list_key = key
                 list_indent = indent + 2
@@ -149,6 +149,7 @@ def load_mcp_servers_catalog(repo: Path | None = None, stack: dict[str, Any] | N
     mapping = {
         "NU_LLM_WIKI_MCP": str(stack["hermes"]["mcp_server_js"]),
         "BRAIN_ROOT": str(stack["paths"]["brain_root"]),
+        "RETAIL_DATABASE_URL": os.environ.get("RETAIL_DATABASE_URL", "${RETAIL_DATABASE_URL}"),
     }
     return _substitute_placeholders(raw, mapping)
 
@@ -160,7 +161,7 @@ def format_mcp_servers_block(servers: dict[str, Any]) -> str:
         pad = " " * indent
         if val == "${LLM_WIKI_API_TOKEN}" or (val.startswith("${") and val.endswith("}")):
             return [f"{pad}{key}: \"{val}\""]
-        if " " in val or ":" in val:
+        if " " in val or ":" in val or val.startswith("@") or "@" in val:
             return [f'{pad}{key}: "{val}"']
         return [f"{pad}{key}: {val}"]
 
@@ -174,8 +175,9 @@ def format_mcp_servers_block(servers: dict[str, Any]) -> str:
                 lines.append("    args:")
                 for item in v:
                     s = str(item)
-                    if s.startswith("-") or " " in s:
-                        lines.append(f'      - "{s}"' if s == "-y" else f"      - {s}")
+                    # Quote args Hermes/PyYAML reject as plain scalars (@npm scope, flags).
+                    if s.startswith("-") or s.startswith("@") or " " in s or "@" in s:
+                        lines.append(f'      - "{s}"')
                     else:
                         lines.append(f"      - {s}")
             elif k == "env" and isinstance(v, dict):

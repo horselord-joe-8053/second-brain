@@ -82,10 +82,10 @@ def _platforms_from_env() -> str | None:
         if home:
             lines.append("    home_channel:")
             lines.append("      platform: whatsapp")
-            lines.append(f"      chat_id: {home}")
+            lines.append(f"      chat_id: '{home}'")
             wa_uid = os.environ.get("WHATSAPP_HOME_USER_ID", "").strip()
             if wa_uid:
-                lines.append(f"      user_id: {wa_uid}")
+                lines.append(f"      user_id: '{wa_uid}'")
     elif wa_on or wa_users:
         print(
             "merge-hermes-wiring: WHATSAPP_ENABLED=true and WHATSAPP_ALLOWED_USERS required for whatsapp.enabled",

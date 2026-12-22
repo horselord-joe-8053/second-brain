@@ -122,10 +122,11 @@ wait_until_up() {
 }
 
 # How long to wait. A missing debug binary means the launcher must compile first.
+# An existing binary can still trigger a cargo rebuild that takes longer than 45s.
 wait_budget() {
   local binary="${WIKI_ROOT}/src-tauri/target/debug/llm-wiki"
   if [[ -x "$binary" ]]; then
-    echo 45
+    echo 120
   else
     echo "llm-wiki: no debug binary yet; first start compiles and can take several minutes." >&2
     echo 300
