@@ -1,0 +1,5 @@
+# Non-secret backend contract for BACKEND_KIND=http_api
+kind: http_api
+base_url: https://api.examplecorp.com
+health_url: https://api.examplecorp.com/health
+auth: bearer_optional

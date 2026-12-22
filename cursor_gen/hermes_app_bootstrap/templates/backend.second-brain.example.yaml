@@ -1,0 +1,8 @@
+# Non-secret backend contract for BACKEND_KIND=second_brain_wiki
+kind: second_brain_wiki
+llm_wiki_api_base_url: http://127.0.0.1:19828/api/v1
+brain_profile: retail
+# brain_root is resolved on the host to <second-brain>/brain/<brain_profile>
+mcp_servers:
+  - llm_wiki
+  - second_brain_fs
