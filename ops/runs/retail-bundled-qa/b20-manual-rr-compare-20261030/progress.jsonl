@@ -1,0 +1,19 @@
+{"ts": "2026-10-29T16:42:53.091188+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "row_start", "question_id": "BND-H10N-alt-rr-xenc", "index": 0}
+{"ts": "2026-10-29T16:42:53.126033+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "manual_retrieve_start", "question_id": "BND-H10N-alt-rr-xenc", "index": 0}
+{"ts": "2026-10-29T16:44:22.076345+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "row_error", "question_id": "BND-H10N-alt-rr-xenc", "index": 0, "error": "RuntimeError: Numpy is not available"}
+{"ts": "2026-10-29T16:44:56.286310+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "row_start", "question_id": "BND-H10N-alt-rr-xenc", "index": 0}
+{"ts": "2026-10-29T16:44:56.318196+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "manual_retrieve_start", "question_id": "BND-H10N-alt-rr-xenc", "index": 0}
+{"ts": "2026-10-29T16:45:18.291300+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "manual_retrieve_done", "question_id": "BND-H10N-alt-rr-xenc", "index": 0, "retrieval_ms": 1458, "rerank_backend": "cross_encoder", "rerank_ms": 15644, "candidate_count": 20}
+{"ts": "2026-10-29T16:45:18.292703+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "answer_start", "question_id": "BND-H10N-alt-rr-xenc", "index": 0}
+{"ts": "2026-10-29T16:45:19.599496+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "answer_done", "question_id": "BND-H10N-alt-rr-xenc", "index": 0, "answer_ms": 1306}
+{"ts": "2026-10-29T16:45:19.599808+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "judge_start", "question_id": "BND-H10N-alt-rr-xenc", "index": 0}
+{"ts": "2026-10-29T16:45:21.264338+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "judge_done", "question_id": "BND-H10N-alt-rr-xenc", "index": 0, "judge_ms": 1664}
+{"ts": "2026-10-29T16:45:21.265518+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "row_done", "question_id": "BND-H10N-alt-rr-xenc", "index": 0, "judge_pass": false, "ticket_hit_in_packet": false}
+{"ts": "2026-10-29T16:45:21.266364+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "row_start", "question_id": "BND-H10N-alt-rr-llm", "index": 1}
+{"ts": "2026-10-29T16:45:21.277003+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "manual_retrieve_start", "question_id": "BND-H10N-alt-rr-llm", "index": 1}
+{"ts": "2026-10-29T16:45:39.331574+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "manual_retrieve_done", "question_id": "BND-H10N-alt-rr-llm", "index": 1, "retrieval_ms": 1104, "rerank_backend": "llm_listwise", "rerank_ms": 12941, "candidate_count": 20}
+{"ts": "2026-10-29T16:45:39.332397+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "answer_start", "question_id": "BND-H10N-alt-rr-llm", "index": 1}
+{"ts": "2026-10-29T16:45:40.201144+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "answer_done", "question_id": "BND-H10N-alt-rr-llm", "index": 1, "answer_ms": 868}
+{"ts": "2026-10-29T16:45:40.201576+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "judge_start", "question_id": "BND-H10N-alt-rr-llm", "index": 1}
+{"ts": "2026-10-29T16:45:41.277533+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "judge_done", "question_id": "BND-H10N-alt-rr-llm", "index": 1, "judge_ms": 1075}
+{"ts": "2026-10-29T16:45:41.279794+00:00", "run_id": "b20-manual-rr-compare-20261030", "step": "row_done", "question_id": "BND-H10N-alt-rr-llm", "index": 1, "judge_pass": false, "ticket_hit_in_packet": false}

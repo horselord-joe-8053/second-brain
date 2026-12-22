@@ -1,0 +1,5 @@
+{"type": "progress", "step": "author_start"}
+{"type": "progress", "step": "request_start"}
+{"type": "progress", "step": "response_saved"}
+{"type": "progress", "step": "candidate_validated"}
+{"type": "progress", "step": "review_done", "reviewer": "jjw8053-chat-approval-20261112"}

@@ -1,0 +1,21 @@
+You are authoring a frozen evaluation suite from the attached refrigerator manuals.
+
+Produce exactly one JSON object matching the supplied schema. Use only facts supported by the attached PDFs.
+Create exactly 20 questions:
+- 12 global_cross_brand questions spanning at least two brands and at least three manual sections;
+- 4 global_single_brand questions synthesizing at least three sections from one brand;
+- 4 boundary_local control questions answerable from one local section.
+
+Global questions must ask for a pattern, taxonomy, tradeoff, briefing framework, shared limitation, or meaningful
+contrast. They must not be disguised two-passage fact lookups. A global question is invalid when one local passage
+contains its full answer. Do not mention A1, A3, LLM Wiki, RAG, retrieval, lanes, benchmarks, or expected winners.
+
+For every row:
+- write a concise, manual-grounded gold answer;
+- provide 3 to 5 semantic criteria;
+- mark each criterion critical=true only when contradicting or omitting it would materially change correctness;
+- keep useful nuance as critical=false so partial but sound answers can receive partial credit;
+- list source file, section or page location, and source brands;
+- set authoring.human_verified=false.
+
+Do not add external product knowledge, invented rates, unsupported repairs, or score predictions. Return JSON only.

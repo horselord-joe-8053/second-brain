@@ -1,0 +1,6 @@
+{"type": "progress", "step": "index_build_start", "lane": "B"}
+{"type": "progress", "step": "index_build_done", "lane": "B", "elapsed_sec": 13, "chunk_count": 208}
+{"type": "progress", "step": "index_build_start", "lane": "C"}
+{"type": "progress", "step": "index_build_done", "lane": "C", "elapsed_sec": 4, "chunk_count": 191}
+{"type": "progress", "step": "index_build_start", "lane": "D"}
+{"type": "progress", "step": "index_build_done", "lane": "D", "elapsed_sec": 3, "chunk_count": 231}

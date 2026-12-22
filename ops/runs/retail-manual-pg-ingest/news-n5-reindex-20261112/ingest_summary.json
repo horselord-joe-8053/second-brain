@@ -1,0 +1,14 @@
+{
+  "run_id": "news-n5-reindex-20261112",
+  "git_head": "1df7850787b61ecb808de4f2a8cbf528d83f10ec",
+  "lanes": {
+    "B": {
+      "lane_id": "B",
+      "chunk_policy_version": "v1-char-2000-overlap-200",
+      "embed_model_id": "openai:text-embedding-3-small",
+      "manifest_fingerprint": "1a4f0db241f1fb0db9a8ca5d382b6b18f6e3364fac9fe2e78fec41f8ad0a5de6",
+      "chunk_count": 223
+    }
+  },
+  "embed_model_id": "openai:text-embedding-3-small"
+}

@@ -1,0 +1,1496 @@
+[
+  {
+    "manual": {
+      "brand": "GE Appliances; GE and GE Profile",
+      "model": "Bottom-freezer refrigerators, 18, 19, 21, 22, 24, 25, 26 and 27 cu ft; multiple model families",
+      "file": "ge_GNE27JYMFS/user-guide.pdf"
+    },
+    "sections": [
+      {
+        "location": "English p. 1; PDF p. 1",
+        "topic": "Scope and appliance identification",
+        "facts": [
+          "Manual covers French-door and single-door bottom-freezer models; many features apply only to selected models.",
+          "Model and serial numbers are on a label on the left side, near the middle of the refrigerator compartment.",
+          "English occupies PDF pp. 1–52, French pp. 53–104, and Spanish pp. 105–156."
+        ]
+      },
+      {
+        "location": "Safety Information, English pp. 3–4; PDF pp. 3–4",
+        "topic": "General safety and electrical requirements",
+        "facts": [
+          "Unplug before repairs or cleaning; no control-panel setting disconnects electrical power. Repairs must be performed by a qualified service professional.",
+          "Replace all parts and panels before operating. Do not use an extension cord.",
+          "Use a grounded 3-prong outlet; do not remove the ground prong or use an adapter.",
+          "Required supply is 115 V AC, 60 Hz, grounded, fused at 15 or 20 amps. Use an individual outlet matching the appliance rating plate.",
+          "Have a qualified electrician verify grounding; replace a 2-prong outlet with a properly grounded 3-prong outlet.",
+          "Stop using a damaged power cord immediately; a qualified service professional must replace it with an authorized manufacturer service part.",
+          "Keep flammable materials and vapors away; do not store explosive aerosol substances in the appliance.",
+          "Keep children from standing on or playing in or with the appliance. Children and persons with reduced capabilities or insufficient experience require supervision or safe-use instruction.",
+          "Avoid door pinch points, touching freezer surfaces with damp hands, and refreezing foods that have thawed completely."
+        ]
+      },
+      {
+        "location": "Safety Information, English pp. 4–5; PDF pp. 4–5",
+        "topic": "Disposal and flammable refrigerant",
+        "facts": [
+          "Before disposal, remove refrigerator and freezer doors and leave shelves in place to discourage children from climbing inside.",
+          "Refrigerant and insulation require special disposal procedures under federal and local regulations; consult local authorities.",
+          "Check the rating label for refrigerant type. R600a is combustible isobutane.",
+          "For R600a appliances, avoid damaging refrigerant tubing; service must be performed only by authorized personnel using manufacturer-authorized parts.",
+          "Keep ventilation openings unobstructed.",
+          "Remove frost with a plastic or wood scraper, not an ice pick, metal tool or sharp-edged instrument.",
+          "Do not use electrical appliances inside food-storage compartments or electrical devices to defrost the freezer."
+        ]
+      },
+      {
+        "location": "Controls, English p. 8, Figure A; PDF p. 8",
+        "topic": "Internal knob controls",
+        "facts": [
+          "GBE21D and GBE21A have separate refrigerator and freezer temperature controls, factory preset to Colder.",
+          "Knob guide: refrigerator Coldest 34°F (1.1°C), Colder 37°F (2.8°C), Cold 44°F (6.7°C).",
+          "Knob guide: freezer Coldest −6°F (−21.1°C), Colder 0°F (−17.8°C), Cold 6°F (−14.4°C).",
+          "Allow 24 hours for temperature to stabilize at the recommended preset.",
+          "Do not place food directly against the air outlet; blockage may cause erratic temperatures.",
+          "The refrigerator knob includes 0–OFF, but controls do not disconnect electrical power."
+        ]
+      },
+      {
+        "location": "Controls, English pp. 8–9, Figure B; PDF pp. 8–9",
+        "topic": "Top electronic controls",
+        "facts": [
+          "Top-control families listed are GDE21D, GDE21E, GDE25E, GNE21D, GNE21F, PNE21N, GWE19J, GWE22J, GNE25D, GNE25J, PNE25N, GNE27J and GNE27E; control variants are model-dependent.",
+          "Factory settings are freezer 0°F (−17.8°C) and refrigerator 37°F (2.8°C); allow 24 hours to stabilize.",
+          "One variant has Water Filter: hold 3 seconds to reset. Another has Filter Status: press to display remaining filter-life percentage.",
+          "Press Door Alarm to set the alarm; it sounds when either door is open for more than 2 minutes and stops when the door closes.",
+          "Hold Freezer and Fridge simultaneously for 3 seconds to put the refrigerator control in OFF; electrical power remains connected.",
+          "Hold DOOR ALARM and FREEZER simultaneously for 5 seconds to switch between °F and °C."
+        ]
+      },
+      {
+        "location": "Controls, English pp. 10–11, Figure C; PDF pp. 10–11",
+        "topic": "External electronic controls and lockout",
+        "facts": [
+          "External-control families listed are GYE18J, GYE21J, PYE18H, GFE24J, PFE24H and GFE26J; variants are model-dependent.",
+          "Factory settings are freezer 0°F (−17.8°C) and refrigerator 37°F (2.8°C); allow 24 hours to stabilize.",
+          "Water Filter variants reset by holding the pad 3 seconds; Filter Status variants display remaining filter-life percentage when pressed.",
+          "Press Alarm to toggle the door alarm; it sounds after either door remains open for more than 2 minutes and stops when the door closes.",
+          "Hold Lock for 3 seconds to lock the ice/water dispenser and all other controls; hold to unlock.",
+          "Press Light to turn the LED dispenser light on or off.",
+          "Hold Freezer and Fridge for 3 seconds for control OFF; this does not disconnect power.",
+          "Hold FREEZER and ALARM simultaneously for 5 seconds to change °F/°C.",
+          "Remove the protective film covering the temperature controls if installation did not remove it."
+        ]
+      },
+      {
+        "location": "Controls, English pp. 8–11; PDF pp. 8–11",
+        "topic": "TurboCool temporary cooling",
+        "facts": [
+          "TurboCool rapidly cools the refrigerator compartment after adding large food loads, returning foods that stood at room temperature, storing warm leftovers, or an extended power interruption.",
+          "On top controls, hold Turbo Cool for 3 seconds; on external controls, hold Alarm for 3 seconds.",
+          "The display shows tc when TurboCool is active.",
+          "Refrigerator temperature cannot be changed during TurboCool; freezer temperature is unaffected.",
+          "Fans that have cycled on continue running when the refrigerator door is opened during TurboCool."
+        ]
+      },
+      {
+        "location": "Sabbath Modes, English p. 12; PDF p. 12",
+        "topic": "Sabbath mode",
+        "facts": [
+          "Available on some models; disables temperature control and advanced features such as the door alarm.",
+          "Depending on model, interior lights remain off or at low brightness regardless of door position; the compressor runs on a timed defrost.",
+          "External controls: hold LOCK and LIGHT simultaneously for 5 seconds to enter or exit.",
+          "Top controls: hold Alarm and Water Filter, or Alarm and Filter Status, simultaneously for 5 seconds to enter or exit.",
+          "The icemaker must be switched OFF manually during Sabbath mode and switched ON manually to resume ice production.",
+          "Icemaker switch locations vary. Do not touch moving ice-making mechanisms while the refrigerator is plugged in."
+        ]
+      },
+      {
+        "location": "Dispenser, English p. 13; PDF p. 13",
+        "topic": "Water dispensing and initial air purge",
+        "facts": [
+          "External dispenser operates by pressing a glass gently against the cradle.",
+          "The spill shelf is not self-draining and should be cleaned regularly; pull the tray out to remove and push it firmly in to reinstall.",
+          "The optional internal water dispenser is on the left wall inside the refrigerator compartment.",
+          "For internal dispensing, hold a glass against the recess, press the button, and keep the glass underneath for 2–3 seconds after release because water may continue flowing.",
+          "If no water dispenses at initial installation, press the paddle or button for at least 5 minutes to purge trapped air and fill the system; discard the first six full glasses.",
+          "Air purging may cause loud dispenser noise. Wipe the internal dispenser periodically with a clean cloth or sponge to prevent deposits."
+        ]
+      },
+      {
+        "location": "Dispenser, English p. 13; Automatic Icemaker, English p. 20; PDF pp. 13, 20",
+        "topic": "Ice dispensing, bucket handling and safety",
+        "facts": [
+          "Never put fingers or objects into the ice-crusher discharge opening; blades can cause serious injury or amputation. Use a sturdy glass.",
+          "Do not add tray or bagged ice to the door icemaker bucket; it may not crush or dispense.",
+          "Avoid overfilling glasses and using narrow glasses, which can jam the chute or freeze its door shut.",
+          "For a blocked chute, remove the ice bucket and clear the blockage with a wooden spoon.",
+          "Do not quick-chill beverages or food in the door ice bin; packages can jam the icemaker or auger.",
+          "Hold the glass close to, but not touching, the dispenser opening.",
+          "Some crushed ice with CUBED ICE selected, water drips after crushed ice, and a small frost mound on the chute door after repeated crushed-ice dispensing are normal.",
+          "To remove the door bucket, open the left refrigerator door, release the bin-door latch, and lift the bucket up and out.",
+          "Reinstall on guide brackets and push until seated; if it will not seat, rotate the ice-bucket fork 1/4 turn clockwise.",
+          "Removing the bucket does not stop ice production; switch the icemaker off separately and restore it afterward if appropriate."
+        ]
+      },
+      {
+        "location": "Water Filter Cartridge—XWFE, English pp. 14–15; PDF pp. 14–15",
+        "topic": "Filter location, replacement interval and bypass",
+        "facts": [
+          "The XWFE cartridge holder is in the back upper-right corner of the refrigerator compartment.",
+          "Selected models use RFID to detect leaks and monitor filter status.",
+          "A red replacement light blinks during dispensing on external-control models and while the door is open on top-control models until replacement.",
+          "Replace the cartridge every 6 months, at rated capacity, or sooner for a noticeable reduction in flow; models without an indicator also use the six-month interval.",
+          "Use a filter bypass plug when a replacement cartridge is unavailable; the dispenser and icemaker will not operate without either a filter or bypass plug.",
+          "Some models do not include a bypass plug. A free plug can be obtained at 833.4BODEWELL in the US or 800.561.3344 in Canada; it installs like a cartridge.",
+          "GE recommends GE Appliances-branded filters and states that non-GE filters have not been qualified for these refrigerators.",
+          "Keep small installation parts away from children under 3 years old."
+        ]
+      },
+      {
+        "location": "Water Filter Cartridge—XWFE, English p. 14; PDF p. 14",
+        "topic": "Filter replacement procedure and flushing",
+        "facts": [
+          "Open the housing by squeezing its two front tabs and gently pulling down; rotate the filter down and turn counterclockwise about 1/4 turn to release.",
+          "A small amount of water may drip; trapped air may eject the cartridge during removal.",
+          "Align filter ports with holder ports, insert gently, and turn right until stopped without overtightening.",
+          "Installation rotation is about 1/4 turn or 90 degrees, until the filter and holder arrows align.",
+          "Push the filter into its clips and close the housing until its tabs lock.",
+          "For dispenser-only models, flush 2 gallons (7.6 liters), approximately 5 minutes. Spurting and visible air bubbles may occur; if no water flows, verify full clockwise rotation.",
+          "For icemaker-only models, discard the first bin of ice. Initial ice droplets and discoloration during flushing are normal; ice color returns to normal after the first bin.",
+          "Hold RESET WATER FILTER for 3 seconds; selected models reset automatically when a new filter is installed."
+        ]
+      },
+      {
+        "location": "Water Filter Guidelines, English p. 15; Performance Data Sheet, English p. 50; PDF pp. 15, 50",
+        "topic": "Filter operating limits and treatment claims",
+        "facts": [
+          "XWFE service flow is 0.5 gpm (1.89 lpm); capacity is 170 gallons (643.5 liters).",
+          "Use potable water at 25–120 psi (172–827 kPa) and 33–100°F (0.6–38°C).",
+          "Do not install above 120 psi; if pressure exceeds 80 psi (552 kPa), install a pressure-limiting valve.",
+          "Correct water-hammer conditions with a water-hammer arrester; consult a plumbing professional if uncertain.",
+          "Do not connect to hot water. Protect against freezing and drain the filter below 33°F (0.6°C).",
+          "Do not use microbiologically unsafe or unknown-quality water without adequate disinfection before and after the system; cyst-certified systems may be used on disinfected water containing filterable cysts.",
+          "English data sheet states IAPMO R&T certification against NSF/ANSI 42, 53, 401 and P473 for the specific listed reductions, not universal contaminant removal.",
+          "Listed English average reductions include chlorine and chloramine taste/odor >99%, Class I particulate 91.4%, cysts >99.99%, lead 98.85%, mercury 96.95%, and PFOA/PFOS 99.25%.",
+          "Actual performance varies with local water conditions; advertised performance requires recommended installation, maintenance and replacement.",
+          "Failure to replace at recommended intervals may reduce performance and crack the housing, causing leakage or flooding."
+        ]
+      },
+      {
+        "location": "Automatic Icemaker, English pp. 20–21; PDF pp. 20–21",
+        "topic": "Ice production and water requirements",
+        "facts": [
+          "A newly installed refrigerator may take 12–24 hours to begin making ice.",
+          "The seven-cube-per-cycle design produces approximately 100–130 cubes per 24 hours; another freezer-compartment design produces ten cubes per cycle and approximately 100–130 cubes per 24 hours.",
+          "Production depends on freezer temperature, room temperature, door openings and other use conditions.",
+          "Connect only to potable cold water at 25–120 psi (172–827 kPa).",
+          "Keep the icemaker OFF before water is connected; switch ON after connection.",
+          "The icemaker described on p. 20 fills when cooled to 15°F (−10°C).",
+          "Discard the first few batches to clear the water line.",
+          "Keep the feeler arm unobstructed; production stops when ice reaches its level.",
+          "Joined cubes are normal; infrequently used ice may become cloudy, stale-tasting and smaller.",
+          "Buzzing during filling and multiple cycles per batch in low-pressure homes may occur normally. The illustrated green power light is always on where fitted."
+        ]
+      },
+      {
+        "location": "Automatic Icemaker, English pp. 20–21; PDF pp. 20–21",
+        "topic": "Icemaker configuration and accessory",
+        "facts": [
+          "Some models have a door icemaker; others have one in the freezer compartment.",
+          "For ice-maker-ready models, optional kit IM4D is available; its separate owner’s manual provides installation instructions.",
+          "Freezer ice storage is on the left side of the upper basket; pull the basket forward to remove the bucket.",
+          "Avoid moving ejector parts and the cube-release heating element; never place fingers or hands on the automatic ice-making mechanism while plugged in."
+        ]
+      },
+      {
+        "location": "Shelves and Bins; Pans; Freezer Drawer/Compartment, English pp. 16–19; PDF pp. 16–19",
+        "topic": "Storage adjustment and removable components",
+        "facts": [
+          "Empty adjustable refrigerator shelves before removal; tilt the front up, lift the rear and pull out. Reinstall rear top hooks into track slots and lower until locked.",
+          "Optional Quick Space shelf splits and slides under itself for tall items below; it can be removed or relocated, but its back half is not adjustable.",
+          "Door bins remove by lifting straight up and pulling out; reinstall on molded supports and push down to lock.",
+          "Climate-zone pans separate produce; wipe accumulated water beneath or inside drawers dry.",
+          "Climate-zone and snack pans remove by pulling to the stop, lifting past it and pulling out.",
+          "Full-width pan removes by pulling to the stop and lifting its front; reinstall rear first, rotate front onto slides and close.",
+          "Full-width drawer divider releases by sliding right; reverse the procedure to reinstall.",
+          "Do not fill freezer baskets above their rims; overfilling can cause sticking or jamming.",
+          "On freezer-drawer models, remove the top basket before the bottom; reinstall the bottom basket with its pin in the slot and basket seated on bracket tabs.",
+          "On freezer-door models, the full-width wire shelf is fixed, not sliding; remove by pushing sideways and lifting the opposite side."
+        ]
+      },
+      {
+        "location": "Care and Cleaning, English p. 22; PDF p. 22",
+        "topic": "Cleaning materials and surface limitations",
+        "facts": [
+          "For fingerprint-resistant stainless, black stainless, slate, dark slate and painted finishes, use warm water, mild soap/detergent and a soft or microfiber cloth; dry with a soft clean cloth.",
+          "Do not use stainless-steel cleaners on those door finishes.",
+          "For those finishes, prohibited materials include abrasive cloths, paper towels, scrubbing sponges, steel wool, abrasive cleaners, window sprays, ammonia, bleach, citrus/plant-oil cleaners, vinegar/acidic cleaners, oven cleaners and alkaline cleaners.",
+          "Conventional stainless steel permits approved stainless cleaners and oxalic-acid cleaners such as Bar Keepers Friend Soft Cleanser for surface rust, tarnish and small blemishes.",
+          "Do not let stainless cleaner contact plastic trim, handle hardware or liners; clean accidental contact with mild detergent and warm water.",
+          "Unplug before interior cleaning. If impractical, wring excess moisture from the cloth around switches, lights and controls.",
+          "Interior cleaning solution is about 1 tablespoon (15 ml) baking soda per quart (1 liter) warm water; rinse and dry.",
+          "Do not wash cold glass shelves or covers with warm water; sudden temperature changes or impacts can break tempered glass.",
+          "Clean the inside metal Door-in-Door panel with mild detergent and a soft cloth, not stainless cleaner."
+        ]
+      },
+      {
+        "location": "Care and Cleaning; Replacing the Lights, English p. 23; PDF p. 23",
+        "topic": "Moving, vacation and lighting service",
+        "facts": [
+          "Raise front leveling legs before pulling the refrigerator out; move straight out/in rather than sideways and lower legs to the floor afterward.",
+          "Do not roll over the power cord or water line when pushing back.",
+          "For long absences, remove food, unplug, clean with the specified baking-soda solution and leave doors open; empty the ice bucket and turn off the water supply.",
+          "Turn the icemaker off whenever the water supply is shut off.",
+          "If temperatures may fall below freezing, have a qualified technician drain the water system to prevent flooding damage.",
+          "After vacation, replace the water filter and flush 2 gallons through the cold-water dispenser, about 5 minutes.",
+          "For transport, tape loose shelves and drawers securely; use a hand truck against a side only, not front or back, and keep the refrigerator upright.",
+          "LED assemblies require replacement by an authorized technician; call 1.833.4BODEWELL in the US or 1.800.561.3344 in Canada."
+        ]
+      },
+      {
+        "location": "Installation Instructions, English pp. 24–26, 39–40; PDF pp. 24–26, 39–40",
+        "topic": "Site requirements, dimensions and leveling",
+        "facts": [
+          "Installation requires basic mechanical skills; estimated time is 20 minutes for the refrigerator and 30 minutes for the water line.",
+          "Observe governing codes; proper installation is the installer’s responsibility, and improper-installation failures are not covered by warranty.",
+          "Do not install where ambient temperature falls below 60°F (16°C) or rises above 100°F (37°C), or where exposed to water or direct sunlight.",
+          "Floor must support the fully loaded appliance.",
+          "Required clearances are sides 1/8 inch (3 mm), top at cabinet/hinge cover 1 inch (25 mm), and back 2 inches (50 mm).",
+          "Dimension table gives door-top height 69-7/8 inches (177.5 cm) for all listed configurations; widths vary among 30, 33 and 36 inches (76.2, 83.8 and 91.4 cm).",
+          "Depth without handles varies from 26-3/4 to 35-3/8 inches (67.9–89.9 cm); use the configuration-specific dimension table for other depths and door-opening envelopes.",
+          "Account for countertop overhang, baseboards and clearance when measuring the cabinet opening.",
+          "Passageways must be at least 36 inches (91.4 cm) to transport with doors attached; narrower passages risk scratches and may require door removal.",
+          "Two people and a padded hand truck with a side against the truck are strongly recommended for moving and installation application discussed on p. 26."
+        ]
+      },
+      {
+        "location": "Installation Instructions, English p. 39; PDF p. 39",
+        "topic": "Leveling and efficient assembly",
+        "facts": [
+          "Set front leveling legs so the appliance stands firmly and its front is raised enough for the door to close easily from about halfway open.",
+          "Turn leveling legs clockwise to raise the refrigerator and counterclockwise to lower it.",
+          "Level the cabinet before aligning French doors; if doors remain uneven, use a 1/4-inch Allen wrench on the adjustable pin to raise the lower door.",
+          "Pages 39–40 illustrate model-specific shelf arrangements identified as providing best energy efficiency."
+        ]
+      },
+      {
+        "location": "Installation Instructions, English pp. 26–37; PDF pp. 26–37",
+        "topic": "Handles, door removal and reassembly",
+        "facts": [
+          "Refrigerator handles slide down over mounting fasteners to a hard stop; verify attachment by pulling upward.",
+          "Slide-on freezer handles move right to a hard stop; gently tap the left end with a rubber mallet rather than applying heavy force.",
+          "Set-screw freezer handles use a supplied 1/8-inch hex key; do not use power tools. Hold end caps flush without gaps before final tightening.",
+          "Improper handle installation can cause detachment and a fall; wear closed-toe shoes and grasp the handle firmly during installation.",
+          "Unplug before door removal/reinstallation; use assistance because lifting a door alone can cause injury.",
+          "Tape doors shut before disassembly, keep screws with related parts, and place removed doors inside-up on non-scratching surfaces.",
+          "French-door removal involves top hinges, three left-door wire connectors and, on ice/water models, the water line. Do not remove the left hinge from the door on ice/water models.",
+          "Reinstalled French-door top-hinge bolts are tightened to 60 lb/in (6.78 Nm) as printed; ensure gaskets are flush and not folded.",
+          "Freezer-drawer removal requires removing baskets and a screw on each rail; reassembly requires hooks/tabs in their slots and safety screws replaced on both sides.",
+          "Door reversal applies only to some models; follow every step and correctly match keyed lower hinge/pin parts for self-closing. Missing parts or overtightened screws can cause the door to fall."
+        ]
+      },
+      {
+        "location": "Water Connection/Installing the Water Line, English pp. 38, 41–43; PDF pp. 38, 41–43",
+        "topic": "Water installation and plumbing limitations",
+        "facts": [
+          "Use potable cold water at 25–120 psi (172–827 kPa); do not connect to hot water or install tubing where temperatures fall below freezing.",
+          "Use 1/4-inch outside-diameter copper or approved Universal Water Line Refrigerator Tubing; GE disallows other plastic supply tubing because it remains pressurized and may crack with age.",
+          "Approved plastic kits are WX08X10006, 6 ft (1.8 m); WX08X10015, 15 ft (4.6 m); and WX08X10025, 25 ft (7.6 m). Recommended copper kits are WX8X2, WX8X3 or WX8X4.",
+          "Leave sufficient extra tubing to pull the refrigerator away from the wall.",
+          "For a GE reverse-osmosis system, only the GE RVKit installation is approved; follow other RO manufacturers’ recommendations.",
+          "When RO water supplies a refrigerator with a filter, use the refrigerator bypass plug; combining filters can produce hollow ice.",
+          "Have a plumber correct water hammer before installation; water-line installation is not warranted by the refrigerator or icemaker manufacturer.",
+          "Disconnect refrigerator power before connection. Attach the tubing clamp using only the existing hole; do not drill into the refrigerator.",
+          "Purge the house line for at least 2 minutes before connection. Flush tubing until clear; p. 43 specifies about 1 quart (1 liter), or 2 minutes.",
+          "Use an accessible shutoff on a frequently used drinking-water line; connect to the side of a vertical pipe or top/side of a horizontal pipe to avoid sediment."
+        ]
+      },
+      {
+        "location": "Installing the Water Line, English pp. 38, 42–43; PDF pp. 38, 42–43",
+        "topic": "Water fittings and startup checks",
+        "facts": [
+          "Drill a 1/4-inch hole in the supply pipe even for a self-piercing valve; insufficient hole size may reduce ice output or cube size. Keep water out of the drill.",
+          "Shutoff-valve inlet must have at least 5/32-inch inside diameter at the cold-line connection.",
+          "Saddle valves must comply with local codes; they are illegal and not permitted in Massachusetts under 248CMR.",
+          "Do not overtighten the pipe clamp or crush tubing; do not cut the formed end off Universal tubing.",
+          "Universal tubing compression nuts are tightened hand-tight plus one additional wrench turn; overtightening can cause leaks.",
+          "After connection, open the water shutoff and check for leaks.",
+          "Before plugging in, set the icemaker switch to 0/OFF."
+        ]
+      },
+      {
+        "location": "Normal Operating Conditions, English p. 44; PDF p. 44",
+        "topic": "Normal sounds and operating behavior",
+        "facts": [
+          "A high-efficiency compressor may run faster and longer than an older unit, producing a high-pitched hum or pulsation.",
+          "Whooshing or gurgling after door closure can result from pressure equalization.",
+          "High fan speeds occur at first startup, with frequent door openings or large food loads; variable speeds support cooling and energy savings.",
+          "Cracking/popping can occur during initial cooling and from cooling-coil expansion/contraction during or after defrost.",
+          "Ice dropping into the bucket and water-line movement at the start/end of dispensing can be audible.",
+          "Refrigerant flow may gurgle; water on the defrost heater may sizzle, pop or buzz; melting ice draining during defrost may drip."
+        ]
+      },
+      {
+        "location": "Troubleshooting, English pp. 45–47; PDF pp. 45–47",
+        "topic": "Cooling, power, doors and temperature recovery",
+        "facts": [
+          "For no operation, check control OFF settings, plug seating, fuse/breaker and defrost; allow about 30 minutes for defrost to end.",
+          "For showroom mode, unplug and plug the refrigerator back in.",
+          "Allow 24 hours for initial cooling, recovery after extended power loss, and stabilization after prolonged door opening, warm-food addition or defrost.",
+          "Long motor operation can be normal at startup, with large food loads, hot weather or frequent door openings; check for packages holding doors open and excessively cold settings.",
+          "For warm compartments, check settings and door closure; warm weather/frequent openings may require one step colder.",
+          "For food freezing in the refrigerator, move food away from the rear vent and adjust warmer one increment at a time.",
+          "Frost on frozen food can result from an open door or frequent/long openings; frost inside packaging is normal.",
+          "A warm divider between compartments helps prevent exterior condensation.",
+          "Vibration and failure to self-close can require leveling adjustment; a freezer door that pops open and then closes itself indicates a good seal.",
+          "For hinge-side gasket sticking/folding, apply paraffin wax to the gasket face; for uneven French doors, realign them."
+        ]
+      },
+      {
+        "location": "Troubleshooting, English pp. 45–46; PDF pp. 45–46",
+        "topic": "Ice-production faults",
+        "facts": [
+          "For no ice, check the icemaker switch, water connection/supply, warm freezer, piled cubes, stuck cubes and filter installation/leakage.",
+          "Allow 24 hours for a warm new refrigerator to cool fully.",
+          "Level piled ice in the bin; for stuck icemaker cubes, switch the icemaker off, remove cubes and switch it back on, subject to the manual’s mechanism-contact warnings.",
+          "Small/hollow cubes can indicate a clogged water filter; replace the cartridge or install the bypass plug.",
+          "Slow freezing can result from an open door or insufficiently cold temperature setting.",
+          "Frequent buzzing with no water connection requires switching the icemaker OFF; leaving it ON will damage the water valve.",
+          "For ice odor/taste, empty and wash the bin, discard old cubes, wrap foods well and clean the interior."
+        ]
+      },
+      {
+        "location": "Troubleshooting, English pp. 46–47; PDF pp. 46–47",
+        "topic": "Water-flow, temperature and dripping faults",
+        "facts": [
+          "For no dispensing, check water supply/connection, clogged filter, trapped air and dispenser lock; unlock by holding LOCK for 3 seconds.",
+          "Troubleshooting specifies pressing the dispenser arm for at least 2 minutes to purge trapped air.",
+          "For spurting after a new filter, troubleshooting specifies flushing 3 minutes, about 1.5 gallons; the filter-installation section separately specifies 2 gallons, approximately 5 minutes.",
+          "For water dripping after dispensing, hold the glass under the outlet for 2–3 seconds after release and purge air for at least 2 minutes.",
+          "If ice works but water does not, a frozen reservoir requires service; an excessively cold refrigerator setting should be adjusted warmer.",
+          "For no water or ice, a clogged supply/shutoff requires a plumber; also check filter clogging, installation and leaks.",
+          "Poor water taste/odor after nonuse calls for dispensing until the system water is replenished.",
+          "A warm first glass can be normal after installation or nonuse; allow 24 hours for initial cooling or several hours for replenished water to chill."
+        ]
+      },
+      {
+        "location": "Troubleshooting, English p. 47; PDF p. 47",
+        "topic": "Filter diagnostics and display indications",
+        "facts": [
+          "tc indicates TurboCool is active.",
+          "A red Filter Status LED indicates the filter is nearing expiration or expired; press Filter Status for remaining life. Replace at 0%.",
+          "Detection of a new filter is confirmed by three Filter Status LED flashes followed by the LED remaining off.",
+          "A red indicator after replacement may reflect improper installation, a detected leak, an expired filter or a required manual reset.",
+          "Verify the cartridge is XWFE, not XWF; inspect its label for scratches/damage and replace if damaged.",
+          "On models requiring reset, hold WATER FILTER for 3 seconds.",
+          "LEAK or scrolling LEAK, disabled water, flashing red Filter Status LED and buzzer indicate a detected filter leak; replace the filter and wipe water from the filter/surrounding area.",
+          "Err, disabled water, flashing red Filter Status LED and buzzer indicate no filter detection/communication; check XWFE compatibility and label condition.",
+          "Beeping when the dispenser paddle is pressed may indicate improper filter installation or a filter water leak."
+        ]
+      },
+      {
+        "location": "Troubleshooting, English pp. 46–47; PDF pp. 46–47",
+        "topic": "Other normal conditions and maintenance-related faults",
+        "facts": [
+          "Exterior moisture during high humidity can be wiped dry; interior fog or small moisture amounts can vary normally with food loads, humidity and door openings.",
+          "For refrigerator odors, tightly wrap strong-smelling food, clean the interior and replace an open baking-soda box every 3 months.",
+          "For interior lights not working, check outlet power/fuse/breaker; failed LEDs require service.",
+          "Warm air below the refrigerator is normal motor-cooling airflow; some sensitive floor coverings can discolor at normal safe temperatures.",
+          "Adaptive defrost may keep the compressor running during door openings; with temperatures OK, the refrigerator cycles off after the door remains closed for 2 hours.",
+          "For door-open beeping, close the door.",
+          "For jammed baskets, remove or rearrange food, especially items above the rim; loose handles require adjustment using the handle-installation instructions."
+        ]
+      },
+      {
+        "location": "Appliance Communication, English p. 51; PDF p. 51",
+        "topic": "Optional connectivity",
+        "facts": [
+          "Selected models support optional GE WiFi Connect using a GE ConnectPlus module for smartphone remote monitoring, control and notifications.",
+          "Plug the module into the RJ45 port on the back of the top refrigerator control cover; removing the cover is unnecessary.",
+          "Feature, app and purchasing information is at GEAppliances.com/connect; availability stated for the US, US territories and Canada only.",
+          "Connectivity assistance: 1-800-220-6899.",
+          "Maintain at least 20 cm separation between the ConnectPlus device and the user’s body.",
+          "Unauthorized modifications may void authority to operate; the device must accept interference, including interference causing undesired operation."
+        ]
+      },
+      {
+        "location": "Limited Warranty, English pp. 48–49; Consumer Support, English p. 52; PDF pp. 48–49, 52",
+        "topic": "Service, diagnostics and warranty boundaries",
+        "facts": [
+          "US service can be scheduled at bodewell.com/schedule-repair-service or 833.4BODEWELL; Canada service number is 800.561.3344. Have model and serial numbers available.",
+          "Service may use an onboard data port for diagnostics and product-improvement information; tell the technician at service time if appliance data must not be sent to GE Appliances.",
+          "General refrigerator warranty is 1 year from original purchase for defects in materials/workmanship, including labor and related service.",
+          "Included water-filter cartridge has a 30-day defect warranty from refrigerator purchase.",
+          "GE Profile and GE Café models receive 5-year sealed-system defect coverage, including compressor, condenser, evaporator, connecting tubing, labor and related service.",
+          "Exclusions include improper installation/delivery/maintenance, misuse/commercial use, spoiled food, household fuses/breaker resets, damage after delivery, certain filter replacements, inaccessible products, damage caused by non-GE filters and running the icemaker without water.",
+          "Finish damage such as surface rust, tarnish or small blemishes must be reported within 48 hours of delivery.",
+          "Separate XWFE cartridge warranty is 30 days; defective parts are returned to the supplier with proof of purchase, and removal/installation/diagnostic labor and return costs are not covered.",
+          "Retain proof of original purchase for warranty service; remote areas may involve trip charges or transport to an authorized service location.",
+          "User procedures are those described in the manual; other servicing generally belongs to qualified personnel because improper servicing can be unsafe."
+        ]
+      }
+    ]
+  },
+  {
+    "manual": {
+      "brand": "KitchenAid",
+      "model": "French Door Bottom Mount Refrigerator; specific refrigerator model number not stated",
+      "file": "kitchenaid_KRFF507HPS/user-guide.pdf"
+    },
+    "sections": [
+      {
+        "location": "pp. 3–4, Refrigerator Safety",
+        "topic": "Safety, installation responsibility, and disposal",
+        "facts": [
+          "Plug into a grounded outlet; do not remove the ground prong, use an adapter, or use an extension cord.",
+          "Disconnect power before servicing or installing an ice maker; replace all parts and panels before operating.",
+          "Use two or more people to move and install the refrigerator.",
+          "A qualified service technician must install the water line and ice maker; connect to potable water only.",
+          "Use nonflammable cleaner and a sturdy glass when dispensing ice.",
+          "Keep flammable liquids, gases, and vapors away; do not store aerosol cans with flammable propellant or use unauthorized electrical devices inside refrigerator compartments.",
+          "Supervise children; do not allow playing or hiding inside the refrigerator. Users with reduced capabilities or insufficient experience require supervision or instruction.",
+          "A damaged power cord must be replaced by the manufacturer, its service agent, or a similarly qualified person.",
+          "Before discarding an old refrigerator or freezer, remove its doors and leave shelves in place to reduce child entrapment risk.",
+          "Dispose of refrigerants according to federal and local regulations; evacuation requires a licensed, EPA-certified refrigerant technician."
+        ]
+      },
+      {
+        "location": "pp. 5–6, Parts and Features / What’s New Behind the Doors?",
+        "topic": "Cooling design and model-dependent features",
+        "facts": [
+          "The high-efficiency compressor normally runs for extended periods at varying speeds to match cooling demand.",
+          "On dual-evaporator models, refrigerator and freezer have separate evaporators and do not share air; the refrigerator stays cool and humid while the freezer stays cold and dry.",
+          "In-Door-Ice places a removable ice storage bin in the door to increase shelf storage space.",
+          "The full-width pull-out tray is between the crispers and lowest shelf.",
+          "Features described include LED lighting, water filtration, Measured Fill, door alarm, and power outage indication; air filters, produce preservers, dual evaporators, and under-shelf lighting are model-dependent.",
+          "The manual describes the air filter as 15 times more powerful than baking soda at reducing common refrigerator food odors."
+        ]
+      },
+      {
+        "location": "p. 7, Unpack the Refrigerator / Location Requirements",
+        "topic": "Placement, clearances, and handling",
+        "facts": [
+          "Allow 1/2 in. (1.25 cm) on each side and at the top, and 1 in. (2.54 cm) behind the refrigerator; allow additional rear space for ice-maker water connections.",
+          "Next to a fixed wall, leave at least 3 3/4 in. (9.5 cm) between refrigerator and wall for door swing.",
+          "Permitted ambient temperature is 55°F–110°F (13°C–43°C); preferred range for optimum performance is 60°F–90°F (15°C–32°C). Avoid installation near an oven or radiator.",
+          "Intended applications include households, staff kitchens, farmhouses, hotel/motel residential-type use, bed-and-breakfast settings, and catering or similar non-retail applications.",
+          "Protect floors with cardboard or hardboard and pull the refrigerator straight out; do not wiggle or walk it.",
+          "Remove adhesive with a small amount of liquid dish soap, then warm water and drying; do not use sharp instruments, rubbing alcohol, flammable fluids, or abrasive cleaners.",
+          "Clean the interior before first use."
+        ]
+      },
+      {
+        "location": "pp. 8–11, Remove and Replace Refrigerator Doors / Freezer Drawer Front",
+        "topic": "Door and drawer removal",
+        "facts": [
+          "Measure the doorway before deciding whether door or drawer-front removal is necessary.",
+          "For a previously installed refrigerator, turn controls OFF, unplug or disconnect power, and remove food and adjustable door bins before door removal.",
+          "Refrigerator door tools are a 3/16 in. hex-key wrench and #2 Phillips screwdriver; use two or more people to lift a refrigerator door.",
+          "Support doors while removing hinges; do not rely on gasket magnets. Do not remove locator screws or the green ground wire.",
+          "Left-door dispenser tubing and wiring run through the hinge and must be disconnected before removal; tubing remains attached to the door.",
+          "Water fitting styles release either by pressing the outer ring against the fitting or by pulling up the clasp; reconnect tubing fully and close the clasp where applicable.",
+          "Do not intertwine tubing and wiring bundles during reconnection; fully tighten all four top-hinge hex-head screws and replace both covers.",
+          "Freezer drawer-front removal uses a 1/4 in. hex driver: fully extend drawer, remove two upper inside screws, and lift front to release plastic studs from glide slots.",
+          "Two people may be required for freezer drawer-front removal/replacement; align studs with slots, reinstall screws, reconnect power, reset controls, and return removable parts and food."
+        ]
+      },
+      {
+        "location": "pp. 15–16, Refrigerator Leveling, Door Closing and Alignment",
+        "topic": "Stability, cabinet tilt, and door alignment",
+        "facts": [
+          "Remove the base grille before adjustments; required tool is a 1/4 in. hex driver, and a 1/8 in. hex-key wrench is provided.",
+          "Turn brake feet counterclockwise to raise them for rolling; at final position turn clockwise until front rollers are off the floor and both feet are snug against it.",
+          "Turn both brake feet the same amount to keep the refrigerator level.",
+          "If doors do not close easily or pop open, turn both feet clockwise equally to raise the front; several turns may be necessary.",
+          "Right-door alignment screw is inside the bottom hinge pin; with both refrigerator doors closed and freezer drawer open, use the 1/8 in. hex key.",
+          "Turn alignment screw right to raise the right refrigerator door and left to lower it.",
+          "For an unsteady refrigerator, adjust both feet equally, continuing in half-turn increments until it does not roll forward when the drawer opens; reinstall grille."
+        ]
+      },
+      {
+        "location": "p. 12, Electrical Requirements",
+        "topic": "Electrical supply and power isolation",
+        "facts": [
+          "Requires 115 V, 60 Hz, AC-only, 15 or 20 A fused, grounded electrical supply.",
+          "A separate circuit serving only the refrigerator is recommended; use an outlet that cannot be switched off.",
+          "Before installation, cleaning, or light-bulb removal, turn Cooling OFF and disconnect electrical power; afterward reconnect power and turn Cooling ON."
+        ]
+      },
+      {
+        "location": "pp. 12–14, Water Supply Requirements / Connect the Water Supply",
+        "topic": "Water pressure, reverse osmosis, and plumbing",
+        "facts": [
+          "Requires cold potable water at 35–120 psi (241–827 kPa) for dispenser and ice maker.",
+          "Pressure leaving a reverse-osmosis system and entering the refrigerator must also be 35–120 psi (241–827 kPa); supply pressure to the reverse-osmosis system must be at least 40–60 psi (276–414 kPa).",
+          "For reverse-osmosis-related low pressure, check the sediment filter, allow the storage tank to refill after heavy use, and consider whether tank capacity is sufficient.",
+          "Faucet-mounted reverse-osmosis systems are not recommended; remove the refrigerator water filter if its additional restriction reduces pressure.",
+          "Low water pressure can reduce dispenser flow and cause hollow or irregular ice; consult a licensed, qualified plumber for pressure questions.",
+          "Do not use microbiologically unsafe or unknown-quality water without adequate disinfection before or after the system; cyst-certified systems may be used on disinfected water containing filterable cysts.",
+          "Plumbing must comply with the International Plumbing Code and local codes; install tubing only above freezing temperatures.",
+          "Copper and PEX supply tubing are acceptable. Recommended PEX parts are W10505928RP, 7 ft (2.14 m) jacketed; 8212547RP, 5 ft (1.52 m); or W10267701RP, 25 ft (7.62 m).",
+          "Use a quarter-turn shutoff valve or equivalent served by a recommended minimum 1/2 in. (12.7 mm) household line; soft copper connection tubing is 1/4 in. (6.35 mm) outside diameter.",
+          "Do not use a piercing-type or 3/16 in. (4.76 mm) saddle valve because it restricts flow and clogs more easily."
+        ]
+      },
+      {
+        "location": "pp. 13–15, Connect the Water Supply / Handle Installation and Removal",
+        "topic": "Installation completion and hardware",
+        "facts": [
+          "If refrigerator power is turned on before water is connected, turn the ice maker OFF.",
+          "Disconnect power and shut off the main water supply before connecting; flush supply tubing until clear before final valve connection.",
+          "Leave a service loop, avoid kinks, secure tubing with the specified clamp, and keep copper tubing from contacting cabinet walls or internal parts to avoid rattling.",
+          "Do not overtighten compression connections; open the water supply and correct any leaks.",
+          "After connection, plug into a grounded 3-prong outlet and flush the water system.",
+          "Allow 24 hours for the first ice batch, discard the first three batches, and allow 3 days to fill the ice bin completely.",
+          "Handle installation uses a 1/8 in. hex key; door-handle setscrews face the adjacent door and drawer-handle setscrews face down.",
+          "After both handle setscrews are partially tightened, fully tighten both and add an additional quarter-turn once they feel tight; the manual states the extra tightening is required.",
+          "Drawer handles are more curved and will not mount flush on refrigerator doors."
+        ]
+      },
+      {
+        "location": "pp. 21–22, Using the Controls",
+        "topic": "Temperature settings and interface behavior",
+        "facts": [
+          "Controls are above the external dispenser; display enters Sleep mode after at least 2 minutes without button or paddle use. Any control button wakes the display.",
+          "Factory-recommended set points are refrigerator 37°F (3°C) and freezer 0°F (-18°C).",
+          "Wait 24 hours before adding food after installation; selecting colder-than-recommended settings does not cool compartments faster.",
+          "Check for blocked air vents before changing settings; wait at least 24 hours between adjustments.",
+          "Hold TEMPERATURE for 3 seconds to enter Temperature mode; press TEMPERATURE to switch refrigerator/freezer zones.",
+          "In Temperature mode, LIGHT switches Fahrenheit/Celsius; LOCK (+) raises the set point and OPTIONS (-) lowers it.",
+          "Refrigerator set-point range is 33°F–45°F (0°C–7°C); freezer range is -5°F–5°F (-21°C–-15°C).",
+          "Press MEASURED FILL under Confirm to save both settings; ICE MODE under Back exits without saving, as does about 60 seconds of inactivity.",
+          "Adjustment chart specifies 1° higher for a compartment that is too cold and 1° lower for one that is too warm; too little ice is grouped with freezer too warm."
+        ]
+      },
+      {
+        "location": "pp. 22–23, Cooling On/Off / Options",
+        "topic": "Cooling shutdown and temporary high-output modes",
+        "facts": [
+          "Hold LOCK and MEASURED FILL simultaneously for 3 seconds to turn cooling off or back on.",
+          "Both compartments stop cooling when cooling is off; display reads Refrigeration Cooling is Off.",
+          "Press both buttons at exactly the same time to avoid unintentionally locking the dispenser or changing other settings.",
+          "OPTIONS opens Max Cool, Max Ice, and Water Filter Status; ICE MODE returns to the normal screen.",
+          "Max Cool assists with heavy refrigerator use, full grocery loads, or temporarily warm room temperatures; activate through OPTIONS then LOCK under Max Cool.",
+          "Max Ice increases ice production for temporary heavy use; activate through OPTIONS then TEMPERATURE under Max Ice.",
+          "Each Max feature remains on for 24 hours unless manually turned off through the same Options-menu selection."
+        ]
+      },
+      {
+        "location": "p. 23, Additional Features",
+        "topic": "Sabbath, Vacation, Showroom, and sound modes",
+        "facts": [
+          "Hold LIGHT and OPTIONS simultaneously for 3 seconds to toggle Sabbath Mode.",
+          "Sabbath Mode preserves temperature set points but disables interior/dispenser lights, sounds, alarms, and dispenser paddles.",
+          "On leaving Sabbath Mode, previous settings return except Max Cool and Max Ice remain off until reselected; turning cooling off cancels Sabbath Mode.",
+          "A power outage during Sabbath Mode is not indicated on the display, regardless of outage duration.",
+          "Hold TEMPERATURE and OPTIONS simultaneously for 3 seconds to toggle Vacation Mode; VAC appears when active.",
+          "Vacation Mode reduces freezer defrost frequency to conserve energy.",
+          "Door opening/closing does not cancel Vacation Mode during its first hour; after 1 hour, opening and closing a refrigerator door cancels it.",
+          "Activating Max Ice, Max Cool, or Sabbath Mode cancels Vacation Mode.",
+          "Hold ICE MODE and MEASURED FILL simultaneously for 3 seconds to disable normal control/dispenser tones; alert tones remain audible. Repeat to restore sounds.",
+          "Showroom Mode is for retail display and turns cooling off; exit by holding LIGHT and LOCK simultaneously for 3 seconds."
+        ]
+      },
+      {
+        "location": "p. 23, Power Outage Indicator / Door Ajar Alarm",
+        "topic": "Alerts and acknowledgment",
+        "facts": [
+          "Power outage indication occurs when power has been interrupted and freezer temperature has risen to 18°F (-8°C) or higher.",
+          "After power returns, PO flashes repeatedly; other control and dispenser functions are disabled until the outage is acknowledged.",
+          "Press MEASURED FILL to acknowledge PO and restore the normal control screen.",
+          "With cooling on, Door Ajar Alarm sounds after a refrigerator door or freezer drawer remains open for 5 minutes and repeats every 2 minutes.",
+          "Close all doors and the drawer to stop/reset the alarm.",
+          "Any control-panel button temporarily mutes the audible door alarm while doors remain open, but the Door Ajar icon remains displayed."
+        ]
+      },
+      {
+        "location": "pp. 24–25, Water and Ice Dispensers / Flush the Water System / Calibrate Measured Fill",
+        "topic": "Dispenser startup, flushing, and calibration",
+        "facts": [
+          "Dispensing does not operate while either refrigerator door or the freezer drawer is open.",
+          "Allow 3 hours for the refrigerator to cool down and chill water; allow 24 hours for first ice and discard the first three batches.",
+          "Flush after connecting water or replacing a filter to remove air and prepare the filter; trapped air may cause dripping or spurting.",
+          "Using a sturdy container, press water paddle for 5 seconds and release for 5 seconds; repeat until water flows, then continue 5 seconds on/5 seconds off until 3 gal. (12 L) has been dispensed.",
+          "Some households may require additional flushing.",
+          "Household pressure affects Measured Fill accuracy; flush the system before calibration.",
+          "Place a sturdy 1-cup (237 mL) measuring cup on the tray; hold OPTIONS and LOCK simultaneously for 3 seconds to enter calibration.",
+          "Dispense precisely to the 1-cup line, then press MEASURED FILL under Confirm; if overfilled or spilled, discard water and restart using ICE MODE under Back.",
+          "ICE MODE under Back exits calibration at any time."
+        ]
+      },
+      {
+        "location": "p. 25, The Water Dispenser",
+        "topic": "Standard dispensing, Measured Fill, and flow test",
+        "facts": [
+          "Dispense at least 1 qt (1 L) weekly to maintain a fresh water supply.",
+          "With the filter removed, dispensing 1 cup (237 mL) in 8 seconds or less indicates the minimum pressure requirement is met; longer than 8 seconds indicates pressure below recommendation.",
+          "For standard dispensing, press a sturdy glass against the paddle and remove it to stop.",
+          "Measured Fill dispenses a selected amount; container must be empty and large enough for the full amount, with allowance for ice.",
+          "Press MEASURED FILL to activate; LIGHT selects ounces, cups, or liters; LOCK (+) increases and OPTIONS (-) decreases volume.",
+          "Ounces: default 8, minimum 1, maximum 128. Cups: default 1, minimum 1/4, maximum 16. Liters: default 0.25, minimum 0.05, maximum 4.00.",
+          "Dispense using the water lever or MEASURED FILL button; the display counts down remaining volume and flow stops automatically at the selected amount.",
+          "Remove glass from lever or press MEASURED FILL again to stop early; remaining volume stays displayed.",
+          "Measured Fill exits after 1 minute of inactivity or by ICE MODE under Back; changed volume settings are lost and defaults restored.",
+          "To restart the same amount or choose a new amount, finish the selected volume or exit and reenter Measured Fill first; holding +/- about 10 seconds or longer may stop response, requiring about 2 seconds of release."
+        ]
+      },
+      {
+        "location": "p. 26, The Ice Dispenser / Dispenser Drip Tray / Light / Lock",
+        "topic": "Ice selection and dispenser controls",
+        "facts": [
+          "ICE MODE selects cubed ice, the default, or crushed ice; changing from crushed to cubed dispenses a few ounces of crushed ice with the first cubes.",
+          "Use a sturdy glass held close to the opening; excessive paddle pressure does not increase dispensing rate or quantity.",
+          "Noise and ice delivery may continue for several seconds after releasing the paddle or button.",
+          "If ice is used infrequently, empty and clean the bin, chute, and area beneath the bin every 2 weeks.",
+          "Clear ice obstructions using a plastic utensil; clean chute and bin bottom with a warm damp cloth and dry thoroughly.",
+          "Push the rear edge of the drip-tray insert down to lift its front for removal, emptying, or cleaning.",
+          "Dispenser light turns on during use; LIGHT cycles OFF (default), ON at 100% brightness, and DIM at 50%. Its LEDs cannot be changed.",
+          "Hold LOCK for 3 seconds to lock or unlock; the lock disables controls and dispenser levers but does not cut power to the refrigerator, ice maker, or dispenser light."
+        ]
+      },
+      {
+        "location": "p. 27, Ice Maker and Ice Storage Bin",
+        "topic": "Ice production, shutoff, and bin handling",
+        "facts": [
+          "Flush water system before turning on the ice maker; allow 24 hours for first ice, discard the first three batches, and allow 2–3 days for a full bin after installation.",
+          "Normal ice production is approximately 3 lb (1.4 kg) per day; increased production is available through the control-panel Options menu.",
+          "Avoid softened water because softener chemicals such as salt can damage ice-maker parts and reduce ice quality; if unavoidable, maintain the softener properly.",
+          "Break up clumped ice with a plastic utensil and discard it; do not use sharp objects or store anything else in the ice bin.",
+          "Refrigerator ice maker is at the left side of the compartment ceiling, with its bin in the left door.",
+          "Open ice compartment using its left-side latch; switch left for ON and right for OFF.",
+          "Refrigerator ice maker automatically stops when the bin is full, door is open, or bin is removed; switch remains in ON position.",
+          "Release refrigerator ice bin by squeezing the latch through the hole at its base, then lift and pull straight out; reinstall and push down firmly.",
+          "Freezer ice maker turns on with wire arm down and off with arm up until a click; accumulating ice raises the arm automatically. Do not force the arm.",
+          "Turn freezer ice maker off before bin removal and on again after replacement to prevent ice falling into the freezer compartment."
+        ]
+      },
+      {
+        "location": "pp. 17–20, Water Filtration System / Air Filter / Produce Preserver / Accessories",
+        "topic": "Consumables, replacement indicators, and part numbers",
+        "facts": [
+          "Water filter is in the right side of the refrigerator ceiling; push compartment door up to release and lower it.",
+          "Remove protective O-ring cover while keeping O-rings in place, align filter arrow with housing notch, insert, and rotate clockwise 90° (1/4 turn) to lock.",
+          "An incorrectly locked filter prevents dispenser water flow; close compartment fully and flush after installation.",
+          "Replace water filter when indicated, at least every 6 months, or sooner for noticeably reduced dispenser/ice-maker flow; remove by turning counterclockwise and pulling straight out. Some spilling is possible.",
+          "OPTIONS then OPTIONS under Filter Status displays remaining life from 100% to 0%; yellow ORDER means replacement is approaching and red REPLACE means replace.",
+          "While dispensing with an order/replace alert, the message blinks seven times and an alert sounds three times.",
+          "After replacement, closing the filter compartment automatically resets tracking; Replace Filter remains lit if filter is absent or incorrectly installed.",
+          "Air filter mounts behind the vented door near the top rear wall; replace every 6 months when indicator changes completely from white to red.",
+          "Activate air-filter indicator by popping its rear bubble on a firm flat surface; install facing outward in notches, or in an easily visible location if no notches exist.",
+          "Produce Preserver absorbs ethylene; use two pouches in its housing attached to the crisper rear wall. Replace pouches every 6 months or when indicator changes fully from white to red; activate indicator by popping its bubble."
+        ]
+      },
+      {
+        "location": "pp. 19–20, Produce Preserver / Accessories",
+        "topic": "Produce chemistry warning and replacement ordering",
+        "facts": [
+          "Separate ethylene-sensitive produce from moderate/high ethylene producers; apples and pears are listed as very high producers and highly sensitive, while broccoli, lettuce, and spinach are highly sensitive and very low producers.",
+          "Produce Preserver contains potassium permanganate and may irritate eyes and skin; do not mix with ammonia-, bleach-, or acid-containing cleaners, breathe dust, or expose eyes, skin, or clothing. Keep away from children.",
+          "If swallowed, call a Poison Control Center or doctor immediately and do not induce vomiting; for eye exposure rinse 15 minutes, and for skin exposure rinse with water.",
+          "Accessory water filter: W10413645A or FILTER2. Air filter: W10311524 or AIR1. Produce Preserver: W10346771A or FRESH1.",
+          "Produce Preserver starter kit: P1UB6S1; refill kit: P1KC6R1. Combined water filter, air filter, and Produce Preserver bundle: W10413643BL.",
+          "Accessory ordering: U.S. www.kitchenaid.com/accessories or 1-800-901-2042; Canada www.kitchenaid.ca or 1-800-807-6777."
+        ]
+      },
+      {
+        "location": "pp. 21, 28–30, Opening and Closing Doors / Refrigerator, Door, and Freezer Features",
+        "topic": "Storage adjustments and limitations",
+        "facts": [
+          "Refrigerator doors may open independently or together; the left door's vertical hinged seal folds inward when opened and seals between both closed doors.",
+          "Remove shelves by tilting front upward and lifting from supports; reinstall rear hooks fully before lowering front.",
+          "Under-shelf lighting requires fully seated rear shelf hooks; no more than two illuminated shelves may be used at once.",
+          "Tuck Away shelf front retracts by lifting its edge slightly and pushing back; pull outward fully to extend.",
+          "Do not wash cold glass shelves/covers with warm water; sudden temperature changes or impact may break them. Use both hands because glass parts are heavy.",
+          "Crisper humidity is regulated automatically; there is no humidity control.",
+          "For crisper removal, pull halfway open and lift; pulling to the drawer stop locks it against lifting out.",
+          "Temperature-controlled drawer control affects only that drawer, not compartment temperatures or cooling power; settings are Coldest for fish/meat, Colder for deli/cheese, and Cold for wine.",
+          "Do not place leafy vegetables in the temperature-controlled drawer because colder temperatures can damage them.",
+          "Pantry divider is removable; freezer drawer divider is not removable but moves a few inches to either side. Door bins lift up and pull straight out."
+        ]
+      },
+      {
+        "location": "p. 30, Meat Storage Guide",
+        "topic": "Food storage guidance",
+        "facts": [
+          "Keep meat in airtight, moisture-proof original wrapping or rewrap as necessary; freeze for storage longer than listed times.",
+          "Fresh fish/shellfish: use the day purchased. Chicken, ground beef, and variety meats such as liver: 1–2 days.",
+          "Cold cuts and steaks/roasts: 3–5 days. Cured meats: 7–10 days.",
+          "Cover leftovers with plastic wrap, aluminum foil, or tightly lidded plastic containers."
+        ]
+      },
+      {
+        "location": "pp. 31–32, Cleaning / Lights",
+        "topic": "Cleaning schedule, finish care, and LED service",
+        "facts": [
+          "Both compartments defrost automatically; clean about monthly to prevent odors and wipe spills immediately.",
+          "Unplug before interior cleaning; hand-wash, rinse, and dry removable parts and interior using a clean sponge or soft cloth, mild detergent, and warm water.",
+          "Do not use harsh/abrasive cleaners, window sprays, flammable fluids, cleaning waxes, concentrated detergents, bleach, or petroleum-containing cleaners on plastic, liners, or gaskets.",
+          "For smooth doors use soft clean cloths and warm water with mild detergent; avoid abrasive cloths, paper towels/newsprint, steel wool, abrasive cleaners, window sprays, ammonia, acid/vinegar cleaners, oven cleaners, and flammable fluids.",
+          "For stainless steel use soft cloth and warm soapy water; heavy soil permits only appliance-designed stainless cleaner. Avoid abrasives, paper towels/newsprint, steel wool, ammonia, citrus-, acid-, or vinegar-based cleaners, and oven cleaner.",
+          "Do not let stainless cleaner contact plastic trim, dispenser covers, or gaskets; clean accidental contact with mild detergent and warm water and dry.",
+          "Citric acid permanently discolors stainless steel; do not leave mustard, tomato juice, marinara, or citrus products/sauces on finish. Improper-cleaning finish damage is not covered by warranty.",
+          "Routine condenser cleaning is unnecessary in normal homes; clean every 2–3 months in particularly greasy/dusty environments or homes with significant pet traffic.",
+          "For condenser cleaning disconnect power, remove grille, vacuum grille/open areas/front condenser surface with a soft brush, reinstall grille, and reconnect.",
+          "Refrigerator/freezer LEDs are described as not needing replacement; if they do not illuminate when opened, call for assistance/service. Lights section lists U.S. 1-800-253-1301 and Canada 1-800-807-6777."
+        ]
+      },
+      {
+        "location": "p. 32, Vacation and Moving Care",
+        "topic": "Extended absence and relocation",
+        "facts": [
+          "If leaving refrigerator on, use perishables, freeze other items, shut off refrigerator water supply, turn off automatic ice maker, and empty ice bin; failing to shut water off can cause property damage.",
+          "If turning refrigerator off, remove food; shut ice-maker water off at least one day beforehand and turn ice maker off after the final batch drops.",
+          "Turn temperature controls off, clean and dry thoroughly, and prop both doors open with rubber or wood blocks to prevent odors and mold.",
+          "For moving, shut off ice-maker water at least one day ahead, disconnect rear water line, turn ice maker off after final ice load, remove food, and empty bin.",
+          "Turn controls off, unplug, clean/dry, wrap and secure removable parts, raise front or leveling screws as appropriate, and tape doors closed and power cord to back.",
+          "At the new location follow installation instructions and reconnect water if equipped with an automatic ice maker."
+        ]
+      },
+      {
+        "location": "pp. 33–34, Troubleshooting—Operation",
+        "topic": "Power, runtime, lighting, and control recovery",
+        "facts": [
+          "If refrigerator does not operate, check grounded plug, outlet power using a lamp, breaker/fuses, enabled controls, and Showroom Mode; persistent electrical problems require an electrician.",
+          "Allow 24 hours after installation for full cooling; coldest settings do not accelerate cooling.",
+          "Long runtime can be normal for efficient compressors/fans, hot surroundings, recently added warm food, or frequent/long door opening.",
+          "For excessive runtime also check ajar doors, leveling, obstructing packages, overly cold settings, and dirty/worn/cracked gaskets; clean or change faulty gaskets.",
+          "If lights remain off despite power, request service; if doors have been open longer than 10 minutes, close doors and drawer to reset lighting, then reopen.",
+          "For unlit under-shelf LEDs, verify fully seated rear hooks and fully tightened shelf-support screws; close/reopen after a greater-than-10-minute door opening.",
+          "For unlit/unresponsive pantry control, exit Cooling Off; if control initialization failed, unplug for 5 seconds, reconnect, and wait 30 seconds before opening refrigerator doors or touching controls."
+        ]
+      },
+      {
+        "location": "pp. 34–35, Troubleshooting—Noise",
+        "topic": "Normal sounds versus corrective actions",
+        "facts": [
+          "Normal sounds include pulsating/whirring from fans/compressor adjustment, popping from wall contraction/expansion, hissing/dripping from refrigerant or compressor oil, and sizzling during defrost.",
+          "Water running/gurgling during defrost drainage, ice-ejection creaking/cracking/grinding, and ice-drop clatter are normal.",
+          "Rapid repetitive clicking can be normal dual-evaporator valve switching between compartments.",
+          "Water-valve buzzing/clicking is normal when connected to water; if not connected, turn the ice maker off.",
+          "For vibration, steady refrigerator with leveling screws/feet; for rattling/banging, reposition or secure water tubing and remove items from cabinet top.",
+          "Normal-sound examples are available through the brand website Product Help/FAQ by searching normal sounds."
+        ]
+      },
+      {
+        "location": "pp. 35–36, Troubleshooting—Temperature and Moisture",
+        "topic": "Warm/cold compartments, humidity, and frost",
+        "facts": [
+          "For excessive warmth check recent installation, Cooling Off, settings, frequent/incomplete door closure, and large recent food loads; allow 24 hours after installation and several hours after a large load.",
+          "Change temperature one setting colder or warmer as appropriate and recheck after 24 hours.",
+          "For overly cold refrigerator/crisper, clear the top-left rear air vent, check settings, and verify ice-bin position.",
+          "For pantry drawers too cold, adjust the drawer's own control for stored items.",
+          "Some interior moisture is normal; humidity, open doors, obstructing food/bins/shelves, and uncovered liquids increase moisture.",
+          "For freezer frost/ice, minimize drawer opening, close fully, verify full gasket contact with cabinet, and use recommended temperature settings."
+        ]
+      },
+      {
+        "location": "pp. 36–38, Troubleshooting—Ice and Water",
+        "topic": "Low ice production, quality, and dispenser failure",
+        "facts": [
+          "For absent/insufficient ice check water connection, fully open shutoff valve, kinked line, ice-maker power, recent installation, refrigerator door closure, heavy recent use, ejector-arm jam, filter restriction, and reverse-osmosis pressure reduction.",
+          "Remove ejector-arm ice with a plastic utensil; allow 24 hours for production to begin and 3 days for full ice production after installation.",
+          "For hollow/small cubes, fully open water valve, straighten line, test without filter, and assess reverse-osmosis pressure; consult a licensed plumber if unresolved.",
+          "If removing the filter improves ice quantity/quality or dispenser flow, reinstall correctly or replace the clogged filter.",
+          "For off-taste, odor, or gray ice/water, flush new installation/plumbing/filter, discard old ice, wash bin, maintain weekly water turnover, use airtight food packaging, and replace filters as indicated.",
+          "After new plumbing, flush 3 gal. (12 L), allow 24 hours for new ice, and discard first three batches.",
+          "Dispenser failure checks include water supply, kinks, flushing, pressure at least 35 psi (241 kPa), reverse osmosis, clogged/misinstalled filter, fully closed doors/drawer, and properly reconnected door wiring/tubing.",
+          "Clear bin/chute ice with plastic utensil and warm damp cloth, then dry; clean bin and chute every 2 weeks to avoid clogging.",
+          "If crushed ice jams the chute, switch to cubed ice to clear it, then switch back."
+        ]
+      },
+      {
+        "location": "pp. 38–39, Troubleshooting—Leaks, Water Temperature, and Doors",
+        "topic": "Dripping, warm water, door closure, and stability",
+        "facts": [
+          "A few drops after dispensing are normal; hold glass beneath outlet for 2–3 seconds after releasing lever.",
+          "Persistent dripping after installation or filter replacement calls for water-system flushing to remove air.",
+          "Rear water leaks can result from loose water-line connections, including connections disturbed during door removal.",
+          "Dispenser water is chilled to 50°F (10°C), which the manual describes as normal.",
+          "Allow 24 hours after installation for water supply to cool completely, or 3 hours after dispensing a large amount.",
+          "After no recent use, discard the first glass if warm; ensure refrigerator is connected to a cold-water pipe.",
+          "If doors will not close, move obstructing food, reseat bins/shelves, and remove remaining packaging.",
+          "For sticky/difficult doors, clean gaskets and contact surfaces with mild soap and warm water, rinse, and dry with soft cloth.",
+          "Uneven doors require alignment/leveling; rolling or instability requires both brake feet tightened clockwise equally against the floor."
+        ]
+      },
+      {
+        "location": "p. 40, Performance Data Sheet",
+        "topic": "Filtration ratings and operating limitations",
+        "facts": [
+          "Water filtration system model P9WB2L/P9RFWB2L has rated capacity 200 gal. (757 L).",
+          "System is NSF-certified against NSF/ANSI 42, 53, and 401 for listed reductions; testing also cites CSA B483.1.",
+          "Average reduction examples: chlorine taste/odor 97.0%, Class I particles >99.9%, lead >99.3% at pH 6.5 and 98.6% at pH 8.5, live cysts >99.99%, and turbidity 96.9%.",
+          "Other listed reductions include benzene, dichlorobenzenes, carbofuran, toxaphene, atrazine, asbestos, lindane, tetrachloroethylene, ethylbenzene, trichlorobenzene, 2,4-D, styrene, toluene, endrin, atenolol, trimethoprim, linuron, estrone, and nonylphenol.",
+          "Application parameters: potable city/well water, 35–120 psi (241–827 kPa), water temperature 33°F–100°F (1°C–38°C), and service flow 0.75 gpm (2.84 L/min) at 60 psi (413.7 kPa).",
+          "Test conditions: pH 7.5 ±0.5 unless noted, 60 psig (413.7 kPa), 68°F–71.6°F (20°C–22°C), and 0.75 gpm (2.84 L/min).",
+          "Replacement filter is P9RFWB2L, part EDR2RXD1/EDR2RXD1B; cartridge must be changed at least every 6 months and flushed afterward.",
+          "Filter monitor measures water passing through the filter; actual performance may vary from laboratory results, and listed contaminants are not necessarily in the supply.",
+          "System is for cold water only and must comply with state/local laws; do not use unsafe/unknown-quality water without adequate disinfection."
+        ]
+      },
+      {
+        "location": "pp. 41, 43, Limited Warranty / At Your Service",
+        "topic": "Service identification, contacts, and warranty boundaries",
+        "facts": [
+          "Model and serial numbers are on the inside wall of the refrigerator compartment.",
+          "Before arranging repair, review Troubleshooting or visit www.kitchenaid.com/customer-service/; troubleshooting also lists kitchenaid.custhelp.com and www.kitchenaid.ca.",
+          "General and warranty service contacts: U.S. 1-800-422-1230; Canada 1-800-807-6777.",
+          "Have name, address, telephone number, model/serial numbers, clear problem description, and purchase proof including dealer/retailer details available.",
+          "Warranty service is exclusively through authorized KitchenAid service providers; proof of original purchase date is required.",
+          "First year covers factory-specified replacement parts and repair labor for qualifying original defects, or replacement at KitchenAid's discretion.",
+          "Years 2–5 cover parts and labor for qualifying non-cosmetic functional defects in the cavity liner and sealed system; liner coverage applies to cracking from defective materials/workmanship.",
+          "Years 6–10 cover sealed-system parts only, not labor; sealed system includes compressor, evaporator, condenser, dryer, and connecting tubing.",
+          "Warranty applies in the U.S. or Canada only when used in the country of purchase; outside these areas contact an authorized dealer.",
+          "Exclusions include commercial/non-residential/multiple-family use, improper installation or maintenance, consumable filters, non-genuine parts, unauthorized modifications, food/medicine loss, and access/removal or remote-travel costs. Cosmetic defects must be reported within 30 days."
+        ]
+      }
+    ]
+  },
+  {
+    "manual": {
+      "brand": "Samsung",
+      "model": "Various models; RF28K907* explicitly identified for door-gap adjustment",
+      "file": "samsung_RF28K9070SG/user-guide.pdf"
+    },
+    "sections": [
+      {
+        "location": "English pp. 4, 16–18 (PDF pp. 4, 16–18)",
+        "topic": "Scope, compartments, and door behavior",
+        "facts": [
+          "Instructions cover various models; components and features can differ by model and country.",
+          "Layout includes an upper fridge, lower freezer, and lower-right FlexZone; wine rack and Showcase Door apply only to applicable models.",
+          "Keep shelves, drawers, and baskets in their original positions for energy efficiency.",
+          "Do not open the Showcase when the inner case is open; the Showcase can be pushed back and damaged. Proper Showcase closure produces a click.",
+          "The vertical hinged section must be correctly positioned before closing the door to avoid scratching the other door; moisture can sometimes form on this section.",
+          "Forcefully closing one door can open the other door.",
+          "Opening the door automatically disables the ice-maker auger motor through an interlock switch."
+        ]
+      },
+      {
+        "location": "Operations—Feature panel, English pp. 36–38 (PDF pp. 36–38)",
+        "topic": "Temperature controls and display",
+        "facts": [
+          "Press Freezer repeatedly to select temperatures from 5 °F (-15 °C) to -8 °F (-23 °C).",
+          "Press Fridge repeatedly to select temperatures from 34 °F (1 °C) to 44 °F (7 °C).",
+          "After a temperature change, the panel displays the actual internal temperature until it reaches the selected temperature, then displays the new set temperature; reaching the new temperature takes time and does not require repeatedly resetting it.",
+          "Hold Door Alarm for 3 seconds to switch between Celsius and Fahrenheit."
+        ]
+      },
+      {
+        "location": "Operations—Power Freeze and Power Cool, English pp. 37–38 (PDF pp. 37–38)",
+        "topic": "Temporary accelerated cooling",
+        "facts": [
+          "Hold Freezer for 3 seconds to activate or deactivate Power Freeze; its indicator lights when active.",
+          "Power Freeze lowers freezer temperature and runs at full power for several hours, then returns to normal operation and the previous temperature setting.",
+          "For large quantities of food, activate Power Freeze at least 20 hours before loading the freezer.",
+          "Hold Fridge for 3 seconds to activate or deactivate Power Cool.",
+          "Power Cool lowers fridge temperature and runs at full power for several hours, then returns to normal operation and the previous temperature setting.",
+          "Power Cool is intended for rapidly cooling perishable food or cooling the fridge after its door has been left open.",
+          "Both accelerated modes increase power consumption; turn them off when not needed."
+        ]
+      },
+      {
+        "location": "Operations—Door Alarm and FlexZone, English pp. 38–39 (PDF pp. 38–39)",
+        "topic": "Door alarm and convertible compartment",
+        "facts": [
+          "Door Alarm is enabled by factory default; press Door Alarm to enable or disable it.",
+          "With Door Alarm enabled, leaving a door open for more than 2 minutes sounds the alarm and blinks its indicator.",
+          "To change the lower-right FlexZone mode, hold FlexZone for 3 seconds, then press repeatedly to cycle modes and release at the desired mode.",
+          "Freezer mode matches the main freezer temperature and is intended for frozen food.",
+          "Soft Freezing sets 23 °F (-5 °C) for keeping meat and fish fresh for an extended time.",
+          "Chill / Meat sets 30 °F (-1 °C) for foods such as steak, cold cuts, fish, bacon, and cheese.",
+          "Cool sets 41 °F (5 °C) for beverages used fairly quickly, including water, juice, soft drinks, and beer.",
+          "Do not store meat or food at the FlexZone Cool setting because it may spoil; changing or turning off the function can release blood from meat or moisture from food.",
+          "If FlexZone does not respond, hold Lighting/Control Lock for more than 3 seconds until the lock icon turns off, then hold FlexZone for more than 3 seconds."
+        ]
+      },
+      {
+        "location": "Operations—Feature panel, English pp. 40–41 (PDF pp. 40–41)",
+        "topic": "Lighting, locking, ice selection, and demonstration mode",
+        "facts": [
+          "The dispenser lamp normally lights only during dispensing; press Lighting to toggle continuous lighting.",
+          "Hold Lighting/Control Lock for 3 seconds to enable or disable Control Lock; locking disables all controls and prevents water and ice dispensing even when the lever is pressed.",
+          "Hold Ice Maker Off for 3 seconds to disable or re-enable ice production; selecting Cubed Ice or Crushed Ice does not override disabled ice making.",
+          "Press Cubed Ice or Crushed Ice to select the ice type; the corresponding indicator lights.",
+          "Cooling Off, also called Shop mode, leaves the fan motor and lights operating but stops the compressors, so neither fridge nor freezer cools.",
+          "Hold Fridge, Freezer, and Door Alarm together for 5 seconds to enter Cooling Off; a chime sounds and OFF appears on the temperature panel. Repeat the same hold for 5 seconds to exit."
+        ]
+      },
+      {
+        "location": "Operations—SmartThings and device authentication, English pp. 40, 42–44 (PDF pp. 40, 42–44)",
+        "topic": "Connected setup and remote capabilities",
+        "facts": [
+          "Install Samsung Electronics' SmartThings app from Google Play Store, Galaxy Apps, or Apple App Store; a Samsung account is required.",
+          "The manual specifies Android 6.0 (Marshmallow) or later, iOS 10.0 or later, and iPhone 6 or later; the app is optimized for Samsung Galaxy S and Galaxy Note smartphones.",
+          "App functionality can change without notice or support can be discontinued under the manufacturer's policy.",
+          "Supported networking is 2.4 GHz Wi-Fi with IEEE 802.11 b/g/n and Soft-AP; IEEE 802.11 n is recommended.",
+          "Recommended encryption is WPA/TKIP or WPA2/AES; newer or non-standard Wi-Fi authentication protocols are not supported.",
+          "For device authentication, follow app or device instructions and hold Control Lock for 5 seconds; the temperature panel displays on for 5 seconds before authentication. Authentication does not affect Control Lock.",
+          "Registration uses ADD NOW when detected, or the + device list; if absent, select Supported Devices, Refrigerator, and the specific model.",
+          "The app permits remote monitoring and control, but some refrigerator options or settings may not be remotely available.",
+          "Refrigerator settings show fridge and freezer set temperatures, Power Cool and Power Freeze status/control, FlexZone mode, and ice-maker status/control.",
+          "Home view and Master key are general SmartThings features available only on applicable models; the app also provides downloadable manuals, support contacts, and software/open-source information."
+        ]
+      },
+      {
+        "location": "Operations—SMART GRID Function, English pp. 45–47 (PDF pp. 45–47)",
+        "topic": "Demand-response modes and override",
+        "facts": [
+          "Smart Grid requires a separate electric-utility contract and service registration with a utility EMS supporting SEP (Smart Energy profile).",
+          "Demand response can control energy usage or delay functions during high electricity prices or demand; utility DAL/TALR signals operate as long as product performance is maintained.",
+          "Delay Appliance Load displays L3 and moderately reduces load by controlling cooling, defrosting, and ice making; it ends after the signaled duration, at most 4.5 hours, or when Override is activated.",
+          "Temporary Appliance Load Reduction displays L4 and aggressively reduces load by stopping the compressor and controlling defrosting and ice making; its maximum duration is 15 minutes.",
+          "L4 also ends immediately when a door is opened or closed, the dispenser is used, or Override is activated.",
+          "Override causes the refrigerator to ignore utility Smart Grid signals.",
+          "Hold Cubed Ice for 3 seconds to activate Override; a buzzer sounds and Or/on appears for 5 seconds. Or appears in the freezer display if a demand-response signal is received.",
+          "Hold Cubed Ice for 3 seconds again to deactivate Override; a buzzer sounds and Or/oF appears for 5 seconds.",
+          "Override can also be controlled through SmartThings Energy Management."
+        ]
+      },
+      {
+        "location": "Operations—MAC address and Energy Management, English pp. 46, 48–49 (PDF pp. 46, 48–49)",
+        "topic": "Network identification and energy scheduling",
+        "facts": [
+          "To display the MAC address, hold Freezer and Fridge together for 6 seconds until the temperature panel blinks, then press Freezer again; the refrigerator beeps.",
+          "The MAC address is displayed sequentially across the freezer/fridge temperature displays for 1 minute, then normal display resumes.",
+          "The panel displays -- / -- for an unknown MAC address or when Wi-Fi is not established or is lost.",
+          "Energy Management shows demand-response and Override status and accumulated power consumption; consumption data updates every 10 minutes.",
+          "Reported consumption can differ from product specifications depending on operating environment and stored food.",
+          "Delay Defrost Capability delays defrosting during a user-configured period in a 24-hour cycle; its schedule is changed in the app.",
+          "Default delay periods are 6 am–10 am from November 1–April 30 and 3 pm–7 pm from May 1–October 31.",
+          "The manual documents Smart Energy Profile 2.0 support for consumption reporting and demand response, plus Samsung OPEN API access for operating status, settings/messages, ice-maker status, door alarm, DR status, and defrost-delay scheduling/on-off control."
+        ]
+      },
+      {
+        "location": "Installation—Select a site and Flooring, English pp. 27–29 (PDF pp. 27–29)",
+        "topic": "Installation environment and dimensions",
+        "facts": [
+          "Install on a solid, level surface without carpeting or flooring that obstructs ventilation; the floor must support a fully loaded refrigerator.",
+          "Select a site out of direct sunlight, away from heat sources, with room for door operation, maintenance, and servicing.",
+          "Specified ambient operating range is 50 °F (10 °C) to 110 °F (43 °C).",
+          "Listed dimensions are depth 34 1/4 in (871 mm), width 35 3/4 in (908 mm), height 70 3/4 in (1797 mm), and overall height 71 7/8 in (1825 mm).",
+          "The clearance diagram shows a 2 in (50 mm) rear gap, 125° door opening, 59 5/8 in (1515 mm) total open-door width, side-wall opening clearance of 11 7/8 in (303 mm), and 49 in (1245 mm) depth with doors open 90°.",
+          "Additional diagram dimensions are 12 in (305 mm), 29 3/8 in (748 mm), 2 3/4 in (70 mm), and 1 3/4 in (43 mm); measurements can vary with measuring method.",
+          "Protect flooring with large cardboard pieces under the legs during installation movement; avoid unnecessary movement after positioning and protect the movement path with thick paper or cloth."
+        ]
+      },
+      {
+        "location": "Installation—Door removal for entrance, English pp. 19–26 (PDF pp. 19–26)",
+        "topic": "Door removal and reassembly limitations",
+        "facts": [
+          "Remove and reinstall doors if the refrigerator cannot pass through the entrance.",
+          "Required tools, not supplied, are Phillips and flat-head screwdrivers, 10 mm socket wrench, pliers, and 4 mm and 5 mm Allen wrenches.",
+          "Turn the refrigerator off before disconnecting electrical connectors; remove one door at a time to prevent falls and injury.",
+          "Fridge-door removal includes removing 3 top-cover screws, disconnecting wiring and the left-door water tube, removing the clamp, opening the door 90°, and lifting the hinge and door.",
+          "The right fridge door has no water tube.",
+          "Remove fridge doors before freezer doors; support each freezer door while pressing down its hinge shaft and lifting it away.",
+          "Reattach freezer doors before fridge doors; avoid damaging or stepping on wiring.",
+          "For fridge reassembly, hold the door open more than 90°, seat it on the middle hinge, route wires through the top hinge shaft, secure the clamp, and reconnect wiring.",
+          "Incorrect wire-connector attachment prevents display operation.",
+          "Secure the water coupler with its red clips to prevent leaks; keep clips out of children's reach."
+        ]
+      },
+      {
+        "location": "Installation—Levelling and door adjustment, English pp. 30–32 (PDF pp. 30–32)",
+        "topic": "Level, door height, and door gap",
+        "facts": [
+          "Level the refrigerator while empty on a flat, solid floor; keep the front slightly higher than the rear for safety.",
+          "Use a flat-head screwdriver on the front-leg levellers: clockwise raises the refrigerator and counterclockwise lowers it.",
+          "Door-height snap rings are supplied in 1 mm, 1.5 mm, 2 mm, and 2.5 mm sizes.",
+          "Raise and hold the lower door, then insert one suitably sized snap ring between the door and hinge.",
+          "Use only one snap ring; multiple rings can slip out or cause rubbing noise. Do not raise the door enough to contact the top cover.",
+          "For RF28K907* door-gap correction, remove 6 top-cover screws with the door closed and use a 4 mm Allen wrench on the top-right gap bolt.",
+          "Turn the gap bolt clockwise to widen the gap and counterclockwise to narrow it; leave electrical connectors intact and avoid tangling or stripping wires."
+        ]
+      },
+      {
+        "location": "Installation—Water dispenser line, English pp. 33–35 (PDF pp. 33–35)",
+        "topic": "Water connection, pressure, and initial flushing",
+        "facts": [
+          "Connect only to a potable cold-water supply; use new supplied hose sets, not reused old hoses.",
+          "The filter removes unwanted particles but does not sterilize water or destroy microorganisms; a separate purification system may be needed.",
+          "Required ice-making water pressure is 20–125 psi; below 20 psi, a booster pump can compensate.",
+          "Water-line installation kits cost extra; the manual recommends copper tubing with a 6 mm (1/4 in) compression nut.",
+          "Connection materials are 1/4 in copper tubing with a compression nut and ferrules, or 1/4 in plastic tubing with a molded bulb end and compression nut.",
+          "Do not use plastic tubing without its molded bulb end and do not overtighten the compression nut.",
+          "Keep the joined water-line section straight when relocating the connected refrigerator.",
+          "Turn on the supply and check for leaks; if drops or leakage appear, shut off the main supply, check connections, and tighten as necessary.",
+          "Fill the internal tank by pressing the water lever until water flows.",
+          "Before drinking or using initial water, flush 1 gallon through the filter, approximately 6 minutes; discard the first 1 or 2 ice buckets produced over 1–2 days after startup to remove line impurities retainable in the ice supply flow path."
+        ]
+      },
+      {
+        "location": "Installation—Water-line notes, Initial settings, and Final check; Safety—Installation cautions, English pp. 7, 35 (PDF pp. 7, 35)",
+        "topic": "Commissioning and installation checks",
+        "facts": [
+          "A normally functioning dispenser can fill a 5 3/4 oz (170 cc) cup in about 10 seconds.",
+          "If repairing or disassembling the water line, cut off 1/4 in of plastic tubing for a snug, leak-free reconnection.",
+          "Initial setup: plug in, verify the interior light, select the coldest setting, and wait about 1 hour; the freezer should become slightly chilled and the motor should run smoothly.",
+          "Wait until the set temperature is reached before using the refrigerator.",
+          "Installation cautions separately require allowing the powered appliance to stand for 2 hours before loading food.",
+          "Final checks include proper grounding, a flat and level installation with appropriate wall/cabinet clearance, firm floor support, free door movement, and automatic interior lighting."
+        ]
+      },
+      {
+        "location": "Operations—Special features, English pp. 50, 53 (PDF pp. 50, 53)",
+        "topic": "Water dispensing and normal water appearance",
+        "facts": [
+          "The dispenser offers chilled water, cubed ice, and crushed ice.",
+          "The upper lever A dispenses selected ice; lower lever B dispenses water without needing to select an ice type.",
+          "For both ice and water, dispense ice first, then move the glass down to the water lever.",
+          "If both levers are pressed simultaneously, only the first pressed lever operates.",
+          "Align the glass with the outlet and wait 1 second after dispensing before removing it to prevent spills.",
+          "After 2–3 days without dispenser use, water may have an abnormal taste or smell; discard the first 1–2 glasses. This is not identified as a system failure.",
+          "Temporary cloudiness is normal: filtration increases pressure and saturates water with oxygen and nitrogen; it should clear after a few seconds."
+        ]
+      },
+      {
+        "location": "Operations—Ice maker, English pp. 51–52; Troubleshooting—General, p. 64 (PDF pp. 51–52, 64)",
+        "topic": "Ice-production timing and recovery",
+        "facts": [
+          "After installation, run the refrigerator at least 24 hours, dispense 4–6 cubes, wait another 8 hours and dispense another 4–6 cubes, then wait another 16 hours before dispensing the first full glass of ice.",
+          "The ice-making section says that after consuming all ice at once, wait 8 hours before dispensing the first 4–6 cubes.",
+          "The troubleshooting table separately says to wait 12 hours for more ice after using all ice in the bucket.",
+          "Rapidly generated ice cubes may appear white; this is normal.",
+          "After a power failure, melted and jammed ice can prevent proper operation; empty the ice bucket before using the refrigerator again.",
+          "When turning ice making off, remove all remaining cubes to prevent clumping."
+        ]
+      },
+      {
+        "location": "Operations—Ice-maker diagnosis; Maintenance—Ice-maker bucket, English pp. 51–52, 55 (PDF pp. 51–52, 55)",
+        "topic": "Ice diagnostics and bucket handling",
+        "facts": [
+          "If ice does not dispense, check the ice maker by pressing Test on its side; a ding-dong chime sounds when pressed and another chime indicates proper operation.",
+          "If the ice-making chime repeats, contact the water-line installer or a local Samsung service center.",
+          "Do not repeatedly press Test after the tray contains ice or water; overflow or ice jamming may result.",
+          "Remove the bucket by supporting its bottom and side, gently lifting, and pulling it out slowly.",
+          "Empty clumped ice after extended nonuse; reinstall the bucket centered at the entrance.",
+          "If the bucket will not fit or seat firmly, turn the ice/helix screw 90° and retry.",
+          "If Ice Off blinks, remove and reinsert the bucket correctly.",
+          "Removing the ice bucket does not affect the refrigerator's thermal or mechanical performance.",
+          "Ice-making noise is normal; neither the ice maker nor water dispenser operates while the door is open.",
+          "Use only the supplied ice bucket; do not store food in it, force its cover, or insert hands or objects into the ice chute."
+        ]
+      },
+      {
+        "location": "Operations—Wine rack, English pp. 53–54 (PDF pp. 53–54)",
+        "topic": "Wine-rack placement and limits",
+        "facts": [
+          "Depending on model, the rack can be installed under a fridge shelf, in the FlexZone partition guide, or on top of the FlexZone sliding shelf.",
+          "Empty the rack before removal or installation.",
+          "For partition-guide installation, the rack front must fit the inner left-side guide; under-shelf installation must be fully inserted.",
+          "Do not store wine bottles in the freezer, in two rows, or taller than 330 mm; freezing, falling bottles, or door contact can break bottles and cause injury."
+        ]
+      },
+      {
+        "location": "Maintenance—Handle and care, English pp. 56–58 (PDF pp. 56–58)",
+        "topic": "Removing shelves, bins, and drawers",
+        "facts": [
+          "Fully open the corresponding door, lift the front of a tempered-glass shelf gently, and slide it out.",
+          "Reinstall a shelf front-high, engage the upper hook in the upper notch, lower it, then engage the lower hook in the lower notch.",
+          "Tempered-glass shelves are heavy; do not install upside down. Glass containers can scratch shelf surfaces.",
+          "Remove door bins by lifting and pulling straight out; marked lines on the top-bin section assist correct removal and reinsertion.",
+          "Remove fruit/vegetable drawers by gently lifting the front and sliding out; remove door bins first to avoid damage.",
+          "To remove the vegetable shelf, slide out the left vegetable drawer, slide in the right foldable shelf, support the vegetable shelf, and slide it out; reinstall in reverse order."
+        ]
+      },
+      {
+        "location": "Safety—Cleaning cautions; Maintenance—Cleaning, English pp. 12–13, 59 (PDF pp. 12–13, 59)",
+        "topic": "Cleaning procedure and prohibited methods",
+        "facts": [
+          "Unplug before cleaning or maintenance; clean interior and exterior with a moistened soft lint-free cloth or paper towel, dry thoroughly, then reconnect.",
+          "A clean sponge or soft cloth with mild detergent in warm water is permitted.",
+          "Remove dust or foreign matter from plug blades, terminals, and contact points with a clean dry cloth; do not use a wet or damp cloth on the plug.",
+          "Do not spray water directly inside or outside the refrigerator or spray cleaner directly onto the display.",
+          "Do not use benzene, thinner, bleach/Clorox, abrasive or harsh cleansers, window sprays, scouring cleansers, flammable fluids, muriatic acid, cleaning waxes, concentrated detergents, or petroleum-containing cleansers on exterior surfaces, plastic, liners, or gaskets.",
+          "Do not wash cold glass shelves or covers with warm water; sudden temperature change or impact can break them.",
+          "Do not use a hair dryer to dry the interior or a lit candle to remove odors."
+        ]
+      },
+      {
+        "location": "Operations—Filter Reset; Maintenance—Water filter, English pp. 41, 59–61 (PDF pp. 41, 59–61)",
+        "topic": "Filter interval and replacement",
+        "facts": [
+          "The filter indicator blinks red after about 6 months of original-filter use, typically about 320 gallons (1200 liters).",
+          "High-lime water can shorten filter life; poor dispensing can indicate a clogged filter that needs replacement even without a blinking indicator.",
+          "Use only Samsung-provided or Samsung-approved filters; unapproved filters can leak, damage the refrigerator, and cause electric shock.",
+          "Shut off the water supply before replacement; open the cover, rotate the cartridge knob counterclockwise 90° (1/4 turn), and pull the cartridge straight out.",
+          "A severely contaminated cartridge can be difficult to remove; the manual allows force to remove it. Empty and dry the filter tray to prevent overflow.",
+          "Insert the replacement and turn its knob clockwise to lock.",
+          "Hold Crushed Ice for 3 seconds to reset the filter life-cycle detector and extinguish the indicator.",
+          "Reopen the water valve and dispense water for about 7 minutes to remove impurities and air.",
+          "A new filter can briefly cause spurting or dripping because air entered the line; wipe floor water with a dry towel."
+        ]
+      },
+      {
+        "location": "Maintenance—Reverse osmosis, ordering filters, and LED lights, English p. 62 (PDF p. 62)",
+        "topic": "RO compatibility and replacement service",
+        "facts": [
+          "Supply pressure into a reverse-osmosis filtration system must be 35–120 psi (241–827 kPa).",
+          "Pressure from the RO system to the refrigerator cold-water line must be at least 40 psi (276 kPa).",
+          "For insufficient RO pressure, check and replace a blocked sediment filter, refill the RO water tank, and remove the refrigerator filter if it further reduces pressure.",
+          "Contact a licensed plumbing professional for additional RO information or servicing.",
+          "Order filters through a local Samsung service center or www.samsungparts.com.",
+          "LED lights are not user-serviceable; contact a local Samsung service center and do not attempt LED replacement because of electric-shock risk."
+        ]
+      },
+      {
+        "location": "Troubleshooting—General, English pp. 63–65 (PDF pp. 63–65)",
+        "topic": "Cooling, freezing, odors, and frost",
+        "facts": [
+          "For no operation or cooling, check power connection, temperature setting, sunlight/nearby heat, wall/cabinet ventilation clearance, and excessive food blocking internal airflow.",
+          "For food freezing in the fridge, raise an excessively low setting, consider a room temperature that is too low, and move high-water-content food away from the coldest areas or cooling vents.",
+          "For odors, remove spoiled or suspect food, clean regularly, and wrap strong-smelling food tightly or use airtight containers.",
+          "For frost on interior walls, clear air vents, distribute food evenly, and verify proper door closure.",
+          "Front-corner heat-proof piping helps prevent condensation; warmer corners or sides are not necessarily a system failure.",
+          "Extended door opening and humid air contacting cool exterior surfaces can produce condensation.",
+          "High surrounding humidity can cause condensation or water drops on or around the vertical mullion."
+        ]
+      },
+      {
+        "location": "Troubleshooting—General, English pp. 63–64 (PDF pp. 63–64)",
+        "topic": "Noise and water/ice troubleshooting",
+        "facts": [
+          "For unusual noise, check stable flat installation, ventilation clearance, and foreign objects inside or underneath the refrigerator.",
+          "Internal ticking caused by accessory expansion/contraction with temperature changes is normal.",
+          "Bubbling from circulating refrigerant is normal.",
+          "For no ice, check Ice Maker Off and hold it for 3 seconds if lit, verify water-line connection and open shutoff valve, and empty clumped ice.",
+          "The no-ice table specifies a freezer setting below 32 °F (0 °C), or 23 °F (-5 °C) in warm ambient air.",
+          "For a nonfunctioning water dispenser, check line connection, open shutoff valve, crushed or kinked tubing, and correct filter installation."
+        ]
+      },
+      {
+        "location": "Troubleshooting—SmartThings and Smart Grid, English pp. 66–67 (PDF pp. 66–67)",
+        "topic": "Connected-function fault checks",
+        "facts": [
+          "SmartThings is available only for applicable models; the old Samsung Smart Refrigerator app cannot connect to Samsung Smart Home models.",
+          "For an installed but unconnected app, log into a Samsung account, verify router operation, and register the refrigerator through the app.",
+          "Registration errors can result from access-point distance or surrounding electrical interference; wait and retry.",
+          "If connected but not operating, restart SmartThings or disconnect/reconnect the router.",
+          "The SmartThings troubleshooting table says to unplug the refrigerator and reconnect after 1 minute; the general usage caution on English p. 11 separately says to wait at least 5 minutes before reconnecting after disconnection.",
+          "For Energy Management failure, check router Internet service, refrigerator access-point connection, smartphone Internet access through that router, and the refrigerator Wi-Fi icon.",
+          "For Delay Defrost Capability failure, check the router/Internet and ensure L3 or L4 is not displayed.",
+          "ISP MAC-address registration or network firewall settings can prevent Internet access; contact the ISP, then a local Samsung service center or retailer if symptoms persist."
+        ]
+      },
+      {
+        "location": "Safety information—Installation and usage warnings, English pp. 4–11, 16 (PDF pp. 4–11, 16)",
+        "topic": "Electrical, refrigerant, and service safety",
+        "facts": [
+          "Use a dedicated individual outlet whose voltage matches the rating plate; ground the refrigerator securely and keep its plug accessible after installation.",
+          "Do not use a damaged cord/plug or loose outlet; do not trap, crush, twist, excessively bend, or roll over the cord, and unplug by gripping the plug.",
+          "If an extension cord is necessary, use only a grounded 3-wire cord with a 3-blade grounding plug and 3-slot receptacle, rated AC 115–120 V, 10 A or more.",
+          "Do not use gas pipes, telephone lines, or lightning attractors as an electrical ground; do not place portable multi-outlets or portable power supplies behind the appliance.",
+          "Damaged power cords require immediate manufacturer/service-agent replacement; refrigerator fuse changes require a qualified technician or service company.",
+          "Servicing must be performed by qualified/authorized personnel; do not independently repair, disassemble, or modify the refrigerator.",
+          "Refrigerant can be R-600a or R-134a; identify it from the compressor or interior rating label.",
+          "Do not damage the refrigerant circuit or use unapproved mechanical devices or other means to accelerate defrosting.",
+          "If a gas leak is detected, avoid flames and ignition sources, ventilate for several minutes, do not touch the appliance or cord, and do not use a ventilating fan.",
+          "For burning smell or smoke, unplug immediately and contact Samsung service; for flooding, shut off power and contact service. Large water/dust entry also requires disconnection and service contact."
+        ]
+      },
+      {
+        "location": "Safety information—Usage and disposal, English pp. 8–13 (PDF pp. 8–13)",
+        "topic": "Food, child, and disposal warnings",
+        "facts": [
+          "Supervise children; do not allow hanging on doors/bins, standing on drawers, or entering the refrigerator or drawers. Overloading a door can tip the refrigerator.",
+          "Keep fingers out of pinch points and never insert fingers or objects into dispenser outlets, the ice chute, or ice-maker bucket.",
+          "Do not touch freezer walls or frozen products with wet hands.",
+          "Do not store explosive aerosols, flammable/volatile substances, medicines, scientific materials, or products requiring strict temperature control.",
+          "Do not refreeze completely thawed frozen food; do not put glass bottles/containers or carbonated drinks in the freezer.",
+          "Keep internal air vents clear; blocked vents can cause overcooling and potentially break the water filter, causing leakage.",
+          "Use only potable water in water tanks and ice trays; tea, juice, and sports drinks can damage the refrigerator.",
+          "Do not store vegetable oil in door bins; leaked oil can crack the bin. Store opened oil in a cool shaded cupboard or pantry.",
+          "Before disposal, remove doors, door seals/latches, and leave shelves in place to reduce child entrapment risk.",
+          "Avoid damaging rear pipes before disposal; contact local authorities for safe disposal of flammable R-600a refrigerant and cyclopentane insulation gases."
+        ]
+      },
+      {
+        "location": "Limited Warranty and support, English pp. 68–72, 76 (PDF pp. 68–72, 76)",
+        "topic": "Service access and warranty boundaries",
+        "facts": [
+          "US warranty: 1 year parts and labor; 5 years parts and labor on the sealed refrigeration system only, comprising compressor, evaporator, condenser, drier, and connecting tubing.",
+          "US Digital Inverter Compressor warranty: 10 years for the part and 5 years labor.",
+          "US coverage requires purchase and use in the United States, installation/operation/maintenance per instructions, proof of purchase, and Samsung-authorized warranty service.",
+          "US in-home service is subject to authorized-servicer geographic availability; the product must be unobstructed and accessible. Travel charges or customer transport may be required where authorized service is unavailable.",
+          "US replacement parts/products receive the remaining original warranty or 90 days, whichever is longer.",
+          "Canada warranty: labor 1 year in-home, parts 1 year, inverter compressor 10 years part only; in-home service is not available in all areas and a dated original receipt is required.",
+          "Warranty exclusions include misuse, improper installation or maintenance, unauthorized repairs/modifications, commercial use, and specified external damage; installation corrections and instructional visits/customer adjustments described in the manual are not covered.",
+          "Samsung contact: 1-800-SAMSUNG (726-7864); support websites are www.samsung.com/us/support, www.samsung.com/ca/support, and www.samsung.com/ca_fr/support.",
+          "The manual directs users needing repair or reinstallation to a Samsung service center and provides how-to videos at www.samsung.com/spsn."
+        ]
+      }
+    ]
+  },
+  {
+    "manual": {
+      "brand": "Samsung",
+      "model": "RF28K9070; RF22K9381; RF28K9380",
+      "file": "samsung_RF28K9070SG/repair-guide.pdf"
+    },
+    "sections": [
+      {
+        "location": "Page 1, Important Safety Notice and Support Information",
+        "topic": "Service scope, safety, and support",
+        "facts": [
+          "This is a 'For Technicians Only' service data sheet intended for people with electrical, electronic, and mechanical experience acceptable in the appliance repair trade.",
+          "Attempting major-appliance repair can cause personal injury and property damage; the manufacturer or seller disclaims liability arising from use of the sheet.",
+          "Technical support numbers: 1-888-751-4086 for ASC/SSD and 1-866-894-0637 for FE/ME.",
+          "MCP and e-learning support: 1-800-749-9421 and e-learning@sea.samsung.com.",
+          "The document provides troubleshooting, diagnostics, component-removal guidance, board layouts, and wiring rather than a complete consumer installation or operating guide."
+        ]
+      },
+      {
+        "location": "Page 1, control-panel illustrations and Demo MODE / Cooling off Mode",
+        "topic": "Operating controls and cooling-off mode",
+        "facts": [
+          "Illustrated controls include Freezer/Power Freeze, Fridge/Power Cool, Door Alarm, Lighting/Control Lock, FlexZone, Ice Maker Off, Cubed Ice, and Crushed Ice.",
+          "FlexZone labels shown include Freezer, Soft Freezing, Chill/Meat, and Cool; this sheet does not state their temperature settings.",
+          "Power Freeze, Power Cool, FlexZone, Ice Maker Off, Control Lock, Dispenser Lock, and Filter Reset are labeled with 3-second holds on the illustrated panel.",
+          "To enter Demo/Cooling off mode, hold Freezer, Fridge, and Door Alarm for 6 seconds until '0–FF' appears; repeat to exit."
+        ]
+      },
+      {
+        "location": "Pages 1 and 3, Load Mode",
+        "topic": "Viewing operating-load status",
+        "facts": [
+          "Hold Freezer, Fridge, and Flex Zone for 6 seconds; all on/off LEDs blink. Release the buttons to view load status.",
+          "Load mode indicates operating status through individual display segments and FlexZone indicators rather than presenting ordinary temperature readings.",
+          "Reported loads include refrigerator, freezer, compressor-room, convertible-zone, and ice-room fans; compressor; freezer and convertible-zone defrost heaters; refrigerant valves; French heater; ice-bucket-full state; Demo mode; and Wi-Fi state.",
+          "Ambient overload indication applies at 34°C or higher; low-temperature indication applies at 21°C or lower.",
+          "At an external temperature of 22°C–33°C, the refrigerator digit's 'e' and 'f' ambient-status segments are both off.",
+          "Wi-Fi indicator: off means not connected to the access point or Internet; blinking means router/access point connected; on means Internet connected."
+        ]
+      },
+      {
+        "location": "Page 1, Force Mode / Defrost and operating table",
+        "topic": "Forced cooling and defrost sequence",
+        "facts": [
+          "Hold Freezer and Flex Zone for 6 seconds until the screen goes blank and a beep sounds; press Flex Zone again to enter mode 1.",
+          "The illustrated sequence is mode 1 'FF', mode 2 'FF r', mode 3 'FF F', mode 4 'FF C', and mode 5 'Fd'.",
+          "Mode 5 is forced defrost; the sheet says all heaters turn on.",
+          "The four forced-cooling modes each have an operating time of 24 hours.",
+          "In 'FF', freezer and FlexZone fans run continuously, the refrigerator fan is temperature-controlled, and F, R, and CV valves use swing operation.",
+          "In 'FF r', all three compartment fans run continuously; R valve is on and F/CV valves are off.",
+          "In 'FF F', all three compartment fans run continuously; F valve is on and R/CV valves are off.",
+          "In 'FF C', all three compartment fans run continuously; CV valve is on and F/R valves are off.",
+          "After advancing past mode 5, the screen is blank; leaving it alone for 1 minute returns operation to normal."
+        ]
+      },
+      {
+        "location": "Pages 1 and 4, Diagnostic Mode",
+        "topic": "Entering self-diagnostics",
+        "facts": [
+          "Hold Freezer and Fridge for 6 seconds; the screen blinks. Continue holding until a blank screen or error codes appear.",
+          "Diagnostic mode exits after 1 minute.",
+          "Error-code details are provided on pages 4–6."
+        ]
+      },
+      {
+        "location": "Page 2, DC FAN MOTORS",
+        "topic": "Fan control and test behavior",
+        "facts": [
+          "Brushless DC fans save energy and operate at two speeds; the main PCB reads fan-speed information.",
+          "The sheet states that a speed exceeding 600 RPM, a speed that is too slow, or a stopped fan disables the fan-drive circuit.",
+          "The circuit retries after 10 seconds with 3 seconds of DC voltage. After 5 cycles of 10 seconds off and 3 seconds on, the circuit is disabled for 10 minutes.",
+          "For voltage testing, power off and back on, wait 10–60 seconds for fan voltage, and check the motor supply; average reading is 9 VDC.",
+          "Receiving 3 seconds of voltage every 10 seconds during the 5 retry cycles indicates the main PCB is good.",
+          "Forced Freeze mode may be needed to activate fans/compressor.",
+          "Door switches control evaporator fans; switches must be closed for motor testing, with a 10–60-second delay.",
+          "Ice blocking the evaporator can restrict airflow, cause fan over-RPM, and stop the fan. Remove ice and recheck.",
+          "If the fan blade is ice-blocked, remove power, defrost, and check the motor again; if the blade area is clear, the sheet identifies the motor as faulty.",
+          "Continuous fan errors appear on the front-panel display."
+        ]
+      },
+      {
+        "location": "Page 2, Heat Release Ice production Explanation",
+        "topic": "Automatic ice production and fault retry",
+        "facts": [
+          "After water fill, the control board checks the eject thermistor on the ice-maker head.",
+          "The sheet states that a thermistor temperature lower than 18.5 degrees for more than 5 seconds completes ice production; the unit for 18.5 degrees is not specified.",
+          "The ice maker harvests only if the bucket is not sensed as full.",
+          "An ice-maker operating fault stops operation for 3 hours; operation is checked every 3 hours until it works properly."
+        ]
+      },
+      {
+        "location": "Page 2, Heat Release I/M Test Mode",
+        "topic": "Ice-maker harvest test",
+        "facts": [
+          "Hold ICE TEST S/W for at least 1.5 seconds to start harvest.",
+          "If the ice-maker thermistor is below 0 degrees, the heater runs for about 2 minutes; if temperature exceeds 0 degrees, the heater runs for 30 seconds. Temperature units are not specified.",
+          "The description then states that after 30 seconds of heater operation, the heater turns off and the harvest motor turns on.",
+          "The harvest motor rotates in the right direction for about 3 minutes, then the water-supply valve turns on and subsequently off to complete the test.",
+          "If the operation is not completed within 6 minutes, the ice maker enters fault mode."
+        ]
+      },
+      {
+        "location": "Page 2, FREEZER TEMPERATURE CONTROL BY THE ICE MAKER",
+        "topic": "Ice demand changes freezer temperature",
+        "facts": [
+          "The freezer interior is set to -14°F until the ice bucket is full.",
+          "Once the bucket is full, the freezer maintains its original set temperature.",
+          "Using ice causes the freezer to be set to -14°F again.",
+          "Selecting 'Ice Off' allows control by the freezer's set temperature.",
+          "If water is not connected, the freezer remains at -14°F unless 'Ice Off' is selected."
+        ]
+      },
+      {
+        "location": "Page 7, General—ice maker and water dispenser",
+        "topic": "Water and ice troubleshooting; installation-related checks",
+        "facts": [
+          "After all ice in the bucket has been used, the sheet says to wait 12 hours for more ice.",
+          "For no ice, check whether the Ice Maker Off icon is lit; the sheet also refers to turning the ice maker on through Family Hub's Fridge Manager.",
+          "For no ice, verify the freezer temperature is set properly, the water tank contains water, and the bucket has no ice clumps; empty a clumped bucket and try again.",
+          "For a nonfunctioning dispenser, check whether the water tank is frozen; if so, select a higher refrigerator temperature.",
+          "Verify that the water tank contains water and that both the tank and water filter are installed properly.",
+          "No water-pressure requirement, plumbing hookup procedure, installation clearance, leveling procedure, or filter-replacement interval is supplied in this sheet."
+        ]
+      },
+      {
+        "location": "Page 7, General—warm surfaces, sounds, frost, condensation, and odors",
+        "topic": "Normal behavior and routine maintenance",
+        "facts": [
+          "Front-corner piping helps prevent condensation; at higher ambient temperatures it may be less effective, which the sheet says is not a system failure.",
+          "Exterior condensation can result from humid air contacting a cool refrigerator surface or from a door being left open for an extended period.",
+          "Bubbling sounds are normal and come from circulating refrigerant.",
+          "For odors, remove spoiled or suspect food, clean the refrigerator regularly, and tightly wrap or airtight-store strong-smelling food.",
+          "For interior frost, keep food from blocking vents, arrange food evenly for ventilation, and ensure doors close properly.",
+          "Interior-wall or vegetable-area condensation can result from uncovered high-water-content food or prolonged door opening; cover food or use sealed containers."
+        ]
+      },
+      {
+        "location": "Page 8, Samsung Smart Home - Troubleshooting",
+        "topic": "App compatibility and connectivity",
+        "facts": [
+          "The stated Samsung Smart Home app requirements are Android 4.0 (ICS) or higher, or iOS 7.0 or higher.",
+          "The app works only with applicable models; the old Samsung Smart Refrigerator app cannot connect to Samsung Smart Home models.",
+          "A Samsung account login is required; users without an account are directed to the app's account-creation instructions.",
+          "If the app is installed but not connected, check router operation; an unlit refrigerator Wi-Fi icon indicates no established network connection.",
+          "Use the app to connect and register the refrigerator to the home's access point.",
+          "Registration through Easy Connection may fail because of access-point distance or surrounding electrical interference; wait and retry.",
+          "If connected but not running, restart the app or disconnect/reconnect the router; another listed remedy is unplugging the refrigerator and reconnecting it after 1 minute."
+        ]
+      },
+      {
+        "location": "Page 2, sensor chart and DC measurement cautions",
+        "topic": "Sensor reference values and measurement grounding",
+        "facts": [
+          "DC-component voltage measurements must use circuit ground, such as a marked GND on the main PCB; using chassis ground produces incorrect measurements.",
+          "Sensor resistance over 100 kΩ is considered open; resistance under 2 kΩ is considered shorted.",
+          "A sensor can also report incorrect values because it is out of tolerance.",
+          "The temperature/resistance/voltage chart spans -29.2°F to 100.4°F.",
+          "Chart examples: -29.2°F = 64,227 Ω and 4.326 V; -0.4°F = 29,350 Ω and 3.729 V; 32.0°F = 13,290 Ω and 2.853 V; 77.0°F = 5,000 Ω and 1.675 V; 100.4°F = 3,204 Ω and 1.213 V."
+        ]
+      },
+      {
+        "location": "Page 4, diagnostic error table",
+        "topic": "Sensor fault codes and specified test points",
+        "facts": [
+          "Sensor faults generally call for checking open/short conditions.",
+          "Code 1, freezer sensor: CN30 pins 1–3, specified range 1.0–4.5 V.",
+          "Code 2, refrigerator sensor: CN30 pins 1–5, 1.0–4.5 V.",
+          "Code 4, freezer defrost sensor: CN30 pins 1–4, 1.0–4.5 V.",
+          "Code 5, refrigerator defrost sensor: CN30 pins 1–6, 1.0–4.5 V.",
+          "Code 6, ambient sensor: CN30 pins 1–2, 1.0–4.5 V.",
+          "Code 9, convertible-zone sensor: CN30 pins 11–12, 0.8–4.1 V.",
+          "Code 11, convertible-zone defrost sensor: CN30 pins 11–13, 0.8–4.1 V.",
+          "Code 13, humidity sensor: CN30 pins 7–9, 0.8–4.1 V.",
+          "Code 14, refrigerator ice-maker sensor: CN90 pins 3–8, 1.0–4.5 V; code 15, ice-room sensor: CN30 pins 10–11, 1.0–4.5 V; code 16, refrigerator humidity sensor: CN30 pins 7–8, 0.8–4.1 V."
+        ]
+      },
+      {
+        "location": "Pages 4–5, fan and defrost diagnostic errors",
+        "topic": "Fan and defrost electrical checks",
+        "facts": [
+          "Fan error voltage specifications are 7–12 V: code 21 freezer fan at CN74 pins 1–4; code 22 refrigerator fan at CN74 pins 1–3; code 23 compressor-room fan at CN74 pins 1–6.",
+          "Code 31 convertible-zone fan uses CN74 pins 1–5, 7–12 V; code 40 ice-maker fan uses CN52 pins 1–6, 7–12 V.",
+          "Code 24 freezer defrost: with power off and CN70_1 disconnected, measure CN70_1 pins 7–3.",
+          "Code 29 convertible-zone defrost: with power off and the specified CN70 connection disconnected, measure CN70_1 pins 7–1.",
+          "Both defrost checks specify '63(230) ohm ±7%' and state that resistance varies with input power; the sheet does not explain the parenthetical value.",
+          "For these defrost circuits, 0 Ω indicates a heater short and infinite resistance indicates an open wire/bimetal.",
+          "Codes 35 and 37 are labeled 'Freezer low regist' and 'Convertible zone low regist'; no substantive diagnostic procedure is supplied."
+        ]
+      },
+      {
+        "location": "Page 5, ice-maker function, heater, and communication errors",
+        "topic": "Component and communication service guidance",
+        "facts": [
+          "Code 39 is an ice-maker function error; after replacing Ice Maker (R), reconnect refrigerator power and check operation.",
+          "Code 41 is main-to-panel communication error; code 44 is main-to-inverter communication error. The sheet refers to cable checks and oscilloscope diagnosis before replacing the corresponding boards.",
+          "Code 46 is I/O expander communication error; main PCB replacement is recommended.",
+          "Code 61 ice-duct heater: disconnect CN51 and measure pins 4–6; specified resistance is 135 Ω ±7%, with variation by input power. Power must be off.",
+          "Code 65 ice-bucket heater: disconnected CN51 pins 4–7, 135 Ω ±7%.",
+          "Code 66 door-handle heater: disconnected CN51 pins 1–2, 135 Ω ±7%.",
+          "For these heater checks, 0 Ω indicates a short; infinite resistance is associated with wiring/open-circuit trouble, although the code 61 infinity description is incomplete."
+        ]
+      },
+      {
+        "location": "Page 5, codes 71–73",
+        "topic": "Abnormal compartment temperatures",
+        "facts": [
+          "Code 71 is freezer abnormal temperature, code 72 is refrigerator abnormal temperature, and code 73 is convertible-zone chill error.",
+          "Check for prolonged door opening or hot food stored in the affected compartment.",
+          "When the cause is removed, the code disappears after a predetermined period; the duration is not specified."
+        ]
+      },
+      {
+        "location": "Page 6, compressor errors and display communication notice",
+        "topic": "Compressor and inverter diagnosis",
+        "facts": [
+          "Codes 81 and 82 are compressor run error and compressor IPM fault; check inverter-PCB soldering/shorted parts, whether the nominal DC 15 V output is below 13.5 V, and compressor/refrigeration-cycle condition.",
+          "Code 83 is compressor current error; check compressor wiring, inverter-PCB soldering/shorts, and compressor/refrigeration-cycle condition.",
+          "Code 84 is compressor motor stall; check compressor/cycle, input voltage, and inverter-PCB soldering/shorts.",
+          "Code 85 is compressor low voltage and occurs at an input of AC 106 V or lower; check input voltage.",
+          "A separate display-to-main-PCB communication-error illustration directs the technician to check connections."
+        ]
+      },
+      {
+        "location": "Page 9, Removal of Ice Bucket and Ice Maker",
+        "topic": "Ice-maker removal and damage precautions",
+        "facts": [
+          "The procedure begins by waiting 5 minutes after manual defrost of the freezer and fresh-food compartments, referencing forced-defrost troubleshooting.",
+          "Lift the ice bucket and pull it out; remove the wire-housing-cover screw and cover, then disconnect the ice-maker housing connector.",
+          "Remove the duct-tray-ice screw; use a flat-blade screwdriver to push the duct right and release its locking tab.",
+          "Push the refrigerant pipe slightly down to separate it from the ice-maker assembly.",
+          "Press the hook and pull out the ice maker; push the duct tray down while carefully removing the ice maker.",
+          "Do not damage tray grommets or the refrigerant tube during removal."
+        ]
+      },
+      {
+        "location": "Page 9, Removal of the Auger Motor Assy",
+        "topic": "Auger assembly removal",
+        "facts": [
+          "Disconnect the FAN-AUGER-ASSY connector.",
+          "Hold the bottom hook and lift to release the assembly from its locking tab.",
+          "Lift the FAN-AUGER-ASSY out of the ice-maker compartment."
+        ]
+      },
+      {
+        "location": "Page 10, About Natural Defrosting and TDM 4 Way Valve",
+        "topic": "Defrost concept and refrigerant distribution",
+        "facts": [
+          "Natural defrosting runs the fan when cooling is not operating to remove evaporator frost and raise refrigerator humidity to help keep food fresh.",
+          "The illustrated parallel refrigeration cycle uses one compressor.",
+          "Swing operation moves the internal pad of the 4-way valve to send refrigerant to each evaporator.",
+          "The TDM valve has one input from the drier and three outputs to evaporators.",
+          "Tube identification: fresh-food section yellow; freezer section no color; convertible zone red."
+        ]
+      },
+      {
+        "location": "Pages 11–12, Main Board of Fridge Layout, SMPS, Inverter Board, and Wiring Diagram",
+        "topic": "Electrical service references and source inconsistencies",
+        "facts": [
+          "AC input and high voltage are present at SMPS and inverter-PCB power terminals; the sheet cautions technicians during repair and measurement.",
+          "The SMPS output-terminal list is pins 1 and 2: 12 V; pins 3 and 4: GND; pin 5: 5 V.",
+          "The inverter illustration labels AC 115 V input and a control connector with pin 1 DC 5 V, pin 2 GND, pin 3 compressor RPM, and pin 4 compressor feedback.",
+          "The main-board layout identifies connectors for sensors, fans, door switches, heaters, lighting, ice making, dispensing, communication, and the step-motor valve; page 12 supplies a wiring diagram.",
+          "CN74 layout identifies pin 1 GND, pin 3 refrigerator fan, pin 4 freezer fan, pin 5 convertible-zone fan, and pin 6 compressor-room fan.",
+          "Some connector assignments differ across the sheet: page 4 diagnostic CN30 test points for convertible-zone, humidity, and ice-room sensors do not match the page 11 CN30 layout/page 12 wiring assignments.",
+          "Page 11 CN51 layout identifies pins 5 and 6 as ice-room and ice-drain heater connections and pin 7 as NC, whereas page 5 heater checks use pins 4–6 and 4–7 and also specify a door-handle heater at pins 1–2.",
+          "These differing connector descriptions are preserved as source limitations rather than reconciled."
+        ]
+      }
+    ]
+  }
+]

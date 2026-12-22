@@ -1,0 +1,6 @@
+Read the attached original refrigerator manual PDF and extract a compact, comprehensive
+evidence packet for later cross-manual question authoring. Use only the PDF. Cover operating controls,
+temporary modes, installation, water and ice behavior, maintenance, troubleshooting, warnings, diagnostics,
+and service guidance that could support big-picture comparisons. Preserve exact numbers and limitations.
+For each evidence group, give the PDF section/page location, a short topic, and concise factual claims.
+Do not write evaluation questions. Return JSON only.

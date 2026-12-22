@@ -1,0 +1,48 @@
+{"ts": "2026-10-28T07:17:35.434665+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "row_start", "question_id": "BND-E03", "index": 0}
+{"ts": "2026-10-28T07:17:35.464260+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "manual_retrieve_start", "question_id": "BND-E03", "index": 0}
+{"ts": "2026-10-28T07:17:42.442001+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "manual_retrieve_done", "question_id": "BND-E03", "index": 0, "retrieval_ms": 931}
+{"ts": "2026-10-28T07:17:42.442314+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "answer_start", "question_id": "BND-E03", "index": 0}
+{"ts": "2026-10-28T07:17:45.232601+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "answer_done", "question_id": "BND-E03", "index": 0, "answer_ms": 2789}
+{"ts": "2026-10-28T07:17:45.233291+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "judge_start", "question_id": "BND-E03", "index": 0}
+{"ts": "2026-10-28T07:17:46.379877+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "judge_done", "question_id": "BND-E03", "index": 0, "judge_ms": 1146}
+{"ts": "2026-10-28T07:17:46.380917+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "row_done", "question_id": "BND-E03", "index": 0, "judge_pass": true, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:17:46.381789+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "row_start", "question_id": "BND-E08", "index": 1}
+{"ts": "2026-10-28T07:17:46.388203+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "manual_retrieve_start", "question_id": "BND-E08", "index": 1}
+{"ts": "2026-10-28T07:17:50.614384+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "manual_retrieve_done", "question_id": "BND-E08", "index": 1, "retrieval_ms": 1001}
+{"ts": "2026-10-28T07:17:50.615590+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "answer_start", "question_id": "BND-E08", "index": 1}
+{"ts": "2026-10-28T07:17:53.392374+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "answer_done", "question_id": "BND-E08", "index": 1, "answer_ms": 2775}
+{"ts": "2026-10-28T07:17:53.392848+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "judge_start", "question_id": "BND-E08", "index": 1}
+{"ts": "2026-10-28T07:17:54.663418+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "judge_done", "question_id": "BND-E08", "index": 1, "judge_ms": 1270}
+{"ts": "2026-10-28T07:17:54.664705+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "row_done", "question_id": "BND-E08", "index": 1, "judge_pass": false, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:17:54.666138+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "row_start", "question_id": "BND-H02", "index": 2}
+{"ts": "2026-10-28T07:17:54.702673+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "manual_retrieve_start", "question_id": "BND-H02", "index": 2}
+{"ts": "2026-10-28T07:17:59.680326+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "manual_retrieve_done", "question_id": "BND-H02", "index": 2, "retrieval_ms": 661}
+{"ts": "2026-10-28T07:17:59.680647+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "answer_start", "question_id": "BND-H02", "index": 2}
+{"ts": "2026-10-28T07:18:01.035553+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "answer_done", "question_id": "BND-H02", "index": 2, "answer_ms": 1354}
+{"ts": "2026-10-28T07:18:01.035832+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "judge_start", "question_id": "BND-H02", "index": 2}
+{"ts": "2026-10-28T07:18:02.577303+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "judge_done", "question_id": "BND-H02", "index": 2, "judge_ms": 1541}
+{"ts": "2026-10-28T07:18:02.578187+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "row_done", "question_id": "BND-H02", "index": 2, "judge_pass": true, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:18:02.578984+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "row_start", "question_id": "BND-H07", "index": 3}
+{"ts": "2026-10-28T07:18:02.586045+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "manual_retrieve_start", "question_id": "BND-H07", "index": 3}
+{"ts": "2026-10-28T07:18:07.554737+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "manual_retrieve_done", "question_id": "BND-H07", "index": 3, "retrieval_ms": 665}
+{"ts": "2026-10-28T07:18:07.555193+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "answer_start", "question_id": "BND-H07", "index": 3}
+{"ts": "2026-10-28T07:18:09.189097+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "answer_done", "question_id": "BND-H07", "index": 3, "answer_ms": 1633}
+{"ts": "2026-10-28T07:18:09.189793+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "judge_start", "question_id": "BND-H07", "index": 3}
+{"ts": "2026-10-28T07:18:10.349897+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "judge_done", "question_id": "BND-H07", "index": 3, "judge_ms": 1159}
+{"ts": "2026-10-28T07:18:10.350718+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "row_done", "question_id": "BND-H07", "index": 3, "judge_pass": true, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:18:10.351442+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "row_start", "question_id": "BND-H08", "index": 4}
+{"ts": "2026-10-28T07:18:10.358297+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "manual_retrieve_start", "question_id": "BND-H08", "index": 4}
+{"ts": "2026-10-28T07:18:14.211066+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "manual_retrieve_done", "question_id": "BND-H08", "index": 4, "retrieval_ms": 687}
+{"ts": "2026-10-28T07:18:14.211751+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "answer_start", "question_id": "BND-H08", "index": 4}
+{"ts": "2026-10-28T07:18:15.898557+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "answer_done", "question_id": "BND-H08", "index": 4, "answer_ms": 1686}
+{"ts": "2026-10-28T07:18:15.899058+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "judge_start", "question_id": "BND-H08", "index": 4}
+{"ts": "2026-10-28T07:18:17.287954+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "judge_done", "question_id": "BND-H08", "index": 4, "judge_ms": 1388}
+{"ts": "2026-10-28T07:18:17.288683+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "row_done", "question_id": "BND-H08", "index": 4, "judge_pass": false, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:18:17.289361+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "row_start", "question_id": "BND-H10", "index": 5}
+{"ts": "2026-10-28T07:18:17.295422+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "manual_retrieve_start", "question_id": "BND-H10", "index": 5}
+{"ts": "2026-10-28T07:18:21.787361+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "manual_retrieve_done", "question_id": "BND-H10", "index": 5, "retrieval_ms": 895}
+{"ts": "2026-10-28T07:18:21.787669+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "answer_start", "question_id": "BND-H10", "index": 5}
+{"ts": "2026-10-28T07:18:22.861489+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "answer_done", "question_id": "BND-H10", "index": 5, "answer_ms": 1073}
+{"ts": "2026-10-28T07:18:22.862351+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "judge_start", "question_id": "BND-H10", "index": 5}
+{"ts": "2026-10-28T07:18:24.601358+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "judge_done", "question_id": "BND-H10", "index": 5, "judge_ms": 1738}
+{"ts": "2026-10-28T07:18:24.603663+00:00", "run_id": "b20-evo18-d7-v3-goldfix-six-20261028", "step": "row_done", "question_id": "BND-H10", "index": 5, "judge_pass": false, "ticket_hit_in_packet": false}

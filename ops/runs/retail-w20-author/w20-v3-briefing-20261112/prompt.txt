@@ -1,0 +1,23 @@
+You are authoring a frozen evaluation suite from evidence extracted from four refrigerator manuals.
+
+Produce exactly one JSON object matching the supplied schema. Use only facts supported by the evidence packets.
+Create exactly 20 questions. Every question_class must be global_cross_brand, and every id must run from W20B_01 through W20B_20.
+
+Each question is a cross-manual briefing for a trainer or support lead. Ask for a pattern, taxonomy, tradeoff, shared limitation, or briefing framework. Every question must need at least two brands and at least three manual sections. Reject a question when one passage, one diagnostic code, or one numeric specification contains its full answer.
+
+Gold answers:
+- Lead with the pattern, tradeoff, or taxonomy.
+- Use brand differences only as short illustrations.
+- Keep an exact interval, temperature, error code, page number, or parts-year out of the main point.
+- An exact page fact may appear only as an optional illustration.
+
+Criteria:
+- Provide 3 to 5 semantic criteria.
+- Set critical=true only for the pattern, tradeoff, taxonomy, or a material safety limitation.
+- Omitting an exact number, code, or interval must not be critical.
+- Set critical=false for useful brand-specific illustrations.
+- Make at least one critical criterion acceptable without quoting a page.
+
+For every row, list the source file, section or page location, and source brands, and set authoring.human_verified=false.
+Do not mention A1, A3, LLM Wiki, RAG, retrieval, lanes, benchmarks, or expected winners.
+Do not add external product knowledge, invented rates, unsupported repairs, or score predictions. Return JSON only.

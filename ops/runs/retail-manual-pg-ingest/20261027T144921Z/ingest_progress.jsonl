@@ -1,0 +1,2 @@
+{"type": "progress", "step": "ingest_lane_start", "lane": "B"}
+{"type": "progress", "step": "ingest_lane_done", "lane": "B", "elapsed_sec": 12, "chunk_count": 592}

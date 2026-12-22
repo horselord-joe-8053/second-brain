@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0",
+  "run_id": "a2-p1b-smoke-hybrid",
+  "kind": "smoke",
+  "git_head": "ca9c8a3c8adca01fc8e82a7705f84ada86e3a110",
+  "question_count": 2,
+  "lane_ids": [
+    "B"
+  ],
+  "config_snapshot": {
+    "schema_version": "1.0",
+    "search_top_k": 5,
+    "query_template": "{model_id} {question}",
+    "page_prefix_chars": 8000,
+    "insufficient_literal": "Insufficient_Information_Based_On_Given_PDF",
+    "evidence_mode": "page_prefix",
+    "answer": {
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "temperature": "0"
+    },
+    "judge": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "temperature": "0"
+    },
+    "smoke_question_ids": [
+      "samsung_RF28K9070SG-E01",
+      "samsung_RF28K9070SG-H01"
+    ],
+    "retail_raw_rag": {
+      "embedding": {
+        "provider": "openai",
+        "model": "text-embedding-3-small",
+        "batch_size": 32,
+        "timeout_sec": 120
+      },
+      "retrieval": {
+        "default_mode": "vector",
+        "rrf_k": 60
+      },
+      "agentic": {
+        "enabled": false,
+        "max_loops": 1
+      }
+    },
+    "run_profiles": {
+      "MANUAL_B_RAW_VECTOR": {
+        "retrieval_mode": "raw_rag",
+        "raw_retrieval": "vector",
+        "lanes": "B"
+      },
+      "MANUAL_B_RAW_HYBRID": {
+        "retrieval_mode": "raw_rag",
+        "raw_retrieval": "hybrid_rrf",
+        "lanes": "B",
+        "d5": {
+          "rerank": {
+            "enabled": "false"
+          },
+          "verifier": {
+            "enabled": "false"
+          },
+          "agentic": {
+            "enabled": "false"
+          }
+        }
+      },
+      "MANUAL_B_RAW_HYBRID_RERANK": {
+        "retrieval_mode": "raw_rag",
+        "raw_retrieval": "hybrid_rrf",
+        "lanes": "B",
+        "d5": {
+          "rerank": {
+            "enabled": "true"
+          },
+          "verifier": {
+            "enabled": "true"
+          },
+          "agentic": {
+            "enabled": "true",
+            "max_loops": "1"
+          }
+        }
+      }
+    },
+    "config_sources": {
+      "retail_evidence": "config/brain-stack.example.yaml \u2192 second_brain.retail_evidence",
+      "retail_eval": "tests/retail_multi_profiles/data/run-config.yaml",
+      "retail_raw_rag": "tests/retail_multi_profiles/data/run-config.yaml"
+    },
+    "resolved_profile": {
+      "profile_id": "MANUAL_B_RAW_HYBRID",
+      "dimension_tuple": "MANUAL|M|D2.B|D3.R-H|LC|0|M90|B",
+      "retrieval_mode": "raw_rag",
+      "d3_engine": "hybrid_rrf",
+      "lane_ids": [
+        "B"
+      ],
+      "d5": {
+        "rerank": {
+          "enabled": false,
+          "backend": null
+        },
+        "verifier": {
+          "enabled": false
+        },
+        "agentic": {
+          "enabled": false,
+          "max_loops": 1
+        }
+      }
+    }
+  },
+  "rows_complete": 2,
+  "rows_planned": 2,
+  "rows": [
+    {
+      "lane": "B",
+      "ingest_kind": "external_markdown",
+      "project_path": "/Users/jjw8053/projects/second_brain/brain/retail-md",
+      "question_id": "samsung_RF28K9070SG-E01",
+      "model_id": "samsung_RF28K9070SG",
+      "difficulty": "easy",
+      "query": "samsung_RF28K9070SG Within what ambient temperature range does the installation guide say I should locate my refrigerator?",
+      "retrieval_mode": "raw_rag",
+      "search_meta": {
+        "mode": "raw_rag_hybrid_rrf",
+        "resolved_d5": {
+          "rerank": {
+            "enabled": false,
+            "backend": null
+          },
+          "verifier": {
+            "enabled": false
+          },
+          "agentic": {
+            "enabled": false,
+            "max_loops": 1
+          }
+        }
+      },
+      "top_paths": [
+        "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md",
+        "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md",
+        "raw/sources/fridge-docs_md/samsung_RF28K9070SG/repair-guide.md",
+        "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md",
+        "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md"
+      ],
+      "top_hits": [
+        {
+          "source_relpath": "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md",
+          "distance": null,
+          "vector_score": null,
+          "chunk_id": "6235b7c0c4cccce8472d41515c8c6edc"
+        },
+        {
+          "source_relpath": "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md",
+          "distance": null,
+          "vector_score": null,
+          "chunk_id": "a432905f8fd71fb8146eac36717648e2"
+        },
+        {
+          "source_relpath": "raw/sources/fridge-docs_md/samsung_RF28K9070SG/repair-guide.md",
+          "distance": null,
+          "vector_score": null,
+          "chunk_id": "76a04c76a212b6e517640bae86365aa6"
+        },
+        {
+          "source_relpath": "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md",
+          "distance": null,
+          "vector_score": null,
+          "chunk_id": "67bc7aef051065bc764a1294dbf81cb2"
+        },
+        {
+          "source_relpath": "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md",
+          "distance": null,
+          "vector_score": null,
+          "chunk_id": "f0bc942303b0eb3e2a28bd962623adb3"
+        }
+      ],
+      "candidate_answer": "The installation guide states that the refrigerator should be located in an ambient temperature range between 50 \u00b0F (10 \u00b0C) and 110 \u00b0F (43 \u00b0C).",
+      "pass": true,
+      "judge_rationale": "The candidate answer accurately reflects the temperature range provided in the gold answer without adding any unsupported claims.",
+      "latency_ms": {
+        "retrieval": 2925,
+        "answer": 1961,
+        "judge": 1389
+      }
+    },
+    {
+      "lane": "B",
+      "ingest_kind": "external_markdown",
+      "project_path": "/Users/jjw8053/projects/second_brain/brain/retail-md",
+      "question_id": "samsung_RF28K9070SG-H01",
+      "model_id": "samsung_RF28K9070SG",
+      "difficulty": "hard",
+      "query": "samsung_RF28K9070SG I have just replaced the Samsung water filter but the water dispenser still will not work. How do I reset and flush after replacement, and what panel control might be blocking dispensing?",
+      "retrieval_mode": "raw_rag",
+      "search_meta": {
+        "mode": "raw_rag_hybrid_rrf",
+        "resolved_d5": {
+          "rerank": {
+            "enabled": false,
+            "backend": null
+          },
+          "verifier": {
+            "enabled": false
+          },
+          "agentic": {
+            "enabled": false,
+            "max_loops": 1
+          }
+        }
+      },
+      "top_paths": [
+        "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md",
+        "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md",
+        "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md",
+        "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md",
+        "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md"
+      ],
+      "top_hits": [
+        {
+          "source_relpath": "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md",
+          "distance": null,
+          "vector_score": null,
+          "chunk_id": "0c79319ba6bf5846fc2a7aa22725bf74"
+        },
+        {
+          "source_relpath": "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md",
+          "distance": null,
+          "vector_score": null,
+          "chunk_id": "3f52379755ccd76df817962d61c07730"
+        },
+        {
+          "source_relpath": "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md",
+          "distance": null,
+          "vector_score": null,
+          "chunk_id": "df0165812c7189da7613df4e212088b2"
+        },
+        {
+          "source_relpath": "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md",
+          "distance": null,
+          "vector_score": null,
+          "chunk_id": "eeb9e1f791ba998d357298264363f7f1"
+        },
+        {
+          "source_relpath": "raw/sources/fridge-docs_md/samsung_RF28K9070SG/user-guide.md",
+          "distance": null,
+          "vector_score": null,
+          "chunk_id": "67bc7aef051065bc764a1294dbf81cb2"
+        }
+      ],
+      "candidate_answer": "To reset and flush the water dispenser after replacing the Samsung water filter, follow these steps:\n\n1. Press and hold the \"Crushed Ice\" button on the feature panel for 3 seconds to reset the life cycle detector. The filter indicator will turn off.\n2. Open the water valve and run water through the dispenser for about 7 minutes to remove impurities and air from the water line.\n\nIf the water dispenser still does not work, check if the refrigerator is in \"Cooling Off\" mode, which can block dispensing. To exit this mode, press and hold the \"Fridge,\" \"Freezer,\" and \"Door Alarm\" buttons for 5 seconds.",
+      "pass": false,
+      "judge_rationale": "The candidate fails to address the Control Lock feature mentioned in the gold answer and introduces an unsupported claim regarding 'Cooling Off' mode as a cause for dispenser failure.",
+      "latency_ms": {
+        "retrieval": 822,
+        "answer": 1740,
+        "judge": 1203
+      }
+    }
+  ]
+}
