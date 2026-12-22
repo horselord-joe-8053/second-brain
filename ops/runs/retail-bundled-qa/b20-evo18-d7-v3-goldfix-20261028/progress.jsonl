@@ -1,0 +1,160 @@
+{"ts": "2026-10-28T07:14:42.592614+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-E01", "index": 0}
+{"ts": "2026-10-28T07:14:42.624636+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-E01", "index": 0}
+{"ts": "2026-10-28T07:14:52.032859+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-E01", "index": 0, "retrieval_ms": 2919}
+{"ts": "2026-10-28T07:14:52.033214+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-E01", "index": 0}
+{"ts": "2026-10-28T07:14:54.135293+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-E01", "index": 0, "answer_ms": 2101}
+{"ts": "2026-10-28T07:14:54.135972+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-E01", "index": 0}
+{"ts": "2026-10-28T07:14:55.286729+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-E01", "index": 0, "judge_ms": 1150}
+{"ts": "2026-10-28T07:14:55.288948+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-E01", "index": 0, "judge_pass": true, "ticket_hit_in_packet": true}
+{"ts": "2026-10-28T07:14:55.290699+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-E02", "index": 1}
+{"ts": "2026-10-28T07:14:55.304481+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-E02", "index": 1}
+{"ts": "2026-10-28T07:15:01.248748+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-E02", "index": 1, "retrieval_ms": 1862}
+{"ts": "2026-10-28T07:15:01.249171+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-E02", "index": 1}
+{"ts": "2026-10-28T07:15:03.431956+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-E02", "index": 1, "answer_ms": 2182}
+{"ts": "2026-10-28T07:15:03.432822+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-E02", "index": 1}
+{"ts": "2026-10-28T07:15:04.616392+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-E02", "index": 1, "judge_ms": 1182}
+{"ts": "2026-10-28T07:15:04.617172+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-E02", "index": 1, "judge_pass": true, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:15:04.618034+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-E03", "index": 2}
+{"ts": "2026-10-28T07:15:04.624460+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-E03", "index": 2}
+{"ts": "2026-10-28T07:15:10.375905+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-E03", "index": 2, "retrieval_ms": 694}
+{"ts": "2026-10-28T07:15:10.376238+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-E03", "index": 2}
+{"ts": "2026-10-28T07:15:12.904442+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-E03", "index": 2, "answer_ms": 2527}
+{"ts": "2026-10-28T07:15:12.904720+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-E03", "index": 2}
+{"ts": "2026-10-28T07:15:14.238535+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-E03", "index": 2, "judge_ms": 1333}
+{"ts": "2026-10-28T07:15:14.239337+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-E03", "index": 2, "judge_pass": true, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:15:14.239940+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-E04", "index": 3}
+{"ts": "2026-10-28T07:15:14.245966+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-E04", "index": 3}
+{"ts": "2026-10-28T07:15:19.418079+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-E04", "index": 3, "retrieval_ms": 713}
+{"ts": "2026-10-28T07:15:19.418790+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-E04", "index": 3}
+{"ts": "2026-10-28T07:15:21.193375+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-E04", "index": 3, "answer_ms": 1774}
+{"ts": "2026-10-28T07:15:21.194014+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-E04", "index": 3}
+{"ts": "2026-10-28T07:15:22.690025+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-E04", "index": 3, "judge_ms": 1495}
+{"ts": "2026-10-28T07:15:22.690892+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-E04", "index": 3, "judge_pass": true, "ticket_hit_in_packet": true}
+{"ts": "2026-10-28T07:15:22.691570+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-E05", "index": 4}
+{"ts": "2026-10-28T07:15:22.699015+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-E05", "index": 4}
+{"ts": "2026-10-28T07:15:28.523642+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-E05", "index": 4, "retrieval_ms": 722}
+{"ts": "2026-10-28T07:15:28.523942+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-E05", "index": 4}
+{"ts": "2026-10-28T07:15:29.965631+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-E05", "index": 4, "answer_ms": 1441}
+{"ts": "2026-10-28T07:15:29.965908+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-E05", "index": 4}
+{"ts": "2026-10-28T07:15:31.361750+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-E05", "index": 4, "judge_ms": 1395}
+{"ts": "2026-10-28T07:15:31.362728+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-E05", "index": 4, "judge_pass": false, "ticket_hit_in_packet": true}
+{"ts": "2026-10-28T07:15:31.363384+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-E06", "index": 5}
+{"ts": "2026-10-28T07:15:31.369556+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-E06", "index": 5}
+{"ts": "2026-10-28T07:15:36.149016+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-E06", "index": 5, "retrieval_ms": 695}
+{"ts": "2026-10-28T07:15:36.149383+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-E06", "index": 5}
+{"ts": "2026-10-28T07:15:37.584490+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-E06", "index": 5, "answer_ms": 1434}
+{"ts": "2026-10-28T07:15:37.584989+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-E06", "index": 5}
+{"ts": "2026-10-28T07:15:38.931207+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-E06", "index": 5, "judge_ms": 1345}
+{"ts": "2026-10-28T07:15:38.931962+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-E06", "index": 5, "judge_pass": true, "ticket_hit_in_packet": true}
+{"ts": "2026-10-28T07:15:38.932566+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-E07", "index": 6}
+{"ts": "2026-10-28T07:15:38.938558+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-E07", "index": 6}
+{"ts": "2026-10-28T07:15:43.757314+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-E07", "index": 6, "retrieval_ms": 795}
+{"ts": "2026-10-28T07:15:43.757694+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-E07", "index": 6}
+{"ts": "2026-10-28T07:15:45.078673+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-E07", "index": 6, "answer_ms": 1320}
+{"ts": "2026-10-28T07:15:45.079087+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-E07", "index": 6}
+{"ts": "2026-10-28T07:15:46.364266+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-E07", "index": 6, "judge_ms": 1284}
+{"ts": "2026-10-28T07:15:46.365088+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-E07", "index": 6, "judge_pass": true, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:15:46.365715+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-E08", "index": 7}
+{"ts": "2026-10-28T07:15:46.372240+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-E08", "index": 7}
+{"ts": "2026-10-28T07:15:51.124751+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-E08", "index": 7, "retrieval_ms": 734}
+{"ts": "2026-10-28T07:15:51.125081+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-E08", "index": 7}
+{"ts": "2026-10-28T07:15:54.091828+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-E08", "index": 7, "answer_ms": 2966}
+{"ts": "2026-10-28T07:15:54.092510+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-E08", "index": 7}
+{"ts": "2026-10-28T07:15:55.202998+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-E08", "index": 7, "judge_ms": 1110}
+{"ts": "2026-10-28T07:15:55.204889+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-E08", "index": 7, "judge_pass": false, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:15:55.206024+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-E09", "index": 8}
+{"ts": "2026-10-28T07:15:55.217207+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-E09", "index": 8}
+{"ts": "2026-10-28T07:16:00.283554+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-E09", "index": 8, "retrieval_ms": 711}
+{"ts": "2026-10-28T07:16:00.284444+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-E09", "index": 8}
+{"ts": "2026-10-28T07:16:02.119069+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-E09", "index": 8, "answer_ms": 1834}
+{"ts": "2026-10-28T07:16:02.119847+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-E09", "index": 8}
+{"ts": "2026-10-28T07:16:03.344801+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-E09", "index": 8, "judge_ms": 1224}
+{"ts": "2026-10-28T07:16:03.345544+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-E09", "index": 8, "judge_pass": true, "ticket_hit_in_packet": true}
+{"ts": "2026-10-28T07:16:03.346155+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-E10", "index": 9}
+{"ts": "2026-10-28T07:16:03.352208+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-E10", "index": 9}
+{"ts": "2026-10-28T07:16:07.694305+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-E10", "index": 9, "retrieval_ms": 686}
+{"ts": "2026-10-28T07:16:07.695737+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-E10", "index": 9}
+{"ts": "2026-10-28T07:16:09.036137+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-E10", "index": 9, "answer_ms": 1339}
+{"ts": "2026-10-28T07:16:09.036465+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-E10", "index": 9}
+{"ts": "2026-10-28T07:16:10.196523+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-E10", "index": 9, "judge_ms": 1159}
+{"ts": "2026-10-28T07:16:10.197886+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-E10", "index": 9, "judge_pass": true, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:16:10.198670+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-H01", "index": 10}
+{"ts": "2026-10-28T07:16:10.205710+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-H01", "index": 10}
+{"ts": "2026-10-28T07:16:15.483032+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-H01", "index": 10, "retrieval_ms": 970}
+{"ts": "2026-10-28T07:16:15.483730+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-H01", "index": 10}
+{"ts": "2026-10-28T07:16:17.022217+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-H01", "index": 10, "answer_ms": 1538}
+{"ts": "2026-10-28T07:16:17.022470+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-H01", "index": 10}
+{"ts": "2026-10-28T07:16:18.629445+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-H01", "index": 10, "judge_ms": 1606}
+{"ts": "2026-10-28T07:16:18.630488+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-H01", "index": 10, "judge_pass": true, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:16:18.631210+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-H02", "index": 11}
+{"ts": "2026-10-28T07:16:18.639030+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-H02", "index": 11}
+{"ts": "2026-10-28T07:16:23.808808+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-H02", "index": 11, "retrieval_ms": 726}
+{"ts": "2026-10-28T07:16:23.809531+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-H02", "index": 11}
+{"ts": "2026-10-28T07:16:25.206124+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-H02", "index": 11, "answer_ms": 1396}
+{"ts": "2026-10-28T07:16:25.206638+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-H02", "index": 11}
+{"ts": "2026-10-28T07:16:26.466073+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-H02", "index": 11, "judge_ms": 1259}
+{"ts": "2026-10-28T07:16:26.467291+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-H02", "index": 11, "judge_pass": true, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:16:26.467992+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-H03", "index": 12}
+{"ts": "2026-10-28T07:16:26.474827+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-H03", "index": 12}
+{"ts": "2026-10-28T07:16:30.437553+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-H03", "index": 12, "retrieval_ms": 697}
+{"ts": "2026-10-28T07:16:30.438254+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-H03", "index": 12}
+{"ts": "2026-10-28T07:16:31.545140+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-H03", "index": 12, "answer_ms": 1106}
+{"ts": "2026-10-28T07:16:31.545557+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-H03", "index": 12}
+{"ts": "2026-10-28T07:16:32.931180+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-H03", "index": 12, "judge_ms": 1385}
+{"ts": "2026-10-28T07:16:32.931958+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-H03", "index": 12, "judge_pass": true, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:16:32.932582+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-H04", "index": 13}
+{"ts": "2026-10-28T07:16:32.938746+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-H04", "index": 13}
+{"ts": "2026-10-28T07:16:38.575936+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-H04", "index": 13, "retrieval_ms": 1288}
+{"ts": "2026-10-28T07:16:38.576450+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-H04", "index": 13}
+{"ts": "2026-10-28T07:16:39.959089+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-H04", "index": 13, "answer_ms": 1382}
+{"ts": "2026-10-28T07:16:39.959348+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-H04", "index": 13}
+{"ts": "2026-10-28T07:16:41.064525+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-H04", "index": 13, "judge_ms": 1104}
+{"ts": "2026-10-28T07:16:41.065671+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-H04", "index": 13, "judge_pass": true, "ticket_hit_in_packet": true}
+{"ts": "2026-10-28T07:16:41.066572+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-H05", "index": 14}
+{"ts": "2026-10-28T07:16:41.079573+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-H05", "index": 14}
+{"ts": "2026-10-28T07:16:46.503379+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-H05", "index": 14, "retrieval_ms": 1031}
+{"ts": "2026-10-28T07:16:46.504226+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-H05", "index": 14}
+{"ts": "2026-10-28T07:16:47.994181+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-H05", "index": 14, "answer_ms": 1489}
+{"ts": "2026-10-28T07:16:47.994445+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-H05", "index": 14}
+{"ts": "2026-10-28T07:16:49.277716+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-H05", "index": 14, "judge_ms": 1282}
+{"ts": "2026-10-28T07:16:49.279313+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-H05", "index": 14, "judge_pass": true, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:16:49.280361+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-H06", "index": 15}
+{"ts": "2026-10-28T07:16:49.287259+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-H06", "index": 15}
+{"ts": "2026-10-28T07:16:54.631295+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-H06", "index": 15, "retrieval_ms": 662}
+{"ts": "2026-10-28T07:16:54.633361+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-H06", "index": 15}
+{"ts": "2026-10-28T07:16:56.075730+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-H06", "index": 15, "answer_ms": 1442}
+{"ts": "2026-10-28T07:16:56.076004+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-H06", "index": 15}
+{"ts": "2026-10-28T07:16:57.403884+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-H06", "index": 15, "judge_ms": 1327}
+{"ts": "2026-10-28T07:16:57.424807+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-H06", "index": 15, "judge_pass": true, "ticket_hit_in_packet": true}
+{"ts": "2026-10-28T07:16:57.429251+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-H07", "index": 16}
+{"ts": "2026-10-28T07:16:57.435495+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-H07", "index": 16}
+{"ts": "2026-10-28T07:17:01.621124+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-H07", "index": 16, "retrieval_ms": 669}
+{"ts": "2026-10-28T07:17:01.621712+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-H07", "index": 16}
+{"ts": "2026-10-28T07:17:03.375036+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-H07", "index": 16, "answer_ms": 1752}
+{"ts": "2026-10-28T07:17:03.375422+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-H07", "index": 16}
+{"ts": "2026-10-28T07:17:04.637633+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-H07", "index": 16, "judge_ms": 1261}
+{"ts": "2026-10-28T07:17:04.638462+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-H07", "index": 16, "judge_pass": true, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:17:04.639141+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-H08", "index": 17}
+{"ts": "2026-10-28T07:17:04.645064+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-H08", "index": 17}
+{"ts": "2026-10-28T07:17:09.201308+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-H08", "index": 17, "retrieval_ms": 702}
+{"ts": "2026-10-28T07:17:09.201613+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-H08", "index": 17}
+{"ts": "2026-10-28T07:17:10.907024+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-H08", "index": 17, "answer_ms": 1705}
+{"ts": "2026-10-28T07:17:10.907516+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-H08", "index": 17}
+{"ts": "2026-10-28T07:17:12.498608+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-H08", "index": 17, "judge_ms": 1590}
+{"ts": "2026-10-28T07:17:12.499739+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-H08", "index": 17, "judge_pass": false, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:17:12.500892+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-H09", "index": 18}
+{"ts": "2026-10-28T07:17:12.512889+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-H09", "index": 18}
+{"ts": "2026-10-28T07:17:21.288097+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-H09", "index": 18, "retrieval_ms": 3872}
+{"ts": "2026-10-28T07:17:21.289038+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-H09", "index": 18}
+{"ts": "2026-10-28T07:17:22.346560+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-H09", "index": 18, "answer_ms": 1056}
+{"ts": "2026-10-28T07:17:22.347253+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-H09", "index": 18}
+{"ts": "2026-10-28T07:17:23.478549+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-H09", "index": 18, "judge_ms": 1130}
+{"ts": "2026-10-28T07:17:23.480610+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-H09", "index": 18, "judge_pass": true, "ticket_hit_in_packet": false}
+{"ts": "2026-10-28T07:17:23.482375+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_start", "question_id": "BND-H10", "index": 19}
+{"ts": "2026-10-28T07:17:23.496705+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_start", "question_id": "BND-H10", "index": 19}
+{"ts": "2026-10-28T07:17:27.693901+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "manual_retrieve_done", "question_id": "BND-H10", "index": 19, "retrieval_ms": 696}
+{"ts": "2026-10-28T07:17:27.694751+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_start", "question_id": "BND-H10", "index": 19}
+{"ts": "2026-10-28T07:17:28.860293+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "answer_done", "question_id": "BND-H10", "index": 19, "answer_ms": 1165}
+{"ts": "2026-10-28T07:17:28.860554+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_start", "question_id": "BND-H10", "index": 19}
+{"ts": "2026-10-28T07:17:30.132862+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "judge_done", "question_id": "BND-H10", "index": 19, "judge_ms": 1271}
+{"ts": "2026-10-28T07:17:30.133957+00:00", "run_id": "b20-evo18-d7-v3-goldfix-20261028", "step": "row_done", "question_id": "BND-H10", "index": 19, "judge_pass": false, "ticket_hit_in_packet": false}

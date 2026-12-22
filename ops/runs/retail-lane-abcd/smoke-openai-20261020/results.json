@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0",
+  "run_id": "smoke-openai-20261020",
+  "kind": "smoke",
+  "git_head": "8130551f23719d0f2bdbd3f778a8e56c1635192b",
+  "question_count": 2,
+  "lane_ids": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "config_snapshot": {
+    "schema_version": "1.0",
+    "search_top_k": 5,
+    "query_template": "{model_id} {question}",
+    "page_prefix_chars": 8000,
+    "insufficient_literal": "Insufficient_Information_Based_On_Given_PDF",
+    "evidence_mode": "page_prefix",
+    "answer": {
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "temperature": "0"
+    },
+    "judge": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "temperature": "0"
+    },
+    "smoke_question_ids": [
+      "samsung_RF28K9070SG-E01",
+      "samsung_RF28K9070SG-H01"
+    ],
+    "config_sources": {
+      "retail_evidence": "config/brain-stack.example.yaml \u2192 second_brain.retail_evidence",
+      "retail_eval": "tests/retail_multi_profiles/data/run-config.yaml"
+    }
+  },
+  "rows": [
+    {
+      "lane": "A",
+      "ingest_kind": "pdf_in_app",
+      "project_path": "/Users/jjw8053/projects/second_brain/brain/retail",
+      "question_id": "samsung_RF28K9070SG-E01",
+      "model_id": "samsung_RF28K9070SG",
+      "difficulty": "easy",
+      "query": "samsung_RF28K9070SG Within what ambient temperature range does the installation guide say I should locate my refrigerator?",
+      "top_paths": [
+        "wiki/entities/samsung-rf28k9070sg.md",
+        "wiki/sources/11-fridge-docs--18-samsungrf28k9070sg--12-repair-guide--l1ygqs.md",
+        "wiki/sources/11-fridge-docs--18-samsungrf28k9070sg--10-user-guide--1t3bgue.md",
+        "wiki/concepts/installation-instructions.md",
+        "wiki/index.md"
+      ],
+      "candidate_answer": "Insufficient_Information_Based_On_Given_PDF",
+      "pass": false,
+      "judge_rationale": "The candidate answer claims insufficient information, whereas the gold answer provides a specific temperature range.",
+      "latency_ms": {
+        "retrieval": 7856,
+        "answer": 2328,
+        "judge": 1111
+      }
+    },
+    {
+      "lane": "A",
+      "ingest_kind": "pdf_in_app",
+      "project_path": "/Users/jjw8053/projects/second_brain/brain/retail",
+      "question_id": "samsung_RF28K9070SG-H01",
+      "model_id": "samsung_RF28K9070SG",
+      "difficulty": "hard",
+      "query": "samsung_RF28K9070SG I have just replaced the Samsung water filter but the water dispenser still will not work. How do I reset and flush after replacement, and what panel control might be blocking dispensing?",
+      "top_paths": [
+        "wiki/entities/samsung-rf28k9070sg.md",
+        "wiki/sources/11-fridge-docs--18-samsungrf28k9070sg--12-repair-guide--l1ygqs.md",
+        "wiki/sources/11-fridge-docs--18-samsungrf28k9070sg--10-user-guide--1t3bgue.md",
+        "wiki/concepts/water-supply-connection.md",
+        "wiki/index.md"
+      ],
+      "candidate_answer": "Insufficient_Information_Based_On_Given_PDF",
+      "pass": false,
+      "judge_rationale": "The candidate answer failed to provide the requested instructions and instead claimed insufficient information despite the gold answer containing the necessary steps.",
+      "latency_ms": {
+        "retrieval": 3945,
+        "answer": 1853,
+        "judge": 903
+      }
+    },
+    {
+      "lane": "B",
+      "ingest_kind": "external_markdown",
+      "project_path": "/Users/jjw8053/projects/second_brain/brain/retail-md",
+      "question_id": "samsung_RF28K9070SG-E01",
+      "model_id": "samsung_RF28K9070SG",
+      "difficulty": "easy",
+      "query": "samsung_RF28K9070SG Within what ambient temperature range does the installation guide say I should locate my refrigerator?",
+      "top_paths": [
+        "wiki/sources/13-fridge-docsmd--18-samsungrf28k9070sg--10-user-guide--1a8ymzx.md",
+        "wiki/concepts/installation-instructions-for-samsung-rf28k9070sg.md",
+        "wiki/concepts/installation-diagram-for-samsung-rf28k9070sg.md",
+        "wiki/sources/13-fridge-docsmd--18-samsungrf28k9070sg--6-assets--10-user-guide--7-page028--uem5nm.md",
+        "wiki/index.md"
+      ],
+      "candidate_answer": "Insufficient_Information_Based_On_Given_PDF",
+      "pass": false,
+      "judge_rationale": "The candidate answer claims insufficient information, whereas the gold answer provides a specific temperature range.",
+      "latency_ms": {
+        "retrieval": 5199,
+        "answer": 3067,
+        "judge": 1186
+      }
+    },
+    {
+      "lane": "B",
+      "ingest_kind": "external_markdown",
+      "project_path": "/Users/jjw8053/projects/second_brain/brain/retail-md",
+      "question_id": "samsung_RF28K9070SG-H01",
+      "model_id": "samsung_RF28K9070SG",
+      "difficulty": "hard",
+      "query": "samsung_RF28K9070SG I have just replaced the Samsung water filter but the water dispenser still will not work. How do I reset and flush after replacement, and what panel control might be blocking dispensing?",
+      "top_paths": [
+        "wiki/concepts/water-filter-replacement.md",
+        "wiki/entities/samsung-rf28k9070sg.md",
+        "wiki/sources/13-fridge-docsmd--18-samsungrf28k9070sg--12-repair-guide--xkh07f.md",
+        "wiki/sources/13-fridge-docsmd--18-samsungrf28k9070sg--10-user-guide--1a8ymzx.md",
+        "wiki/index.md"
+      ],
+      "candidate_answer": "Insufficient_Information_Based_On_Given_PDF",
+      "pass": false,
+      "judge_rationale": "The candidate answer failed to provide the requested instructions and instead claimed insufficient information despite the gold answer containing the necessary steps.",
+      "latency_ms": {
+        "retrieval": 5436,
+        "answer": 1293,
+        "judge": 1098
+      }
+    },
+    {
+      "lane": "C",
+      "ingest_kind": "external_text",
+      "project_path": "/Users/jjw8053/projects/second_brain/brain/retail-txt",
+      "question_id": "samsung_RF28K9070SG-E01",
+      "model_id": "samsung_RF28K9070SG",
+      "difficulty": "easy",
+      "query": "samsung_RF28K9070SG Within what ambient temperature range does the installation guide say I should locate my refrigerator?",
+      "top_paths": [
+        "wiki/sources/11-fridge-docs--18-samsungrf28k9070sg--10-user-guide--1c3bihc.md",
+        "wiki/entities/samsung-rf28k9070sg.md",
+        "wiki/sources/11-fridge-docs--18-samsungrf28k9070sg--12-repair-guide--16k4klu.md",
+        "wiki/entities/samsung.md",
+        "wiki/index.md"
+      ],
+      "candidate_answer": "Insufficient_Information_Based_On_Given_PDF",
+      "pass": false,
+      "judge_rationale": "The candidate answer claims insufficient information, whereas the gold answer provides a specific temperature range.",
+      "latency_ms": {
+        "retrieval": 3454,
+        "answer": 990,
+        "judge": 1437
+      }
+    },
+    {
+      "lane": "C",
+      "ingest_kind": "external_text",
+      "project_path": "/Users/jjw8053/projects/second_brain/brain/retail-txt",
+      "question_id": "samsung_RF28K9070SG-H01",
+      "model_id": "samsung_RF28K9070SG",
+      "difficulty": "hard",
+      "query": "samsung_RF28K9070SG I have just replaced the Samsung water filter but the water dispenser still will not work. How do I reset and flush after replacement, and what panel control might be blocking dispensing?",
+      "top_paths": [
+        "wiki/sources/11-fridge-docs--18-samsungrf28k9070sg--12-repair-guide--16k4klu.md",
+        "wiki/entities/samsung-rf28k9070sg.md",
+        "wiki/sources/11-fridge-docs--18-samsungrf28k9070sg--10-user-guide--1c3bihc.md",
+        "wiki/entities/water-filter.md",
+        "wiki/index.md"
+      ],
+      "candidate_answer": "Insufficient_Information_Based_On_Given_PDF",
+      "pass": false,
+      "judge_rationale": "The candidate answer failed to provide the requested instructions and instead claimed insufficient information despite the gold answer containing the necessary steps.",
+      "latency_ms": {
+        "retrieval": 5319,
+        "answer": 989,
+        "judge": 1968
+      }
+    },
+    {
+      "lane": "D",
+      "ingest_kind": "learned_markdown",
+      "project_path": "/Users/jjw8053/projects/second_brain/brain/retail-md-learned",
+      "question_id": "samsung_RF28K9070SG-E01",
+      "model_id": "samsung_RF28K9070SG",
+      "difficulty": "easy",
+      "query": "samsung_RF28K9070SG Within what ambient temperature range does the installation guide say I should locate my refrigerator?",
+      "top_paths": [
+        "wiki/sources/22-fridge-docs-split-less--18-samsungrf28k9070sg--10-user-guide--32-user-guide-part-02-installation--jcvco2.md",
+        "wiki/sources/22-fridge-docs-split-less--18-samsungrf28k9070sg--10-user-guide--20-user-guide-preamble--13bx4l9.md",
+        "wiki/sources/22-fridge-docs-split-less--18-samsungrf28k9070sg--10-user-guide--26-user-guide-part-01-safety--h5kal9.md",
+        "wiki/sources/22-fridge-docs-split-less--18-samsungrf28k9070sg--10-user-guide--41-user-guide-part-03-controls-connectivity--kv4x03.md",
+        "wiki/index.md"
+      ],
+      "candidate_answer": "The permitted installation location temperature is **50\u2013110\u00b0F (10\u201343\u00b0C)**.",
+      "pass": true,
+      "judge_rationale": "The candidate answer accurately provides the required temperature range without including any unsupported claims.",
+      "latency_ms": {
+        "retrieval": 5185,
+        "answer": 1231,
+        "judge": 1095
+      }
+    },
+    {
+      "lane": "D",
+      "ingest_kind": "learned_markdown",
+      "project_path": "/Users/jjw8053/projects/second_brain/brain/retail-md-learned",
+      "question_id": "samsung_RF28K9070SG-H01",
+      "model_id": "samsung_RF28K9070SG",
+      "difficulty": "hard",
+      "query": "samsung_RF28K9070SG I have just replaced the Samsung water filter but the water dispenser still will not work. How do I reset and flush after replacement, and what panel control might be blocking dispensing?",
+      "top_paths": [
+        "wiki/sources/22-fridge-docs-split-less--18-samsungrf28k9070sg--10-user-guide--36-user-guide-part-04-water-ice-filter--612x3m.md",
+        "wiki/sources/22-fridge-docs-split-less--18-samsungrf28k9070sg--10-user-guide--32-user-guide-part-02-installation--jcvco2.md",
+        "wiki/sources/22-fridge-docs-split-less--18-samsungrf28k9070sg--10-user-guide--41-user-guide-part-03-controls-connectivity--kv4x03.md",
+        "wiki/sources/22-fridge-docs-split-less--20-kitchenaidkrff507hps--10-user-guide--36-user-guide-part-04-water-ice-filter--1gfp1gh.md",
+        "wiki/index.md"
+      ],
+      "candidate_answer": "To reset and flush the water dispenser after replacing the Samsung water filter, follow these steps:\n\n1. Hold **Crushed Ice for 3 seconds** to reset the filter-life detector.\n2. Open the water valve and run water through the dispenser for approximately **7 minutes** to purge air and impurities.\n\nRegarding the panel control that might be blocking dispensing, check the **Control Lock** feature on the feature panel, as it can prevent the dispenser from operating.",
+      "pass": true,
+      "judge_rationale": "The candidate answer accurately covers the reset procedure, the flushing duration, and the control lock feature as required by the gold answer.",
+      "latency_ms": {
+        "retrieval": 8584,
+        "answer": 2067,
+        "judge": 1794
+      }
+    }
+  ]
+}

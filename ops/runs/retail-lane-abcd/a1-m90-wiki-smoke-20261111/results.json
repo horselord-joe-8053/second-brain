@@ -1,0 +1,306 @@
+{
+  "schema_version": "1.0",
+  "run_id": "a1-m90-wiki-smoke-20261111",
+  "kind": "smoke",
+  "git_head": "178c0ea39e0de61d3c4af4dc88c19771096a0f6c",
+  "question_count": 2,
+  "lane_ids": [
+    "B"
+  ],
+  "config_snapshot": {
+    "schema_version": "1.0",
+    "search_top_k": 5,
+    "k_manuals": 5,
+    "k_tickets": 2,
+    "query_template": "{model_id} {question}",
+    "page_prefix_chars": 8000,
+    "context_max_chars_per_chunk": 2000,
+    "insufficient_literal": "Insufficient_Information_Based_On_Given_PDF",
+    "evidence_mode": "page_prefix",
+    "answer": {
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "temperature": "0"
+    },
+    "judge": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "temperature": "0"
+    },
+    "smoke_question_ids": [
+      "samsung_RF28K9070SG-E01",
+      "samsung_RF28K9070SG-H01"
+    ],
+    "bundled_smoke_question_ids": [
+      "BND-E01",
+      "BND-H01"
+    ],
+    "cos_insight_smoke_question_ids": [
+      "COS-C01",
+      "COS-H01"
+    ],
+    "wiki_evidence": {
+      "mode": "full",
+      "sources_prefix": "wiki/sources/",
+      "rerank": "false"
+    },
+    "wiki_answer": {
+      "provisional_label": "[provisional insight]",
+      "uncertainty_enabled": "true"
+    },
+    "cos_insight_bundled_profile_id": "MANUAL_B_RAW_PG_HYBRID",
+    "retail_raw_rag": {
+      "embedding": {
+        "provider": "openai",
+        "model": "text-embedding-3-small",
+        "batch_size": 32,
+        "timeout_sec": 120
+      },
+      "retrieval": {
+        "default_mode": "vector",
+        "rrf_k": 60
+      },
+      "agentic": {
+        "enabled": false,
+        "max_loops": 1
+      }
+    },
+    "run_profiles": {
+      "MANUAL_B_RAW_VECTOR": {
+        "retrieval_mode": "raw_rag",
+        "raw_retrieval": "vector",
+        "lanes": "B"
+      },
+      "MANUAL_B_RAW_HYBRID": {
+        "retrieval_mode": "raw_rag",
+        "raw_retrieval": "hybrid_rrf",
+        "manual_d3_backend": "pg",
+        "lanes": "B",
+        "d5": {
+          "rerank": {
+            "enabled": "false"
+          },
+          "verifier": {
+            "enabled": "false"
+          },
+          "agentic": {
+            "enabled": "false"
+          }
+        }
+      },
+      "MANUAL_B_RAW_HYBRID_RERANK": {
+        "retrieval_mode": "raw_rag",
+        "raw_retrieval": "hybrid_rrf",
+        "manual_d3_backend": "pg",
+        "lanes": "B",
+        "d5": {
+          "rerank": {
+            "enabled": "true"
+          },
+          "verifier": {
+            "enabled": "true"
+          },
+          "agentic": {
+            "enabled": "true",
+            "max_loops": "1"
+          }
+        }
+      },
+      "MANUAL_B_RAW_PG_HYBRID": {
+        "retrieval_mode": "raw_rag",
+        "raw_retrieval": "hybrid_rrf",
+        "manual_d3_backend": "pg",
+        "lanes": "B",
+        "d5": {
+          "rerank": {
+            "enabled": "false"
+          },
+          "verifier": {
+            "enabled": "false"
+          },
+          "agentic": {
+            "enabled": "false"
+          }
+        }
+      },
+      "MANUAL_B_RAW_PG_HYBRID_RERANK": {
+        "retrieval_mode": "raw_rag",
+        "raw_retrieval": "hybrid_rrf",
+        "manual_d3_backend": "pg",
+        "lanes": "B",
+        "d5": {
+          "rerank": {
+            "enabled": "true"
+          },
+          "verifier": {
+            "enabled": "true"
+          },
+          "agentic": {
+            "enabled": "true",
+            "max_loops": "1"
+          }
+        }
+      }
+    },
+    "default_run_profile": "MANUAL_B_RAW_PG_HYBRID_RERANK",
+    "config_sources": {
+      "retail_evidence": "config/brain-stack.example.yaml \u2192 second_brain.retail_evidence",
+      "retail_eval": "tests/retail_multi_profiles/data/run-config.yaml",
+      "retail_raw_rag": "tests/retail_multi_profiles/data/run-config.yaml"
+    }
+  },
+  "rows_complete": 2,
+  "rows_planned": 2,
+  "rows": [
+    {
+      "lane": "B",
+      "ingest_kind": "external_markdown",
+      "project_path": "/Users/jjw8053/projects/second_brain/brain/retail-md",
+      "question_id": "samsung_RF28K9070SG-E01",
+      "model_id": "samsung_RF28K9070SG",
+      "difficulty": "easy",
+      "query": "samsung_RF28K9070SG Within what ambient temperature range does the installation guide say I should locate my refrigerator?",
+      "retrieval_mode": "llm_wiki",
+      "search_meta": {
+        "mode": "hybrid",
+        "tokenHits": 269,
+        "vectorHits": 10,
+        "graphHits": 1
+      },
+      "top_paths": [
+        "wiki/sources/13-fridge-docsmd--18-samsungrf28k9070sg--10-user-guide--1a8ymzx.md",
+        "wiki/concepts/installation-instructions-for-samsung-rf28k9070sg.md",
+        "wiki/concepts/installation-diagram-for-samsung-rf28k9070sg.md",
+        "wiki/sources/13-fridge-docsmd--18-samsungrf28k9070sg--6-assets--10-user-guide--7-page028--uem5nm.md",
+        "wiki/index.md"
+      ],
+      "top_hits": [
+        {
+          "path": "wiki/sources/13-fridge-docsmd--18-samsungrf28k9070sg--10-user-guide--1a8ymzx.md",
+          "title": "Manuel d'utilisation du r\u00e9frig\u00e9rateur Samsung RF28K9070SG",
+          "score": 0.030158730158730156,
+          "vector_score": 1.0,
+          "title_match": true
+        },
+        {
+          "path": "wiki/concepts/installation-instructions-for-samsung-rf28k9070sg.md",
+          "title": "Installation Instructions for Samsung RF28K9070SG",
+          "score": 0.030090497737556562,
+          "vector_score": 0.719417154788971,
+          "title_match": true
+        },
+        {
+          "path": "wiki/concepts/installation-diagram-for-samsung-rf28k9070sg.md",
+          "title": "Installation Diagram for Samsung RF28K9070SG",
+          "score": 0.029211087420042643,
+          "vector_score": 0.7037466168403625,
+          "title_match": true
+        },
+        {
+          "path": "wiki/sources/13-fridge-docsmd--18-samsungrf28k9070sg--6-assets--10-user-guide--7-page028--uem5nm.md",
+          "title": "Samsung RF28K9070SG User Manual - Page 028",
+          "score": 0.028782894736842105,
+          "vector_score": 0.8720299005508423,
+          "title_match": true
+        },
+        {
+          "path": "wiki/index.md",
+          "title": "Wiki Index",
+          "score": 0.0045045045045045045,
+          "vector_score": null,
+          "title_match": false,
+          "graph_related_to": [
+            "Installation Diagram for Samsung RF28K9070SG",
+            "Installation Instructions for Samsung RF28K9070SG",
+            "Manuel d'utilisation du r\u00e9frig\u00e9rateur Samsung RF28K9070SG",
+            "Samsung RF28K9070SG",
+            "Samsung RF28K9070SG User Manual - Page 028"
+          ]
+        }
+      ],
+      "candidate_answer": "The installation guide for the Samsung RF28K9070SG refrigerator does not explicitly mention the ambient temperature range for locating the refrigerator. Therefore, there is uncertainty regarding this specific information.",
+      "pass": false,
+      "judge_rationale": "The candidate answer incorrectly claims the information is missing when the gold answer provides a specific temperature range.",
+      "latency_ms": {
+        "retrieval": 8121,
+        "answer": 1711,
+        "judge": 1272
+      }
+    },
+    {
+      "lane": "B",
+      "ingest_kind": "external_markdown",
+      "project_path": "/Users/jjw8053/projects/second_brain/brain/retail-md",
+      "question_id": "samsung_RF28K9070SG-H01",
+      "model_id": "samsung_RF28K9070SG",
+      "difficulty": "hard",
+      "query": "samsung_RF28K9070SG I have just replaced the Samsung water filter but the water dispenser still will not work. How do I reset and flush after replacement, and what panel control might be blocking dispensing?",
+      "retrieval_mode": "llm_wiki",
+      "search_meta": {
+        "mode": "hybrid",
+        "tokenHits": 262,
+        "vectorHits": 10,
+        "graphHits": 1
+      },
+      "top_paths": [
+        "wiki/concepts/water-filter-replacement.md",
+        "wiki/entities/samsung-rf28k9070sg.md",
+        "wiki/sources/13-fridge-docsmd--18-samsungrf28k9070sg--12-repair-guide--xkh07f.md",
+        "wiki/sources/13-fridge-docsmd--18-samsungrf28k9070sg--10-user-guide--1a8ymzx.md",
+        "wiki/index.md"
+      ],
+      "top_hits": [
+        {
+          "path": "wiki/concepts/water-filter-replacement.md",
+          "title": "Water Filter Replacement",
+          "score": 0.032266458495966696,
+          "vector_score": 0.9476495981216431,
+          "title_match": true
+        },
+        {
+          "path": "wiki/entities/samsung-rf28k9070sg.md",
+          "title": "Samsung RF28K9070SG",
+          "score": 0.031754032258064516,
+          "vector_score": 1.0,
+          "title_match": true
+        },
+        {
+          "path": "wiki/sources/13-fridge-docsmd--18-samsungrf28k9070sg--12-repair-guide--xkh07f.md",
+          "title": "Samsung RF28K9070SG Repair Guide",
+          "score": 0.031754032258064516,
+          "vector_score": 0.8862946629524231,
+          "title_match": true
+        },
+        {
+          "path": "wiki/sources/13-fridge-docsmd--18-samsungrf28k9070sg--10-user-guide--1a8ymzx.md",
+          "title": "Manuel d'utilisation du r\u00e9frig\u00e9rateur Samsung RF28K9070SG",
+          "score": 0.030090497737556562,
+          "vector_score": 0.866906464099884,
+          "title_match": true
+        },
+        {
+          "path": "wiki/index.md",
+          "title": "Wiki Index",
+          "score": 0.007575757575757576,
+          "vector_score": null,
+          "title_match": false,
+          "graph_related_to": [
+            "Manuel d'utilisation du r\u00e9frig\u00e9rateur Samsung RF28K9070SG",
+            "RF28K9070SG",
+            "Samsung RF28K9070SG",
+            "Samsung RF28K9070SG Repair Guide",
+            "Water Filter Replacement"
+          ]
+        }
+      ],
+      "candidate_answer": "To reset and flush the water dispenser after replacing the water filter in your Samsung RF28K9070SG refrigerator, follow these steps:\n\n1. **Reset the Water Filter Indicator**: Locate the water filter reset button on the control panel. Press and hold this button for a few seconds until the indicator light turns off. This step is crucial to ensure the system recognizes the new filter.\n\n2. **Flush the System**: After resetting, dispense water through the water dispenser for about 5 minutes or until you see a steady flow of water. This helps to clear any air and contaminants from the system.\n\n3. **Check Control Panel Settings**: If the water dispenser still does not work, ensure that the control panel is not set to \"Child Lock\" or \"Demo Mode,\" as these settings can prevent the dispenser from functioning. Refer to the user manual for specific instructions on how to check and adjust these settings.\n\nIf you continue to experience issues, it may be necessary to consult the troubleshooting section of the user manual or the repair guide for further diagnostic steps.",
+      "pass": false,
+      "judge_rationale": "The candidate provides generic instructions rather than the specific button combinations required by the gold answer, and it introduces 'Demo Mode' which was not part of the provided gold standard.",
+      "latency_ms": {
+        "retrieval": 4963,
+        "answer": 3759,
+        "judge": 1228
+      }
+    }
+  ]
+}

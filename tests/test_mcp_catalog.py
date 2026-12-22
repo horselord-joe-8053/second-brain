@@ -32,6 +32,7 @@ def test_mcp_catalog_resolves_repo_paths_not_home(monkeypatch) -> None:
 
 
 def test_format_mcp_servers_block_includes_both_servers() -> None:
+    """MCP YAML quotes @scoped npm package names so Hermes can parse config.yaml."""
     import sys
 
     sys.path.insert(0, str(REPO / "scripts" / "brain"))
@@ -42,3 +43,6 @@ def test_format_mcp_servers_block_includes_both_servers() -> None:
     assert "llm_wiki:" in block
     assert "second_brain_fs:" in block
     assert "LLM_WIKI_API_TOKEN" in block
+    assert '"@modelcontextprotocol/server-filesystem"' in block
+    assert '"@modelcontextprotocol/server-postgres"' in block
+    assert "retail_pg:" in block

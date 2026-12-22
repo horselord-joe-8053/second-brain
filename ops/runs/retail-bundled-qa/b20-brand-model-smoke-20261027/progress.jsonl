@@ -1,0 +1,16 @@
+{"ts": "2026-10-26T13:59:35.037640+00:00", "run_id": "b20-brand-model-smoke-20261027", "step": "row_start", "question_id": "BND-E01", "index": 0}
+{"ts": "2026-10-26T13:59:36.032328+00:00", "run_id": "b20-brand-model-smoke-20261027", "step": "manual_retrieve_start", "question_id": "BND-E01", "index": 0}
+{"ts": "2026-10-26T13:59:38.368147+00:00", "run_id": "b20-brand-model-smoke-20261027", "step": "manual_retrieve_done", "question_id": "BND-E01", "index": 0, "retrieval_ms": 2334}
+{"ts": "2026-10-26T13:59:38.368795+00:00", "run_id": "b20-brand-model-smoke-20261027", "step": "answer_start", "question_id": "BND-E01", "index": 0}
+{"ts": "2026-10-26T13:59:41.466203+00:00", "run_id": "b20-brand-model-smoke-20261027", "step": "answer_done", "question_id": "BND-E01", "index": 0, "answer_ms": 3096}
+{"ts": "2026-10-26T13:59:41.467713+00:00", "run_id": "b20-brand-model-smoke-20261027", "step": "judge_start", "question_id": "BND-E01", "index": 0}
+{"ts": "2026-10-26T13:59:42.668595+00:00", "run_id": "b20-brand-model-smoke-20261027", "step": "judge_done", "question_id": "BND-E01", "index": 0, "judge_ms": 1200}
+{"ts": "2026-10-26T13:59:42.670191+00:00", "run_id": "b20-brand-model-smoke-20261027", "step": "row_done", "question_id": "BND-E01", "index": 0, "judge_pass": true, "ticket_hit_in_packet": true}
+{"ts": "2026-10-26T13:59:42.671412+00:00", "run_id": "b20-brand-model-smoke-20261027", "step": "row_start", "question_id": "BND-H01", "index": 1}
+{"ts": "2026-10-26T13:59:43.559762+00:00", "run_id": "b20-brand-model-smoke-20261027", "step": "manual_retrieve_start", "question_id": "BND-H01", "index": 1}
+{"ts": "2026-10-26T13:59:44.938930+00:00", "run_id": "b20-brand-model-smoke-20261027", "step": "manual_retrieve_done", "question_id": "BND-H01", "index": 1, "retrieval_ms": 1377}
+{"ts": "2026-10-26T13:59:44.939923+00:00", "run_id": "b20-brand-model-smoke-20261027", "step": "answer_start", "question_id": "BND-H01", "index": 1}
+{"ts": "2026-10-26T13:59:46.676366+00:00", "run_id": "b20-brand-model-smoke-20261027", "step": "answer_done", "question_id": "BND-H01", "index": 1, "answer_ms": 1735}
+{"ts": "2026-10-26T13:59:46.676797+00:00", "run_id": "b20-brand-model-smoke-20261027", "step": "judge_start", "question_id": "BND-H01", "index": 1}
+{"ts": "2026-10-26T13:59:47.945011+00:00", "run_id": "b20-brand-model-smoke-20261027", "step": "judge_done", "question_id": "BND-H01", "index": 1, "judge_ms": 1267}
+{"ts": "2026-10-26T13:59:47.946716+00:00", "run_id": "b20-brand-model-smoke-20261027", "step": "row_done", "question_id": "BND-H01", "index": 1, "judge_pass": true, "ticket_hit_in_packet": false}

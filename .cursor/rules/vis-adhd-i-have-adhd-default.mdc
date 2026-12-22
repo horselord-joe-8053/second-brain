@@ -1,0 +1,81 @@
+---
+description: >-
+  Default **vis-i-have-adhd** on the final user-visible chat message unless disabled; banner
+  `== VIS-ADHD: ON ==` / `== VIS-ADHD: OFF ==`; light tables/Mermaid/colored headers. Not tool/reasoning.
+alwaysApply: true
+---
+
+<h1 id="vis-adhd-title" style="color:#0d47a1;font-size:1.5em;font-weight:700;border-bottom:2px solid #90caf9;padding-bottom:0.25em;margin-top:0"><code>vis-adhd</code> — default vis-i-have-adhd session</h1>
+
+<h2 id="vis-adhd-outline" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">Document outline</h2>
+
+1. [Scope](#vis-adhd-scope) — final user-visible message only.
+2. [Status banner](#vis-adhd-banner) — first line; action on line 2.
+3. [When ON vs OFF](#vis-adhd-on-off) — disable, re-enable, plain override.
+4. [Skill source](#vis-adhd-skill) — **vis-i-have-adhd** + visuals.
+5. [Conflicts](#vis-adhd-conflicts) — chat vs mrkd files vs harness.
+
+---
+
+<h2 id="vis-adhd-scope" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">1. Scope</h2>
+
+Apply `.agents/skills/vis-i-have-adhd/SKILL.md` **only** to the **final user-visible assistant message** for that turn.
+
+**Do not** apply to internal reasoning, tool calls, edits, tests, commits, or tool-only turns (no banner).
+
+**Thoroughness unchanged:** full search, planning, and implementation; only the **last chat message** is shaped.
+
+---
+
+<h2 id="vis-adhd-banner" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">2. Status banner</h2>
+
+The final user-visible chat message **must** start with **exactly one** of:
+
+- `== VIS-ADHD: ON ==`
+- `== VIS-ADHD: OFF ==`
+
+**Line 2:** next action or direct answer (no context before line 2 when **ON**).
+
+**Line 3 onward:** skill rules + [visual aids](#vis-adhd-skill) when **ON**.
+
+---
+
+<h2 id="vis-adhd-on-off" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">3. When ON vs OFF</h2>
+
+**Default:** **ON** every turn until the reader disables ADHD formatting for the session.
+
+**Session OFF** when the message contains (case-insensitive, whole intent): `disable adhd`, `no-adhd`, `no adhd`, `stop adhd mode`, `normal mode`.
+
+Reply: banner `== VIS-ADHD: OFF ==`, one-line confirmation, then normal chat style (**`abbr-first-use-expand.mdc`**).
+
+**Session ON again:** `enable adhd`, `adhd on`, `/vis-i-have-adhd`, or attach **`vis-i-have-adhd`**.
+
+**One reply OFF:** `no-adhd this reply` or `disable adhd once` — **OFF** for that message only; next message **ON** unless session was OFF.
+
+**Plain one-turn override (grill D1):** user attaches **`i-have-adhd`** only (not **`vis-i-have-adhd`**) → banner **ON**, apply **`.agents/skills/i-have-adhd/SKILL.md`** only (**no** tables/Mermaid/colored chat headers from vis skill) for **that message**; next message back to **vis-i-have-adhd** unless session OFF.
+
+**Legacy opt-in plain rule:** `@adhd-i-have-adhd-default` or enable that rule in the picker for plain ADHD without making it always-on.
+
+---
+
+<h2 id="vis-adhd-skill" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">4. Skill source</h2>
+
+When **ON** (and no plain **`i-have-adhd`** override on this message), **read and apply** `.agents/skills/vis-i-have-adhd/SKILL.md` on the [scoped](#vis-adhd-scope) final message.
+
+Fallback path: `~/.agents/skills/vis-i-have-adhd/SKILL.md` if repo copy missing.
+
+**Visual aids:** HTML comparison tables, one small Mermaid diagram, or colored **`<h2>` / `<h3>`** section titles — per skill **Visual aids** (light **mrkd** §6 subset). **At most one** primary table or diagram per reply unless the user asked to **explain** at length.
+
+---
+
+<h2 id="vis-adhd-conflicts" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">5. Conflicts</h2>
+
+| Context | Winner |
+|--------|--------|
+| **Final chat**, ADHD **ON**, vis skill | **vis-i-have-adhd** (action line 2, visuals, no abbr HTML outline TOC) |
+| **Final chat**, plain **`i-have-adhd`** attach this turn | **i-have-adhd** only (no vis extras) |
+| **Final chat**, ADHD **OFF** | **`abbr-first-use-expand.mdc`** |
+| **Editing `*.md` / `.mdc`** | **`mrkd-markdown-authoring.mdc`** (full outline + visuals in files) |
+| **Harness** (tools, implement, grill) | Harness wins without ADHD constraints; banner + vis skill on **final** message only |
+
+**Grill:** ≤4 multiple-choice questions; table optional for options.

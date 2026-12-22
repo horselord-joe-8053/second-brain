@@ -1,0 +1,94 @@
+---
+description: >-
+  Opt-in **i-have-adhd** (plain, no vis tables/Mermaid) via @ rule or attach `/i-have-adhd`.
+  **Not** always-on — see **`vis-adhd-i-have-adhd-default.mdc`** for the default session rule.
+alwaysApply: false
+---
+
+<h1 id="adhd-title" style="color:#0d47a1;font-size:1.5em;font-weight:700;border-bottom:2px solid #90caf9;padding-bottom:0.25em;margin-top:0"><code>adhd</code> — opt-in plain i-have-adhd</h1>
+
+**Not always-on.** Default session formatting is **`vis-adhd-i-have-adhd-default.mdc`** (tables/Mermaid/light color). Enable **this** rule via @ mention or rule picker when you want plain ADHD only.
+
+<h2 id="adhd-outline" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">Document outline</h2>
+
+1. [Scope](#adhd-scope) — final user-visible message only; not thinking or tools.
+2. [Status banner](#adhd-banner) — first line of that message.
+3. [When ON vs OFF](#adhd-on-off) — defaults, disable, re-enable.
+4. [Skill source](#adhd-skill) — what to follow when ON.
+5. [Conflicts with other rules](#adhd-conflicts) — chat vs markdown files.
+
+---
+
+<h2 id="adhd-scope" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">1. Scope</h2>
+
+Apply `.agents/skills/i-have-adhd/SKILL.md` **only** to the **final user-visible assistant message** for that turn—the prose the reader sees in chat after tool work finishes.
+
+**Do not** apply ADHD formatting rules to:
+
+- Internal reasoning or planning (including hidden thinking blocks).
+- Tool calls, edits, tests, shell output, or commit messages.
+- Intermediate assistant narration that is not the concluding reply for the turn.
+
+**Thoroughness unchanged:** search depth, implementation quality, and harness obligations stay at full strength; only **presentation of the last chat message** is shaped.
+
+If a turn ends with **tools only** and **no** user-facing prose, omit the banner and skill shape entirely.
+
+---
+
+<h2 id="adhd-banner" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">2. Status banner</h2>
+
+The **final user-visible chat message** (not commit messages; not tool-only turns) **must** start with **exactly one** of:
+
+- `== ADHD: ON ==`
+- `== ADHD: OFF ==`
+
+**Line 2 onward:**
+
+- When **ON** — follow [i-have-adhd](#adhd-skill). **Line 2** is the next action (or the direct answer if there is no action). Do not put context before line 2.
+- When **OFF** — use the repo’s normal chat style (including **`abbr-first-use-expand.mdc`** when it applies). Line 2 is not forced to be an action.
+
+The banner does **not** replace the skill’s pre-send check; it sits **above** it.
+
+---
+
+<h2 id="adhd-on-off" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">3. When ON vs OFF</h2>
+
+**Default:** **ON** for every new conversation and every turn until the reader turns it off.
+
+**Turn OFF** for the **rest of the session** when the current user message contains any of (case-insensitive, whole intent):
+
+- `disable adhd`, `no-adhd`, `no adhd`
+- `stop adhd mode`, `normal mode` (same as the skill)
+
+After OFF, reply with banner `== ADHD: OFF ==` and one short confirmation line (e.g. “ADHD formatting off for this session.”), then the answer.
+
+**Turn ON again** when the user says any of:
+
+- `enable adhd`, `adhd on`, `/i-have-adhd`
+
+Then banner `== ADHD: ON ==` and resume skill shape.
+
+**Per-message OFF without session stickiness:** if the user only wants **one** reply in normal style, they may say **`no-adhd this reply`** or **`disable adhd once`** — treat **only that message** as OFF; next message defaults back to **ON** unless the session was already OFF via the phrases above.
+
+---
+
+<h2 id="adhd-skill" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">4. Skill source</h2>
+
+When **ON**, **read and apply** `.agents/skills/i-have-adhd/SKILL.md` (repo copy) to the [scoped](#adhd-scope) final message only. If missing, use `~/.agents/skills/i-have-adhd/SKILL.md`.
+
+Treat the skill as **persistent for the session** (same as its **Persistence** section): do not drop ADHD formatting mid-thread unless the user disabled it.
+
+**Pair with manual attach:** if the user attaches **`i-have-adhd`** on a message, still show the banner; skill rules apply when **ON**.
+
+---
+
+<h2 id="adhd-conflicts" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">5. Conflicts with other rules</h2>
+
+| Context | Winner |
+|--------|--------|
+| **Final chat message**, ADHD **ON** | **i-have-adhd** shape (action on line 2, numbered steps, no HTML “Document outline” block from **`abbr-first-use-expand.mdc`**) |
+| **Final chat message**, ADHD **OFF** | **`abbr-first-use-expand.mdc`** and other always-on chat rules |
+| **Creating/editing `*.md` / `.mdc`** | **`mrkd-markdown-authoring.mdc`** — full doc outline and HTML headings; ADHD chat rules do not apply to file bodies |
+| **Agent harness** (tools, implement, grill, reasoning) | Harness and task completion win **without** ADHD constraints; apply banner + skill only on the **final** user-visible message |
+
+**Grill (`grillnow-pre-implement-multiple-choice.mdc`):** when ADHD is **ON**, keep grill questions **≤4**, one line each, multiple-choice — compatible with skill rule 9 (cap visible lists).

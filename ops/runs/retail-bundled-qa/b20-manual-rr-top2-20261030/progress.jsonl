@@ -1,0 +1,16 @@
+{"ts": "2026-10-30T06:46:42.713131+00:00", "run_id": "b20-manual-rr-top2-20261030", "step": "row_start", "question_id": "BND-H10N-alt-rr-xenc", "index": 0}
+{"ts": "2026-10-30T06:46:42.744902+00:00", "run_id": "b20-manual-rr-top2-20261030", "step": "manual_retrieve_start", "question_id": "BND-H10N-alt-rr-xenc", "index": 0}
+{"ts": "2026-10-30T06:47:14.016278+00:00", "run_id": "b20-manual-rr-top2-20261030", "step": "manual_retrieve_done", "question_id": "BND-H10N-alt-rr-xenc", "index": 0, "retrieval_ms": 3802, "rerank_backend": "cross_encoder", "rerank_ms": 21085, "candidate_count": 20}
+{"ts": "2026-10-30T06:47:14.017151+00:00", "run_id": "b20-manual-rr-top2-20261030", "step": "answer_start", "question_id": "BND-H10N-alt-rr-xenc", "index": 0}
+{"ts": "2026-10-30T06:47:15.111855+00:00", "run_id": "b20-manual-rr-top2-20261030", "step": "answer_done", "question_id": "BND-H10N-alt-rr-xenc", "index": 0, "answer_ms": 1094}
+{"ts": "2026-10-30T06:47:15.112278+00:00", "run_id": "b20-manual-rr-top2-20261030", "step": "judge_start", "question_id": "BND-H10N-alt-rr-xenc", "index": 0}
+{"ts": "2026-10-30T06:47:16.335164+00:00", "run_id": "b20-manual-rr-top2-20261030", "step": "judge_done", "question_id": "BND-H10N-alt-rr-xenc", "index": 0, "judge_ms": 1222}
+{"ts": "2026-10-30T06:47:16.336084+00:00", "run_id": "b20-manual-rr-top2-20261030", "step": "row_done", "question_id": "BND-H10N-alt-rr-xenc", "index": 0, "judge_pass": false, "ticket_hit_in_packet": false}
+{"ts": "2026-10-30T06:47:16.336869+00:00", "run_id": "b20-manual-rr-top2-20261030", "step": "row_start", "question_id": "BND-H10N-alt-rr-llm", "index": 1}
+{"ts": "2026-10-30T06:47:16.347006+00:00", "run_id": "b20-manual-rr-top2-20261030", "step": "manual_retrieve_start", "question_id": "BND-H10N-alt-rr-llm", "index": 1}
+{"ts": "2026-10-30T06:47:29.972310+00:00", "run_id": "b20-manual-rr-top2-20261030", "step": "manual_retrieve_done", "question_id": "BND-H10N-alt-rr-llm", "index": 1, "retrieval_ms": 1014, "rerank_backend": "llm_listwise", "rerank_ms": 9007, "candidate_count": 20}
+{"ts": "2026-10-30T06:47:29.972615+00:00", "run_id": "b20-manual-rr-top2-20261030", "step": "answer_start", "question_id": "BND-H10N-alt-rr-llm", "index": 1}
+{"ts": "2026-10-30T06:47:31.852121+00:00", "run_id": "b20-manual-rr-top2-20261030", "step": "answer_done", "question_id": "BND-H10N-alt-rr-llm", "index": 1, "answer_ms": 1879}
+{"ts": "2026-10-30T06:47:31.852419+00:00", "run_id": "b20-manual-rr-top2-20261030", "step": "judge_start", "question_id": "BND-H10N-alt-rr-llm", "index": 1}
+{"ts": "2026-10-30T06:47:32.765587+00:00", "run_id": "b20-manual-rr-top2-20261030", "step": "judge_done", "question_id": "BND-H10N-alt-rr-llm", "index": 1, "judge_ms": 912}
+{"ts": "2026-10-30T06:47:32.767498+00:00", "run_id": "b20-manual-rr-top2-20261030", "step": "row_done", "question_id": "BND-H10N-alt-rr-llm", "index": 1, "judge_pass": true, "ticket_hit_in_packet": false}

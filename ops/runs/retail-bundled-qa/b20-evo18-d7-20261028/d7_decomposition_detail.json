@@ -1,0 +1,1012 @@
+{
+  "BND-E03": {
+    "retrieve_query": "GNE27JYMFS My GNE27JYMFS keeps freezing the ice cubes into one solid clump, and the food sometimes feels warm even though the app reports normal temperatures. What should a technician check or repair to stop this, and where is the XWFE filter housing located?",
+    "units": [
+      "GNE27JYMFS My GNE27JYMFS keeps freezing the ice cubes into one solid clump, and the food sometimes feels warm even though the app reports normal temperatures.",
+      "What should a technician check or repair to stop this, and where is the XWFE filter housing located?"
+    ],
+    "unit_runs": [
+      {
+        "lex_top5": [
+          [
+            "aeec400a81ca56c8cb037d277061f20c",
+            "user-guide.md",
+            "ments feels warm | Automatic energy saver system circulates warm liquid around front edge of freezer\u2026"
+          ],
+          [
+            "d25c21850db404ad30ff1661d6135281",
+            "user-guide.md \u00b7 p45",
+            "### Table (PDF page 45) ### Table (PDF page 45) | Problem | Possible Causes | What to Do | | --- | -\u2026"
+          ],
+          [
+            "99fc77787d1c622817f4fcad1d318518",
+            "user-guide.md",
+            "refrigerator is first installed, there may be air in the water line system. Press the dispenser butt\u2026"
+          ],
+          [
+            "2f378b62935609ad9a4d7b207de873b2",
+            "user-guide.md",
+            "every three months. | | | Interior needs cleaning. | See Care and Cleaning section | | Moisture form\u2026"
+          ],
+          [
+            "b59a231b5ae11c853c94f53dc7c7d599",
+            "user-guide.md",
+            "er line to clear. Be sure nothing interferes with the sweep of the feeler arm. When the bin fills to\u2026"
+          ]
+        ],
+        "vec_top5": [
+          [
+            "aeec400a81ca56c8cb037d277061f20c",
+            "user-guide.md",
+            "ments feels warm | Automatic energy saver system circulates warm liquid around front edge of freezer\u2026"
+          ],
+          [
+            "d25c21850db404ad30ff1661d6135281",
+            "user-guide.md \u00b7 p45",
+            "### Table (PDF page 45) ### Table (PDF page 45) | Problem | Possible Causes | What to Do | | --- | -\u2026"
+          ],
+          [
+            "b9e97021687f394fb358fa687116587b",
+            "user-guide.md",
+            "### Controls ### Controls #### GYE18J, GYE21J, PYE18H, GFE24J, PFE24H, GFE26J External Control (some\u2026"
+          ],
+          [
+            "b59a231b5ae11c853c94f53dc7c7d599",
+            "user-guide.md",
+            "er line to clear. Be sure nothing interferes with the sweep of the feeler arm. When the bin fills to\u2026"
+          ],
+          [
+            "94978284050937f654fd6a39ea55c82e",
+            "user-guide.md",
+            "### Controls ### Controls #### GDE21D, GDE21E, GDE25E, GNE21D, GNE21F, PNE21N, GWE19J, GWE22J, #### \u2026"
+          ]
+        ],
+        "fused_top5": [
+          [
+            "aeec400a81ca56c8cb037d277061f20c",
+            "user-guide.md",
+            "ments feels warm | Automatic energy saver system circulates warm liquid around front edge of freezer\u2026"
+          ],
+          [
+            "d25c21850db404ad30ff1661d6135281",
+            "user-guide.md \u00b7 p45",
+            "### Table (PDF page 45) ### Table (PDF page 45) | Problem | Possible Causes | What to Do | | --- | -\u2026"
+          ],
+          [
+            "b59a231b5ae11c853c94f53dc7c7d599",
+            "user-guide.md",
+            "er line to clear. Be sure nothing interferes with the sweep of the feeler arm. When the bin fills to\u2026"
+          ],
+          [
+            "99fc77787d1c622817f4fcad1d318518",
+            "user-guide.md",
+            "refrigerator is first installed, there may be air in the water line system. Press the dispenser butt\u2026"
+          ],
+          [
+            "b9e97021687f394fb358fa687116587b",
+            "user-guide.md",
+            "### Controls ### Controls #### GYE18J, GYE21J, PYE18H, GFE24J, PFE24H, GFE26J External Control (some\u2026"
+          ]
+        ]
+      },
+      {
+        "lex_top5": [
+          [
+            "dfd8ac30a8c33780c93f057f27c20362",
+            "user-guide.md",
+            "### Water Filter Cartridge - XWFE (on some models) ### Water Filter Cartridge - XWFE (on some models\u2026"
+          ],
+          [
+            "609795314851c2a984dd0db1be69ed41",
+            "user-guide.md",
+            "### Model: GE Appliances XWFE ### Model: GE Appliances XWFE - System certified by IAPMO R T against \u2026"
+          ],
+          [
+            "b022f5ae1ea88644f960665fff81fb03",
+            "user-guide.md",
+            "side the specified operating range or due to excessive sediment in the water supply. - Damage caused\u2026"
+          ],
+          [
+            "b0f3c2b8b5107928fd8eec123f688f4b",
+            "user-guide.md",
+            "### Water Filter Cartridge XWFE Limited Warranty ### Water Filter Cartridge XWFE Limited Warranty ##\u2026"
+          ],
+          [
+            "3af1d2a836fb70d4374e67b9e0eaac21",
+            "user-guide.md",
+            "water supply lines. The maximum operating water temperature of this filter system is 100\u009e F (38\u00ba C).\u2026"
+          ]
+        ],
+        "vec_top5": [
+          [
+            "dfd8ac30a8c33780c93f057f27c20362",
+            "user-guide.md",
+            "### Water Filter Cartridge - XWFE (on some models) ### Water Filter Cartridge - XWFE (on some models\u2026"
+          ],
+          [
+            "22730d7d4f2b6ea6ae522abdf85065b6",
+            "user-guide.md",
+            "### Water Filter Cartridge - XWFE (on some models)(Cont.) ### Water Filter Cartridge - XWFE (on some\u2026"
+          ],
+          [
+            "609795314851c2a984dd0db1be69ed41",
+            "user-guide.md",
+            "### Model: GE Appliances XWFE ### Model: GE Appliances XWFE - System certified by IAPMO R T against \u2026"
+          ],
+          [
+            "3af1d2a836fb70d4374e67b9e0eaac21",
+            "user-guide.md",
+            "water supply lines. The maximum operating water temperature of this filter system is 100\u009e F (38\u00ba C).\u2026"
+          ],
+          [
+            "cac8d89786511de10cbe33c6e52ea9a3",
+            "user-guide.md",
+            "and hold the WATER FILTER pad for 3 seconds. See Water Filter Cartridge | | Water filter indicator l\u2026"
+          ]
+        ],
+        "fused_top5": [
+          [
+            "dfd8ac30a8c33780c93f057f27c20362",
+            "user-guide.md",
+            "### Water Filter Cartridge - XWFE (on some models) ### Water Filter Cartridge - XWFE (on some models\u2026"
+          ],
+          [
+            "609795314851c2a984dd0db1be69ed41",
+            "user-guide.md",
+            "### Model: GE Appliances XWFE ### Model: GE Appliances XWFE - System certified by IAPMO R T against \u2026"
+          ],
+          [
+            "3af1d2a836fb70d4374e67b9e0eaac21",
+            "user-guide.md",
+            "water supply lines. The maximum operating water temperature of this filter system is 100\u009e F (38\u00ba C).\u2026"
+          ],
+          [
+            "22730d7d4f2b6ea6ae522abdf85065b6",
+            "user-guide.md",
+            "### Water Filter Cartridge - XWFE (on some models)(Cont.) ### Water Filter Cartridge - XWFE (on some\u2026"
+          ],
+          [
+            "b022f5ae1ea88644f960665fff81fb03",
+            "user-guide.md",
+            "side the specified operating range or due to excessive sediment in the water supply. - Damage caused\u2026"
+          ]
+        ]
+      }
+    ],
+    "merged_top5": [
+      [
+        "aeec400a81ca56c8cb037d277061f20c",
+        "user-guide.md",
+        "ments feels warm | Automatic energy saver system circulates warm liquid around front edge of freezer\u2026"
+      ],
+      [
+        "dfd8ac30a8c33780c93f057f27c20362",
+        "user-guide.md",
+        "### Water Filter Cartridge - XWFE (on some models) ### Water Filter Cartridge - XWFE (on some models\u2026"
+      ],
+      [
+        "609795314851c2a984dd0db1be69ed41",
+        "user-guide.md",
+        "### Model: GE Appliances XWFE ### Model: GE Appliances XWFE - System certified by IAPMO R T against \u2026"
+      ],
+      [
+        "d25c21850db404ad30ff1661d6135281",
+        "user-guide.md \u00b7 p45",
+        "### Table (PDF page 45) ### Table (PDF page 45) | Problem | Possible Causes | What to Do | | --- | -\u2026"
+      ],
+      [
+        "3af1d2a836fb70d4374e67b9e0eaac21",
+        "user-guide.md",
+        "water supply lines. The maximum operating water temperature of this filter system is 100\u009e F (38\u00ba C).\u2026"
+      ]
+    ]
+  },
+  "BND-E05": {
+    "retrieve_query": "KRFF507HPS A KRFF507HPS in Kansas City stopped making cubes and showed FRU-E109. What did service do, and what outlet and circuit does the guide require?",
+    "units": [
+      "KRFF507HPS A KRFF507HPS in Kansas City stopped making cubes and showed FRU-E109.",
+      "What did service do, and what outlet and circuit does the guide require?"
+    ],
+    "unit_runs": [
+      {
+        "lex_top5": [
+          [
+            "859566c2b445b4bddfb7c1b9ab8c7daf",
+            "user-guide.md",
+            "### REFRIGERATOR USE ### REFRIGERATOR USE Your ice maker has an automatic shutoff. The sensor will -\u2026"
+          ],
+          [
+            "a9fbb9de379194187aa6fd07b2dde65e",
+            "user-guide.md \u00b7 p36",
+            "### Table (PDF page 36, 1) ### Table (PDF page 36, 1) | Problem | Possible causes | Solutions | | --\u2026"
+          ],
+          [
+            "00a00bd0aab70c3b91ee71afdbda6fad",
+            "user-guide.md \u00b7 p37",
+            "### Table (PDF page 37) ### Table (PDF page 37) | Problem | Possible causes | Solutions | | --- | --\u2026"
+          ],
+          [
+            "0f2c92145f56c95ee3dc6a5a6e792d7c",
+            "user-guide.md",
+            "### WARNING ### WARNING Electrical Shock Hazard Plug into a grounded 3 prong outlet. Do not remove g\u2026"
+          ],
+          [
+            "bc4a295d4bdf16a52c6da0983f8cd8ce",
+            "user-guide.md",
+            "### WARNING ### WARNING Cut Hazard Use a sturdy glass when dispensing ice. Failure to do so can resu\u2026"
+          ]
+        ],
+        "vec_top5": [
+          [
+            "79a9b6859f6cc20567140b0320d46a78",
+            "user-guide.md",
+            "### TROUBLESHOOTING ### TROUBLESHOOTING In Canada: KitchenAid Brand Home Appliances Customer eXperie\u2026"
+          ],
+          [
+            "150320db87f59f7f09e413f739c250a0",
+            "user-guide.md \u00b7 p32",
+            "## PDF page 32 ## PDF page 32 The lights in both the refrigerator and freezer compartments are LEDs \u2026"
+          ],
+          [
+            "427da29fc9e93690e754ac4304aaff16",
+            "user-guide.md",
+            "### AT YOUR SERVICE ### AT YOUR SERVICE #### WE CAN HELP WITH YOUR QUESTIONS You will need the model\u2026"
+          ],
+          [
+            "87f80099add0a5b02192e24c584e22e7",
+            "user-guide.md",
+            "refrigerator. IIf the power supply cord is damaged, it must be replaced by the manufacturer or its s\u2026"
+          ],
+          [
+            "87dfe12c9e448299e80a6d5974d67ee9",
+            "user-guide.md \u00b7 p1",
+            "## PDF page 1 ## PDF page 1 #### FRENCHDOOR BOTTOM MOUNT #### REFRIGERATOR #### USE & CARE GUIDE W W\u2026"
+          ]
+        ],
+        "fused_top5": [
+          [
+            "859566c2b445b4bddfb7c1b9ab8c7daf",
+            "user-guide.md",
+            "### REFRIGERATOR USE ### REFRIGERATOR USE Your ice maker has an automatic shutoff. The sensor will -\u2026"
+          ],
+          [
+            "79a9b6859f6cc20567140b0320d46a78",
+            "user-guide.md",
+            "### TROUBLESHOOTING ### TROUBLESHOOTING In Canada: KitchenAid Brand Home Appliances Customer eXperie\u2026"
+          ],
+          [
+            "a9fbb9de379194187aa6fd07b2dde65e",
+            "user-guide.md \u00b7 p36",
+            "### Table (PDF page 36, 1) ### Table (PDF page 36, 1) | Problem | Possible causes | Solutions | | --\u2026"
+          ],
+          [
+            "150320db87f59f7f09e413f739c250a0",
+            "user-guide.md \u00b7 p32",
+            "## PDF page 32 ## PDF page 32 The lights in both the refrigerator and freezer compartments are LEDs \u2026"
+          ],
+          [
+            "00a00bd0aab70c3b91ee71afdbda6fad",
+            "user-guide.md \u00b7 p37",
+            "### Table (PDF page 37) ### Table (PDF page 37) | Problem | Possible causes | Solutions | | --- | --\u2026"
+          ]
+        ]
+      },
+      {
+        "lex_top5": [
+          [
+            "ea404b6afdb4b26801a2559f03884eb9",
+            "user-guide.md",
+            "### REFRIGERATOR SAFETY ### REFRIGERATOR SAFETY #### Your safety and the safety of others are very i\u2026"
+          ],
+          [
+            "2346625a8ca513e509b5b93c9f0ffa1a",
+            "user-guide.md \u00b7 p33",
+            "### Table (PDF page 33) ### Table (PDF page 33) | Problem | Possible causes | Solutions | | --- | --\u2026"
+          ],
+          [
+            "f13b3adfb58a723685e58931db1e6323",
+            "user-guide.md",
+            "### LIMITED WARRANTY ### LIMITED WARRANTY #### IF YOU NEED SERVICE: http://www.kitchenaid.com/custom\u2026"
+          ],
+          [
+            "2fce4783f676baa0d59e4570a0647bd3",
+            "user-guide.md",
+            "........19 -- Installing the Status Indicator...................................................20 -\u2026"
+          ],
+          [
+            "0f2c92145f56c95ee3dc6a5a6e792d7c",
+            "user-guide.md",
+            "### WARNING ### WARNING Electrical Shock Hazard Plug into a grounded 3 prong outlet. Do not remove g\u2026"
+          ]
+        ],
+        "vec_top5": [
+          [
+            "4e50a386e8bee99e4451600acc41549d",
+            "user-guide.md",
+            "### INSTALLATION INSTRUCTIONS ### INSTALLATION INSTRUCTIONS #### Electrical Requirements"
+          ],
+          [
+            "ffdc2ecd7fb66bde8ec48cd5dc88e4f5",
+            "user-guide.md \u00b7 p41",
+            "## PDF page 41 ## PDF page 41 1. Before contacting us to arrange service, please determine whether y\u2026"
+          ],
+          [
+            "87f80099add0a5b02192e24c584e22e7",
+            "user-guide.md",
+            "refrigerator. IIf the power supply cord is damaged, it must be replaced by the manufacturer or its s\u2026"
+          ],
+          [
+            "452c48773e7eb59e24e3abfb2eab54cf",
+            "user-guide.md",
+            "### INSTALLATION INSTRUCTIONS ### INSTALLATION INSTRUCTIONS Connect to Refrigerator Follow the conne\u2026"
+          ],
+          [
+            "3ec9afe2f6c5f8e27525a0bd13b8dd43",
+            "user-guide.md",
+            "..........11 Electrical Requirements..............................................................12\u2026"
+          ]
+        ],
+        "fused_top5": [
+          [
+            "ea404b6afdb4b26801a2559f03884eb9",
+            "user-guide.md",
+            "### REFRIGERATOR SAFETY ### REFRIGERATOR SAFETY #### Your safety and the safety of others are very i\u2026"
+          ],
+          [
+            "4e50a386e8bee99e4451600acc41549d",
+            "user-guide.md",
+            "### INSTALLATION INSTRUCTIONS ### INSTALLATION INSTRUCTIONS #### Electrical Requirements"
+          ],
+          [
+            "2346625a8ca513e509b5b93c9f0ffa1a",
+            "user-guide.md \u00b7 p33",
+            "### Table (PDF page 33) ### Table (PDF page 33) | Problem | Possible causes | Solutions | | --- | --\u2026"
+          ],
+          [
+            "ffdc2ecd7fb66bde8ec48cd5dc88e4f5",
+            "user-guide.md \u00b7 p41",
+            "## PDF page 41 ## PDF page 41 1. Before contacting us to arrange service, please determine whether y\u2026"
+          ],
+          [
+            "f13b3adfb58a723685e58931db1e6323",
+            "user-guide.md",
+            "### LIMITED WARRANTY ### LIMITED WARRANTY #### IF YOU NEED SERVICE: http://www.kitchenaid.com/custom\u2026"
+          ]
+        ]
+      }
+    ],
+    "merged_top5": [
+      [
+        "859566c2b445b4bddfb7c1b9ab8c7daf",
+        "user-guide.md",
+        "### REFRIGERATOR USE ### REFRIGERATOR USE Your ice maker has an automatic shutoff. The sensor will -\u2026"
+      ],
+      [
+        "ea404b6afdb4b26801a2559f03884eb9",
+        "user-guide.md",
+        "### REFRIGERATOR SAFETY ### REFRIGERATOR SAFETY #### Your safety and the safety of others are very i\u2026"
+      ],
+      [
+        "4e50a386e8bee99e4451600acc41549d",
+        "user-guide.md",
+        "### INSTALLATION INSTRUCTIONS ### INSTALLATION INSTRUCTIONS #### Electrical Requirements"
+      ],
+      [
+        "79a9b6859f6cc20567140b0320d46a78",
+        "user-guide.md",
+        "### TROUBLESHOOTING ### TROUBLESHOOTING In Canada: KitchenAid Brand Home Appliances Customer eXperie\u2026"
+      ],
+      [
+        "2346625a8ca513e509b5b93c9f0ffa1a",
+        "user-guide.md \u00b7 p33",
+        "### Table (PDF page 33) ### Table (PDF page 33) | Problem | Possible causes | Solutions | | --- | --\u2026"
+      ]
+    ]
+  },
+  "BND-E08": {
+    "retrieve_query": "RF28K9070SG The water dispenser on my RF28K9070SG has slowed to a trickle and the display showed FRU-E103. What should a technician check or replace, and what room-temperature range is safe for operating the refrigerator?",
+    "units": [
+      "RF28K9070SG The water dispenser on my RF28K9070SG has slowed to a trickle and the display showed FRU-E103.",
+      "What should a technician check or replace, and what room-temperature range is safe for operating the refrigerator?"
+    ],
+    "unit_runs": [
+      {
+        "lex_top5": [
+          [
+            "ac8a035d7676e6079535d3d989e89346",
+            "repair-guide.md \u00b7 p8",
+            "## PDF page 8 ## PDF page 8 #### Samsung Smart Home - Troubleshooting Symptom Action - The Samsung S\u2026"
+          ],
+          [
+            "5b0fa892208d155f218aa38b11c77613",
+            "user-guide.md \u00b7 p61",
+            "## PDF page 61 ## PDF page 61 5. Turn the cartridge knob clockwise to lock into place. 6. Press and \u2026"
+          ],
+          [
+            "36c08efee4999a3c776c9ccb489eb262",
+            "user-guide.md",
+            "### Operations ### Operations Special features The refrigerator has many convenient features. Water \u2026"
+          ],
+          [
+            "2097482adde30e751c26273097e0ca25",
+            "user-guide.md",
+            "### Safety information ### Safety information - Do not keep vegetable oil in your refrigerator\u2019s doo\u2026"
+          ],
+          [
+            "77aef1e88ecc9a44c0f66e97af2cb26e",
+            "user-guide.md \u00b7 p33",
+            "## PDF page 33 ## PDF page 33 STEP 5 Connect the water dispenser line A water dispenser with a filte\u2026"
+          ]
+        ],
+        "vec_top5": [
+          [
+            "32c53809e27bea3593f3f20448259d4c",
+            "repair-guide.md",
+            "### Fast Track Troubleshooting ### Fast Track Troubleshooting IMPORTANT SAFETY NOTICE \u2013 \u201cFor Technic\u2026"
+          ],
+          [
+            "cfad60d3302955128f18ae87f59f1f45",
+            "user-guide.md \u00b7 p51",
+            "## PDF page 51 ## PDF page 51 Ice maker The refrigerator has a built-in ice maker that automatically\u2026"
+          ],
+          [
+            "31ff13d3df80cf86de0085bbf226ac1f",
+            "user-guide.md \u00b7 p59",
+            "## PDF page 59 ## PDF page 59 Cleaning Interior and exterior WARNING - Do not use benzene, thinner, \u2026"
+          ],
+          [
+            "5b0fa892208d155f218aa38b11c77613",
+            "user-guide.md \u00b7 p61",
+            "## PDF page 61 ## PDF page 61 5. Turn the cartridge knob clockwise to lock into place. 6. Press and \u2026"
+          ],
+          [
+            "77aef1e88ecc9a44c0f66e97af2cb26e",
+            "user-guide.md \u00b7 p33",
+            "## PDF page 33 ## PDF page 33 STEP 5 Connect the water dispenser line A water dispenser with a filte\u2026"
+          ]
+        ],
+        "fused_top5": [
+          [
+            "5b0fa892208d155f218aa38b11c77613",
+            "user-guide.md \u00b7 p61",
+            "## PDF page 61 ## PDF page 61 5. Turn the cartridge knob clockwise to lock into place. 6. Press and \u2026"
+          ],
+          [
+            "77aef1e88ecc9a44c0f66e97af2cb26e",
+            "user-guide.md \u00b7 p33",
+            "## PDF page 33 ## PDF page 33 STEP 5 Connect the water dispenser line A water dispenser with a filte\u2026"
+          ],
+          [
+            "63824e5c3216c120638371df303c55bb",
+            "repair-guide.md \u00b7 p7",
+            "## PDF page 7 ## PDF page 7 #### General #### Symptom #### Action - To prevent condensation from for\u2026"
+          ],
+          [
+            "ac8a035d7676e6079535d3d989e89346",
+            "repair-guide.md \u00b7 p8",
+            "## PDF page 8 ## PDF page 8 #### Samsung Smart Home - Troubleshooting Symptom Action - The Samsung S\u2026"
+          ],
+          [
+            "32c53809e27bea3593f3f20448259d4c",
+            "repair-guide.md",
+            "### Fast Track Troubleshooting ### Fast Track Troubleshooting IMPORTANT SAFETY NOTICE \u2013 \u201cFor Technic\u2026"
+          ]
+        ]
+      },
+      {
+        "lex_top5": [
+          [
+            "3139de488a78f47c2785dab17d436071",
+            "repair-guide.md",
+            "### Diagnostic mode ### Diagnostic mode Hold buttons \u2013 Freezer and Fridge for 6 seconds, screen will\u2026"
+          ],
+          [
+            "2ed41ba2b41a61a9641aa062d3195cb3",
+            "user-guide.md \u00b7 p63",
+            "### Table (PDF page 63) ### Table (PDF page 63) | Symptom | Action | | --- | --- | | The refrigerato\u2026"
+          ],
+          [
+            "ea874ba88a31b4dc7addc47c2d82d7b7",
+            "user-guide.md \u00b7 p67",
+            "### Table (PDF page 67) ### Table (PDF page 67) | Symptom | Action | | --- | --- | | What Do I Need \u2026"
+          ],
+          [
+            "a46c32076a4114cd40e969059d60c590",
+            "user-guide.md",
+            "### Safety information ### Safety information - Before using your new Samsung Refrigerator, please r\u2026"
+          ],
+          [
+            "df0165812c7189da7613df4e212088b2",
+            "user-guide.md \u00b7 p13",
+            "## PDF page 13 ## PDF page 13 - Do not clean glass shelves or covers with warm water when they are c\u2026"
+          ]
+        ],
+        "vec_top5": [
+          [
+            "d03330b9ae0b4a2418eb2a468b88e111",
+            "user-guide.md",
+            "### Refrigerator ### Refrigerator"
+          ],
+          [
+            "2ed41ba2b41a61a9641aa062d3195cb3",
+            "user-guide.md \u00b7 p63",
+            "### Table (PDF page 63) ### Table (PDF page 63) | Symptom | Action | | --- | --- | | The refrigerato\u2026"
+          ],
+          [
+            "37a78ec32f345bf9c5f30dc0b63420c5",
+            "user-guide.md \u00b7 p64",
+            "### Table (PDF page 64) ### Table (PDF page 64) | Symptom | Action | | --- | --- | | The front corne\u2026"
+          ],
+          [
+            "99d3a65eb661670ab764d30099b69bd2",
+            "user-guide.md \u00b7 p35",
+            "## PDF page 35 ## PDF page 35 CAUTION If you use plastic tubing, (A) do not use it without the molde\u2026"
+          ],
+          [
+            "63824e5c3216c120638371df303c55bb",
+            "repair-guide.md \u00b7 p7",
+            "## PDF page 7 ## PDF page 7 #### General #### Symptom #### Action - To prevent condensation from for\u2026"
+          ]
+        ],
+        "fused_top5": [
+          [
+            "2ed41ba2b41a61a9641aa062d3195cb3",
+            "user-guide.md \u00b7 p63",
+            "### Table (PDF page 63) ### Table (PDF page 63) | Symptom | Action | | --- | --- | | The refrigerato\u2026"
+          ],
+          [
+            "3139de488a78f47c2785dab17d436071",
+            "repair-guide.md",
+            "### Diagnostic mode ### Diagnostic mode Hold buttons \u2013 Freezer and Fridge for 6 seconds, screen will\u2026"
+          ],
+          [
+            "63824e5c3216c120638371df303c55bb",
+            "repair-guide.md \u00b7 p7",
+            "## PDF page 7 ## PDF page 7 #### General #### Symptom #### Action - To prevent condensation from for\u2026"
+          ],
+          [
+            "76f80baa150089f484044af17d705dec",
+            "repair-guide.md",
+            "Freezer abnormal 71 been stored in the compartment. If the reason for the error is temp. error remov\u2026"
+          ],
+          [
+            "d03330b9ae0b4a2418eb2a468b88e111",
+            "user-guide.md",
+            "### Refrigerator ### Refrigerator"
+          ]
+        ]
+      }
+    ],
+    "merged_top5": [
+      [
+        "63824e5c3216c120638371df303c55bb",
+        "repair-guide.md \u00b7 p7",
+        "## PDF page 7 ## PDF page 7 #### General #### Symptom #### Action - To prevent condensation from for\u2026"
+      ],
+      [
+        "2ed41ba2b41a61a9641aa062d3195cb3",
+        "user-guide.md \u00b7 p63",
+        "### Table (PDF page 63) ### Table (PDF page 63) | Symptom | Action | | --- | --- | | The refrigerato\u2026"
+      ],
+      [
+        "5b0fa892208d155f218aa38b11c77613",
+        "user-guide.md \u00b7 p61",
+        "## PDF page 61 ## PDF page 61 5. Turn the cartridge knob clockwise to lock into place. 6. Press and \u2026"
+      ],
+      [
+        "3139de488a78f47c2785dab17d436071",
+        "repair-guide.md",
+        "### Diagnostic mode ### Diagnostic mode Hold buttons \u2013 Freezer and Fridge for 6 seconds, screen will\u2026"
+      ],
+      [
+        "77aef1e88ecc9a44c0f66e97af2cb26e",
+        "user-guide.md \u00b7 p33",
+        "## PDF page 33 ## PDF page 33 STEP 5 Connect the water dispenser line A water dispenser with a filte\u2026"
+      ]
+    ]
+  },
+  "BND-H08": {
+    "retrieve_query": "RF28K9070SG The water dispenser on my RF28K9070SG only trickles after I fill several jugs. What part should a technician check or replace, and what temperature range can I select with the Freezer button?",
+    "units": [
+      "RF28K9070SG The water dispenser on my RF28K9070SG only trickles after I fill several jugs.",
+      "What part should a technician check or replace, and what temperature range can I select with the Freezer button?"
+    ],
+    "unit_runs": [
+      {
+        "lex_top5": [
+          [
+            "4edbef57cabe144b73f0fad92d642dd1",
+            "user-guide.md \u00b7 p66",
+            "### Table (PDF page 66) ### Table (PDF page 66) | Symptom | Action | | --- | --- | | Could not fni d\u2026"
+          ],
+          [
+            "ac8a035d7676e6079535d3d989e89346",
+            "repair-guide.md \u00b7 p8",
+            "## PDF page 8 ## PDF page 8 #### Samsung Smart Home - Troubleshooting Symptom Action - The Samsung S\u2026"
+          ],
+          [
+            "99d3a65eb661670ab764d30099b69bd2",
+            "user-guide.md \u00b7 p35",
+            "## PDF page 35 ## PDF page 35 CAUTION If you use plastic tubing, (A) do not use it without the molde\u2026"
+          ],
+          [
+            "36c08efee4999a3c776c9ccb489eb262",
+            "user-guide.md",
+            "### Operations ### Operations Special features The refrigerator has many convenient features. Water \u2026"
+          ],
+          [
+            "77aef1e88ecc9a44c0f66e97af2cb26e",
+            "user-guide.md \u00b7 p33",
+            "## PDF page 33 ## PDF page 33 STEP 5 Connect the water dispenser line A water dispenser with a filte\u2026"
+          ]
+        ],
+        "vec_top5": [
+          [
+            "cfad60d3302955128f18ae87f59f1f45",
+            "user-guide.md \u00b7 p51",
+            "## PDF page 51 ## PDF page 51 Ice maker The refrigerator has a built-in ice maker that automatically\u2026"
+          ],
+          [
+            "5b0fa892208d155f218aa38b11c77613",
+            "user-guide.md \u00b7 p61",
+            "## PDF page 61 ## PDF page 61 5. Turn the cartridge knob clockwise to lock into place. 6. Press and \u2026"
+          ],
+          [
+            "77aef1e88ecc9a44c0f66e97af2cb26e",
+            "user-guide.md \u00b7 p33",
+            "## PDF page 33 ## PDF page 33 STEP 5 Connect the water dispenser line A water dispenser with a filte\u2026"
+          ],
+          [
+            "36c08efee4999a3c776c9ccb489eb262",
+            "user-guide.md",
+            "### Operations ### Operations Special features The refrigerator has many convenient features. Water \u2026"
+          ],
+          [
+            "31ff13d3df80cf86de0085bbf226ac1f",
+            "user-guide.md \u00b7 p59",
+            "## PDF page 59 ## PDF page 59 Cleaning Interior and exterior WARNING - Do not use benzene, thinner, \u2026"
+          ]
+        ],
+        "fused_top5": [
+          [
+            "77aef1e88ecc9a44c0f66e97af2cb26e",
+            "user-guide.md \u00b7 p33",
+            "## PDF page 33 ## PDF page 33 STEP 5 Connect the water dispenser line A water dispenser with a filte\u2026"
+          ],
+          [
+            "36c08efee4999a3c776c9ccb489eb262",
+            "user-guide.md",
+            "### Operations ### Operations Special features The refrigerator has many convenient features. Water \u2026"
+          ],
+          [
+            "63824e5c3216c120638371df303c55bb",
+            "repair-guide.md \u00b7 p7",
+            "## PDF page 7 ## PDF page 7 #### General #### Symptom #### Action - To prevent condensation from for\u2026"
+          ],
+          [
+            "4edbef57cabe144b73f0fad92d642dd1",
+            "user-guide.md \u00b7 p66",
+            "### Table (PDF page 66) ### Table (PDF page 66) | Symptom | Action | | --- | --- | | Could not fni d\u2026"
+          ],
+          [
+            "cfad60d3302955128f18ae87f59f1f45",
+            "user-guide.md \u00b7 p51",
+            "## PDF page 51 ## PDF page 51 Ice maker The refrigerator has a built-in ice maker that automatically\u2026"
+          ]
+        ]
+      },
+      {
+        "lex_top5": [
+          [
+            "3139de488a78f47c2785dab17d436071",
+            "repair-guide.md",
+            "### Diagnostic mode ### Diagnostic mode Hold buttons \u2013 Freezer and Fridge for 6 seconds, screen will\u2026"
+          ],
+          [
+            "ae363eb0764b2f160f38f247af6acff2",
+            "user-guide.md \u00b7 p37",
+            "## PDF page 37 ## PDF page 37 01 Freezer / Power Freeze (3 sec) You can use the Freezer button to se\u2026"
+          ],
+          [
+            "b75d5e657c3a752bd44372512cfb0984",
+            "user-guide.md \u00b7 p44",
+            "### Table (PDF page 44, 2) ### Table (PDF page 44, 2) | Fridge | \u2022 Displays the currently set fridge\u2026"
+          ],
+          [
+            "e389af94bbb56c19ea2e4c9be074dda4",
+            "user-guide.md",
+            "### Safety information ### Safety information 1. Regulatory Notice 1.1 FCC Notice FCC CAUTION: Any c\u2026"
+          ],
+          [
+            "efb963fba5491af1a4dbfb653328a4d5",
+            "user-guide.md \u00b7 p39",
+            "## PDF page 39 ## PDF page 39 04 FlexZone With the FlexZone function, you can select an appropriate \u2026"
+          ]
+        ],
+        "vec_top5": [
+          [
+            "f3612c7b1d09a34d1625ea4b546e5084",
+            "user-guide.md \u00b7 p39",
+            "### Table (PDF page 39) ### Table (PDF page 39) | Freezer | Select Freezer to set the FlexZone compa\u2026"
+          ],
+          [
+            "ae363eb0764b2f160f38f247af6acff2",
+            "user-guide.md \u00b7 p37",
+            "## PDF page 37 ## PDF page 37 01 Freezer / Power Freeze (3 sec) You can use the Freezer button to se\u2026"
+          ],
+          [
+            "b75d5e657c3a752bd44372512cfb0984",
+            "user-guide.md \u00b7 p44",
+            "### Table (PDF page 44, 2) ### Table (PDF page 44, 2) | Fridge | \u2022 Displays the currently set fridge\u2026"
+          ],
+          [
+            "76f80baa150089f484044af17d705dec",
+            "repair-guide.md",
+            "Freezer abnormal 71 been stored in the compartment. If the reason for the error is temp. error remov\u2026"
+          ],
+          [
+            "32c53809e27bea3593f3f20448259d4c",
+            "repair-guide.md",
+            "### Fast Track Troubleshooting ### Fast Track Troubleshooting IMPORTANT SAFETY NOTICE \u2013 \u201cFor Technic\u2026"
+          ]
+        ],
+        "fused_top5": [
+          [
+            "ae363eb0764b2f160f38f247af6acff2",
+            "user-guide.md \u00b7 p37",
+            "## PDF page 37 ## PDF page 37 01 Freezer / Power Freeze (3 sec) You can use the Freezer button to se\u2026"
+          ],
+          [
+            "b75d5e657c3a752bd44372512cfb0984",
+            "user-guide.md \u00b7 p44",
+            "### Table (PDF page 44, 2) ### Table (PDF page 44, 2) | Fridge | \u2022 Displays the currently set fridge\u2026"
+          ],
+          [
+            "3139de488a78f47c2785dab17d436071",
+            "repair-guide.md",
+            "### Diagnostic mode ### Diagnostic mode Hold buttons \u2013 Freezer and Fridge for 6 seconds, screen will\u2026"
+          ],
+          [
+            "efb963fba5491af1a4dbfb653328a4d5",
+            "user-guide.md \u00b7 p39",
+            "## PDF page 39 ## PDF page 39 04 FlexZone With the FlexZone function, you can select an appropriate \u2026"
+          ],
+          [
+            "bb851b066862b20e2c0c200072b9a4e9",
+            "repair-guide.md \u00b7 p5",
+            "## PDF page 5 ## PDF page 5 ERROR Item Diagnostic method Location Image NUMBER After separating MAIN\u2026"
+          ]
+        ]
+      }
+    ],
+    "merged_top5": [
+      [
+        "77aef1e88ecc9a44c0f66e97af2cb26e",
+        "user-guide.md \u00b7 p33",
+        "## PDF page 33 ## PDF page 33 STEP 5 Connect the water dispenser line A water dispenser with a filte\u2026"
+      ],
+      [
+        "ae363eb0764b2f160f38f247af6acff2",
+        "user-guide.md \u00b7 p37",
+        "## PDF page 37 ## PDF page 37 01 Freezer / Power Freeze (3 sec) You can use the Freezer button to se\u2026"
+      ],
+      [
+        "36c08efee4999a3c776c9ccb489eb262",
+        "user-guide.md",
+        "### Operations ### Operations Special features The refrigerator has many convenient features. Water \u2026"
+      ],
+      [
+        "b75d5e657c3a752bd44372512cfb0984",
+        "user-guide.md \u00b7 p44",
+        "### Table (PDF page 44, 2) ### Table (PDF page 44, 2) | Fridge | \u2022 Displays the currently set fridge\u2026"
+      ],
+      [
+        "3139de488a78f47c2785dab17d436071",
+        "repair-guide.md",
+        "### Diagnostic mode ### Diagnostic mode Hold buttons \u2013 Freezer and Fridge for 6 seconds, screen will\u2026"
+      ]
+    ]
+  },
+  "BND-H10": {
+    "retrieve_query": "RF28K9070SG My RF28K9070SG has a loud hum near the compressor and the food feels warm even though the app reports normal temperatures; the display also showed FRU-E104. After checking that the refrigerator is level, what electrical part should a technician inspect or replace, and what room-temperature range is safe for operation?",
+    "units": [
+      "RF28K9070SG My RF28K9070SG has a loud hum near the compressor and the food feels warm even though the app reports normal temperatures; the display also showed FRU-E104.",
+      "After checking that the refrigerator is level, what electrical part should a technician inspect or replace, and what room-temperature range is safe for operation?"
+    ],
+    "unit_runs": [
+      {
+        "lex_top5": [
+          [
+            "ac8a035d7676e6079535d3d989e89346",
+            "repair-guide.md \u00b7 p8",
+            "## PDF page 8 ## PDF page 8 #### Samsung Smart Home - Troubleshooting Symptom Action - The Samsung S\u2026"
+          ],
+          [
+            "4edbef57cabe144b73f0fad92d642dd1",
+            "user-guide.md \u00b7 p66",
+            "### Table (PDF page 66) ### Table (PDF page 66) | Symptom | Action | | --- | --- | | Could not fni d\u2026"
+          ],
+          [
+            "2ed41ba2b41a61a9641aa062d3195cb3",
+            "user-guide.md \u00b7 p63",
+            "### Table (PDF page 63) ### Table (PDF page 63) | Symptom | Action | | --- | --- | | The refrigerato\u2026"
+          ],
+          [
+            "63824e5c3216c120638371df303c55bb",
+            "repair-guide.md \u00b7 p7",
+            "## PDF page 7 ## PDF page 7 #### General #### Symptom #### Action - To prevent condensation from for\u2026"
+          ],
+          [
+            "ea874ba88a31b4dc7addc47c2d82d7b7",
+            "user-guide.md \u00b7 p67",
+            "### Table (PDF page 67) ### Table (PDF page 67) | Symptom | Action | | --- | --- | | What Do I Need \u2026"
+          ]
+        ],
+        "vec_top5": [
+          [
+            "32c53809e27bea3593f3f20448259d4c",
+            "repair-guide.md",
+            "### Fast Track Troubleshooting ### Fast Track Troubleshooting IMPORTANT SAFETY NOTICE \u2013 \u201cFor Technic\u2026"
+          ],
+          [
+            "3139de488a78f47c2785dab17d436071",
+            "repair-guide.md",
+            "### Diagnostic mode ### Diagnostic mode Hold buttons \u2013 Freezer and Fridge for 6 seconds, screen will\u2026"
+          ],
+          [
+            "63824e5c3216c120638371df303c55bb",
+            "repair-guide.md \u00b7 p7",
+            "## PDF page 7 ## PDF page 7 #### General #### Symptom #### Action - To prevent condensation from for\u2026"
+          ],
+          [
+            "bb851b066862b20e2c0c200072b9a4e9",
+            "repair-guide.md \u00b7 p5",
+            "## PDF page 5 ## PDF page 5 ERROR Item Diagnostic method Location Image NUMBER After separating MAIN\u2026"
+          ],
+          [
+            "37a78ec32f345bf9c5f30dc0b63420c5",
+            "user-guide.md \u00b7 p64",
+            "### Table (PDF page 64) ### Table (PDF page 64) | Symptom | Action | | --- | --- | | The front corne\u2026"
+          ]
+        ],
+        "fused_top5": [
+          [
+            "63824e5c3216c120638371df303c55bb",
+            "repair-guide.md \u00b7 p7",
+            "## PDF page 7 ## PDF page 7 #### General #### Symptom #### Action - To prevent condensation from for\u2026"
+          ],
+          [
+            "2ed41ba2b41a61a9641aa062d3195cb3",
+            "user-guide.md \u00b7 p63",
+            "### Table (PDF page 63) ### Table (PDF page 63) | Symptom | Action | | --- | --- | | The refrigerato\u2026"
+          ],
+          [
+            "37a78ec32f345bf9c5f30dc0b63420c5",
+            "user-guide.md \u00b7 p64",
+            "### Table (PDF page 64) ### Table (PDF page 64) | Symptom | Action | | --- | --- | | The front corne\u2026"
+          ],
+          [
+            "76f80baa150089f484044af17d705dec",
+            "repair-guide.md",
+            "Freezer abnormal 71 been stored in the compartment. If the reason for the error is temp. error remov\u2026"
+          ],
+          [
+            "ac8a035d7676e6079535d3d989e89346",
+            "repair-guide.md \u00b7 p8",
+            "## PDF page 8 ## PDF page 8 #### Samsung Smart Home - Troubleshooting Symptom Action - The Samsung S\u2026"
+          ]
+        ]
+      },
+      {
+        "lex_top5": [
+          [
+            "e389af94bbb56c19ea2e4c9be074dda4",
+            "user-guide.md",
+            "### Safety information ### Safety information 1. Regulatory Notice 1.1 FCC Notice FCC CAUTION: Any c\u2026"
+          ],
+          [
+            "a46c32076a4114cd40e969059d60c590",
+            "user-guide.md",
+            "### Safety information ### Safety information - Before using your new Samsung Refrigerator, please r\u2026"
+          ],
+          [
+            "3139de488a78f47c2785dab17d436071",
+            "repair-guide.md",
+            "### Diagnostic mode ### Diagnostic mode Hold buttons \u2013 Freezer and Fridge for 6 seconds, screen will\u2026"
+          ],
+          [
+            "48d931314c8b24f11d8b16a88dbdb035",
+            "user-guide.md \u00b7 p7",
+            "## PDF page 7 ## PDF page 7 - Improper use of the grounding plug can result in a risk of electric sh\u2026"
+          ],
+          [
+            "99d3a65eb661670ab764d30099b69bd2",
+            "user-guide.md \u00b7 p35",
+            "## PDF page 35 ## PDF page 35 CAUTION If you use plastic tubing, (A) do not use it without the molde\u2026"
+          ]
+        ],
+        "vec_top5": [
+          [
+            "d03330b9ae0b4a2418eb2a468b88e111",
+            "user-guide.md",
+            "### Refrigerator ### Refrigerator"
+          ],
+          [
+            "71a55a2eefff6cba05f4cf503bca6c40",
+            "user-guide.md",
+            "ectrical outlet and grounded properly. - The refrigerator is installed on a flat, level surface with\u2026"
+          ],
+          [
+            "2ed41ba2b41a61a9641aa062d3195cb3",
+            "user-guide.md \u00b7 p63",
+            "### Table (PDF page 63) ### Table (PDF page 63) | Symptom | Action | | --- | --- | | The refrigerato\u2026"
+          ],
+          [
+            "3f52379755ccd76df817962d61c07730",
+            "user-guide.md",
+            "### WARNING ### WARNING - Use the refrigerator only for its intended purpose as described in this ma\u2026"
+          ],
+          [
+            "7a7103a6b4ea2a80d277699416823fd6",
+            "user-guide.md",
+            "### Installation ### Installation STEP 3 Adjust the levelling feet CAUTION - When installed, the ref\u2026"
+          ]
+        ],
+        "fused_top5": [
+          [
+            "3139de488a78f47c2785dab17d436071",
+            "repair-guide.md",
+            "### Diagnostic mode ### Diagnostic mode Hold buttons \u2013 Freezer and Fridge for 6 seconds, screen will\u2026"
+          ],
+          [
+            "bb851b066862b20e2c0c200072b9a4e9",
+            "repair-guide.md \u00b7 p5",
+            "## PDF page 5 ## PDF page 5 ERROR Item Diagnostic method Location Image NUMBER After separating MAIN\u2026"
+          ],
+          [
+            "4622c96c5d94ecf41fecba6bd57e805f",
+            "repair-guide.md",
+            "pins 7 sensor error and 8 should be within the 4.1V~0.8V range. The voltage of the MAIN PCB CN74 1\u21944\u2026"
+          ],
+          [
+            "e389af94bbb56c19ea2e4c9be074dda4",
+            "user-guide.md",
+            "### Safety information ### Safety information 1. Regulatory Notice 1.1 FCC Notice FCC CAUTION: Any c\u2026"
+          ],
+          [
+            "d03330b9ae0b4a2418eb2a468b88e111",
+            "user-guide.md",
+            "### Refrigerator ### Refrigerator"
+          ]
+        ]
+      }
+    ],
+    "merged_top5": [
+      [
+        "3139de488a78f47c2785dab17d436071",
+        "repair-guide.md",
+        "### Diagnostic mode ### Diagnostic mode Hold buttons \u2013 Freezer and Fridge for 6 seconds, screen will\u2026"
+      ],
+      [
+        "63824e5c3216c120638371df303c55bb",
+        "repair-guide.md \u00b7 p7",
+        "## PDF page 7 ## PDF page 7 #### General #### Symptom #### Action - To prevent condensation from for\u2026"
+      ],
+      [
+        "2ed41ba2b41a61a9641aa062d3195cb3",
+        "user-guide.md \u00b7 p63",
+        "### Table (PDF page 63) ### Table (PDF page 63) | Symptom | Action | | --- | --- | | The refrigerato\u2026"
+      ],
+      [
+        "bb851b066862b20e2c0c200072b9a4e9",
+        "repair-guide.md \u00b7 p5",
+        "## PDF page 5 ## PDF page 5 ERROR Item Diagnostic method Location Image NUMBER After separating MAIN\u2026"
+      ],
+      [
+        "37a78ec32f345bf9c5f30dc0b63420c5",
+        "user-guide.md \u00b7 p64",
+        "### Table (PDF page 64) ### Table (PDF page 64) | Symptom | Action | | --- | --- | | The front corne\u2026"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "run_id": "abcd-raw-full-openai-v1-index",
+  "git_head": "d6f85515bbec02b5329f1ba012747491013a36c2",
+  "lanes": {
+    "B": {
+      "lane_id": "B",
+      "chunk_policy_version": "v1-char-2000-overlap-200",
+      "embed_model_id": "openai:text-embedding-3-small",
+      "manifest_fingerprint": "83bbdc729dbab21065f8ea1d0bfa634571c40612c89de9c226c7cc90f2ed1d61",
+      "chunk_count": 208
+    },
+    "C": {
+      "lane_id": "C",
+      "chunk_policy_version": "v1-char-2000-overlap-200",
+      "embed_model_id": "openai:text-embedding-3-small",
+      "manifest_fingerprint": "4f22e10fc7e866b6db577face87d6931fa7653e2530f35aa7c1355ce56dc7afe",
+      "chunk_count": 191
+    },
+    "D": {
+      "lane_id": "D",
+      "chunk_policy_version": "v1-char-2000-overlap-200",
+      "embed_model_id": "openai:text-embedding-3-small",
+      "manifest_fingerprint": "504b530582e4ceb03942a8682565aa0f50671ecfb9b8196ce731c3b9108d103e",
+      "chunk_count": 231
+    }
+  },
+  "embed_model_id": "openai:text-embedding-3-small"
+}

@@ -1,0 +1,31 @@
+{"type": "progress", "step": "author_start"}
+{"type": "progress", "step": "request_start"}
+{"type": "progress", "step": "author_start"}
+{"type": "progress", "step": "source_extract_start", "source_index": 1, "source": "user-guide.pdf"}
+{"type": "progress", "step": "source_extract_done", "source_index": 1, "source": "user-guide.pdf", "section_count": 23}
+{"type": "progress", "step": "source_extract_start", "source_index": 2, "source": "user-guide.pdf"}
+{"type": "progress", "step": "source_extract_done", "source_index": 2, "source": "user-guide.pdf", "section_count": 40}
+{"type": "progress", "step": "source_extract_start", "source_index": 3, "source": "user-guide.pdf"}
+{"type": "progress", "step": "source_extract_done", "source_index": 3, "source": "user-guide.pdf", "section_count": 30}
+{"type": "progress", "step": "source_extract_start", "source_index": 4, "source": "repair-guide.pdf"}
+{"type": "progress", "step": "source_extract_done", "source_index": 4, "source": "repair-guide.pdf", "section_count": 26}
+{"type": "progress", "step": "request_start"}
+{"type": "progress", "step": "response_saved"}
+{"type": "progress", "step": "author_start"}
+{"type": "progress", "step": "source_extract_start", "source_index": 1, "source": "user-guide.pdf"}
+{"type": "progress", "step": "source_extract_done", "source_index": 1, "source": "user-guide.pdf", "section_count": 31}
+{"type": "progress", "step": "source_extract_start", "source_index": 2, "source": "user-guide.pdf"}
+{"type": "progress", "step": "source_extract_done", "source_index": 2, "source": "user-guide.pdf", "section_count": 29}
+{"type": "progress", "step": "source_extract_start", "source_index": 3, "source": "user-guide.pdf"}
+{"type": "progress", "step": "source_extract_done", "source_index": 3, "source": "user-guide.pdf", "section_count": 27}
+{"type": "progress", "step": "source_extract_start", "source_index": 4, "source": "repair-guide.pdf"}
+{"type": "progress", "step": "source_extract_done", "source_index": 4, "source": "repair-guide.pdf", "section_count": 22}
+{"type": "progress", "step": "request_start"}
+{"type": "progress", "step": "response_saved"}
+{"type": "progress", "step": "candidate_validated"}
+{"type": "progress", "step": "author_start"}
+{"type": "progress", "step": "request_start"}
+{"type": "progress", "step": "response_saved"}
+{"type": "progress", "step": "candidate_validated"}
+{"type": "progress", "step": "review_done", "reviewer": "jjw8053-chat-approval-20261111"}
+{"type": "progress", "step": "review_done", "reviewer": "jjw8053-chat-approval-20261111"}

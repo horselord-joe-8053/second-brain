@@ -1,0 +1,9 @@
+{
+  "run_id": "b20-manual-rr-compare-20261030",
+  "git_head": "8eb7209fc87d91cf7fd7ef6d01e8080f1f267e0b",
+  "k_tickets": 2,
+  "k_manuals": 5,
+  "manual_profile_id": "MANUAL_B_RAW_PG_HYBRID",
+  "ticket_search_mode": "rrf_term_boosted",
+  "question_count": 2
+}

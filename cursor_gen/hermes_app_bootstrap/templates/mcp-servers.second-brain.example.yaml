@@ -1,0 +1,16 @@
+# Example Hermes mcp_servers block. Paths are placeholders.
+# Quote every arg that starts with @ or -.
+mcp_servers:
+  llm_wiki:
+    command: node
+    args:
+      - /ABS/PATH/llm-wiki/mcp-server/dist/src/index.js
+    env:
+      LLM_WIKI_API_TOKEN: "${LLM_WIKI_API_TOKEN}"
+      LLM_WIKI_API_BASE_URL: "${LLM_WIKI_API_BASE_URL}"
+  second_brain_fs:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-filesystem"
+      - /ABS/PATH/second-brain/brain/retail
