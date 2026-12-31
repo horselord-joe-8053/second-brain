@@ -14,3 +14,7 @@ tmp/retail_lexical/
 .DS_Store
 **/.cache/
 brain/.llm-wiki/
+
+# Local Python environment, and the raw answers of the wiki test
+.venv/
+evals/wiki_vs_search/runs/
