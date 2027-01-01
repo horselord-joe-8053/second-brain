@@ -628,6 +628,14 @@ The festival is now used for tuning too, and a further exam needs new documents.
 
 **One more rule in the wiki app**, commit `adf0f72`: the first sentence says what the sources show, not a general definition. It is in the festival wiki that is built next.
 
+### E18: the empty overview (written before the test)
+
+**Found while looking for the cause of e2:** every wiki has a page `overview.md`, meant as "a high-level summary of what this wiki covers". **In every wiki checked it is still the empty template.** The prompt forbids the AI to write it, because "the application maintains" it, but the application only maintains the index. So the page that should answer big-picture questions best was never written.
+
+**Change in the wiki app**, commit `602297d`: when the queue is empty, one page is written from all source pages, or from their first paragraphs if they are too long together. It is refreshed when the number of documents changes. An overview that a person wrote is never touched. **Change in the search:** the overview is always offered as the last candidate, and the AI that orders the results decides.
+
+**Prediction:** e2, "how often did a repair fail?", rises from 0 to at least 67 on the unseen fridge documents. Questions that name a store or a model stay as they are. **Risk:** the overview could push better pages out of the 550 tokens, so the average of the other questions must not fall by more than 5 points. With hundreds of documents one page cannot hold everything, and that is not tested here.
+
 ## 15. Evidence
 
 Everything is made up, so nothing here is confidential. Each line of an answer file is one answer: question, system, score, facts found, and the full text of the answer.
