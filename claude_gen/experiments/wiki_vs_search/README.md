@@ -312,6 +312,38 @@ An answer counts as **right** if it has the core fact. The other facts only chan
 
 **How the set was made, and its limits:** the agent wrote it after reading both the originals and the wiki, and looked for lost facts on purpose. So it shows **where** the wiki loses knowledge, not **how often** that happens in general.
 
+### E12: the result of N1, twelve questions with the whole text (2027-01-02)
+
+96 answers, 0.31 USD. Setup as predicted above: **no retrieval on either side**. So this tests what the wiki pages contain, not RAG against the wiki.
+
+| | Level | Question, in short | Wiki expected | Wiki | Originals expected | Originals |
+|---|---|---|---|---|---|---|
+| 1 | Easy | Repair that does not last | 4 | 4 | 4 | 4 |
+| 2 | Easy | Tested before leaving the store | 4 | 4 (judge: 3) | 4 | 4 |
+| 3 | Easy | Total cost | 4 | 4 (judge: 3) | 3 | 4 |
+| 4 | Medium | One problem behind many complaints | 1 to 2 | **0** | 2 | **0** |
+| 5 | Medium | Model that costs more | 3 | 4 | 3 | 4 |
+| 6 | Medium | Store with the highest costs | 3 | 4 | 4 | 4 |
+| 7 | Medium | Same complaint, same cause | 4 | 4 | 4 | 4 |
+| 8 | Medium | Loss of refrigerant | 2 | 4 | 3 | 4 (judge: 3) |
+| 9 | Medium | Waiting for parts | 4 | 4 (judge: 3) | 4 | 4 (judge: 2) |
+| 10 | Hard | Who gives the wrong explanation | 0 to 1 | **0** | 4 | 4 |
+| 11 | Hard | What customers keep asking | 0 to 1 | **0** | 3 | 4 (judge: 3) |
+| 12 | Hard | What costs extra time | 0 to 1 | **0** | 3 | 4 (judge: 1) |
+| | | **Total of 48** | about 30 | **32** (judge: 29) | about 41 | **44** (judge: 37) |
+
+**What was learned**
+
+1. **If a fact is in the wiki, the AI uses it.** Without question 4, easy and medium questions were 32 of 32 right from the wiki. Connecting pages and calculating were no problem.
+2. **If the wiki dropped a fact, it is gone.** 0 of 12 on the hard questions, against 12 of 12 from the originals. The loss happens when the pages are written.
+3. **The wiki's answer to question 10 can be harmful.** In 3 of 4 tries it did not stop at "not stated" but discussed whether the technicians' diagnosis was wrong. The technicians were the ones who were right; the stores were wrong.
+4. **Question 4 is a bad question.** All 8 answers named the missing cooling tests, 5 of 6 repairs, also with all originals in view. That is a defensible answer, and more frequent than the sensor (3 of 6). The expected answer was too narrow. The same question was q02 in E10 and the subject of E11, so the low scores there say little about retrieval or about the wiki.
+5. **The judge misses correct answers.** It marked 10 of 96 correct answers as wrong: 3 from the wiki, 7 from the originals. Example: "Repairs for customers in Port Linden cost $796 in total" was marked wrong for the fact "They cost 796 dollars in total". All answers marked wrong were read in full or in their first lines; no wrong answer marked as right was seen. Earlier experiments used the same judge, so their scores may be wrong by a similar amount, and small differences there mean nothing.
+
+**Limits:** the corrected count was made by the agent, who also wrote the questions and the predictions. The hard questions were chosen because the facts were lost. Eight short documents fit completely into the context, which favors the originals.
+
+**Next:** keep who said what, and keep small remarks that repeat across documents; then rerun the three hard questions. Repair the judge before any further comparison.
+
 ## 15. Evidence
 
 Everything is made up, so nothing here is confidential. Each line of an answer file is one answer: question, system, score, facts found, and the full text of the answer.
