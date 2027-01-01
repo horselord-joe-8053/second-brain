@@ -1,10 +1,34 @@
-"""The wiki side: asks the running LLM Wiki app, which uses its own search and links."""
+"""The wiki side: asks the running LLM Wiki app, which uses its own search and links.
+
+The app itself creates the project and builds the wiki. This module only puts documents
+into the project, checks that each one got a page, and reads the app's hits.
+"""
 
 from __future__ import annotations
 
+import json
+import sys
+import urllib.request
+from collections.abc import Iterable
+from pathlib import Path
 from typing import Any, Protocol
 
+import yaml
+
 from .search import PER_SEARCH, Hit
+from .world import Document
+
+_RETAIL = str(Path(__file__).resolve().parents[2] / "scripts" / "retail")
+if _RETAIL not in sys.path:
+    sys.path.insert(0, _RETAIL)
+
+from retail_brain.answer_manuals import WikiUnavailable  # noqa: E402
+
+API = "http://127.0.0.1:19828/api/v1"
+
+
+class AppNotReady(RuntimeError):
+    """The app or its project cannot be used. The run must stop, not score zeros."""
 
 
 class WikiClient(Protocol):
@@ -27,5 +51,48 @@ class WikiSearch:
 
     def search(self, query: str) -> list[Hit]:
         """Ask the app, then read every page it names."""
-        paths = [str(h["path"]) for h in self.client.search(query, limit=PER_SEARCH)]
-        return [Hit(p, self.client.read(p)) for p in paths]
+        try:
+            paths = [str(h["path"]) for h in self.client.search(query, limit=PER_SEARCH)]
+            return [Hit(p, self.client.read(p)) for p in paths]
+        except WikiUnavailable as e:
+            raise AppNotReady(f"LLM Wiki did not answer a search: {e}") from e
+
+
+def check_running(api: str = API) -> dict[str, Any]:
+    """Return the app's state, or stop with a clear message."""
+    try:
+        with urllib.request.urlopen(f"{api}/health", timeout=5) as reply:
+            return json.load(reply)
+    except (OSError, ValueError) as e:
+        raise AppNotReady(f"LLM Wiki is not running at {api}. Start it first. ({e})") from e
+
+
+def add_documents(project: Path, documents: Iterable[Document]) -> None:
+    """Put the documents into a new project. The app then builds the wiki."""
+    if not (project / "schema.md").is_file():
+        raise AppNotReady(f"{project} is not a wiki project; create the project in the app first")
+    sources = project / "raw" / "sources"
+    if any(sources.iterdir()):
+        raise AppNotReady(f"{sources} already holds documents; use a new project")
+    for d in documents:
+        (sources / f"{d.key}.md").write_text(d.text, encoding="utf-8")
+
+
+def _sources_of(page: Path) -> set[str]:
+    """File names of the documents that a page with text says it is based on."""
+    parts = page.read_text(encoding="utf-8").split("---", 2)
+    if len(parts) < 3 or not parts[2].strip():
+        return set()
+    try:
+        listed = (yaml.safe_load(parts[1]) or {}).get("sources") or []
+    except yaml.YAMLError:
+        return set()
+    return {Path(str(s)).name for s in ([listed] if isinstance(listed, str) else listed)}
+
+
+def unbuilt_documents(project: Path) -> list[str]:
+    """Documents without a source page. Anything in this list means the build failed."""
+    built: set[str] = set()
+    for page in (project / "wiki" / "sources").rglob("*.md"):
+        built |= _sources_of(page)
+    return sorted(p.name for p in (project / "raw" / "sources").rglob("*.md") if p.name not in built)

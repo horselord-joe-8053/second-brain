@@ -148,7 +148,7 @@ The strict interval allows for this second look. If the wiki beats only the simp
 
 ### How to start the wiki app
 
-Worked out from the scripts and the app's code. **Not tried yet on this computer.** Phase 3 starts with trying it.
+Worked out from the scripts and the app's code. Way B works on this computer since 2027-01-01; way A was not tried.
 
 **Way A, ready-made app (quick, for the start test and the comparison):**
 
@@ -161,6 +161,8 @@ Worked out from the scripts and the app's code. **Not tried yet on this computer
 **Way B, the user's fork (for the main test):**
 
 1. Once: install Rust 1.88 or newer, then `npm ci` in the fork.
+   Then build the helper, or the compile fails near its end: `npm --prefix mcp-server ci && npm run mcp:build`. The start scripts do not do this.
+   On a full disk, switch off debugging information first: `debug = false` under `[profile.dev]` in `src-tauri/.cargo/config.toml` (local file, not in Git). With it, the compiled files passed 10 GB before the app was finished.
 2. Once: compile in the foreground with `scripts/restart-dev.sh`, without a time limit, until the window opens.
 3. Later: `scripts/brain/llm-wiki.sh start`. Then steps 3 to 5 as above.
 
@@ -265,10 +267,10 @@ Examples of wide questions: "What are the main reasons customers come back with 
 | Original LLM Wiki 0.6.12, ready-made: for a quick start test and as a comparison | A 36 MB download | The version the fork is based on. Truly "as it is". Without the user's changes, which add detail per document and no connections. No commit of the user changes the app's search |
 | The user's fork (recommended for the main test) | Rust, 891 Rust packages and the fork's own packages. About 10 GB free is an estimate, not a measurement | Includes the user's changes, above all the detail levels |
 
-- [ ] First of all: start the app as described in section 5, stop it, and start it a second time. Record both times. If the second start takes more than 2 minutes, solve that before going on
-- [ ] If the fork is chosen: run `npm run test:mocks` first and record the result
-- [ ] Test: the four above
-- [ ] Code: `wiki_app.py`
+- [x] First of all: start the app as described in section 5, stop it, and start it a second time. Record both times. If the second start takes more than 2 minutes, solve that before going on. 2027-01-01, the fork: first start with a full compile 243 s, second start 86 s (the app itself was compiled once more), third start 12 s. Compiled files 5.9 GB
+- [x] If the fork is chosen: run `npm run test:mocks` first and record the result. 2027-01-01: 2,056 pass, 1 fails (`i18n-parity.test.ts`: seven labels of the detail-level settings have no translation entry; harmless)
+- [ ] Test: the four above. Three are written and pass with a stand-in; the live check is open
+- [x] Code: `wiki_app.py`
 - [ ] Record the app's version and all settings, without keys
 - [ ] The live check builds 3 small documents. It makes paid calls and belongs to the limit of phase 4
 
