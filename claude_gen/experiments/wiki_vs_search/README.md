@@ -28,7 +28,7 @@ Hypothesis:         the wiki wins on big-picture questions
 
 **A condition for every fix: it must stay general.** The wiki will take in all kinds of material, not only repair reports. A fix that only helps the questions or documents of a test does not count, even if the scores rise.
 
-**Where it stands (after E20):** supported, not proven. In three exams with frozen software the wiki was ahead on big-picture questions each time, clearly in one of them. RAG was as good or better on details. Each exam used only one build of the wiki, and builds differ. Details: "Where things stand after E12 to E20", before chapter 15.
+**Where it stands (after E20):** supported, not proven. In three exams with frozen software the wiki was ahead on big-picture questions each time, clearly in one of them. On details RAG and the wiki were about equal. Each exam used only one build of the wiki, and builds differ. Details: "Where things stand after E12 to E20", before chapter 15.
 
 ## Chapters
 
@@ -737,7 +737,7 @@ The cottages are now used for tuning. **Prediction:** no page says any more that
 Big-picture questions only. The wiki was ahead in all three, clearly in one.
 
 1. **The hypothesis is supported, not proven:** the wiki tends to win when many similar documents must be added up and do not fit into the budget.
-2. **RAG is better or equal for details**, and it cannot inherit an error from a summary.
+2. **On details RAG and the wiki are about equal**: main fact right in 34 and 33 of 36 answers over the three exams. Each lost some in one of them. The hybrid had 36 of 36, in two versions. RAG cannot inherit an error from a summary.
 3. **The hybrid is the right goal, but not solved.** At 550 tokens there is no room for both. It was ahead over all questions of the cottages exam, and behind the wiki on the big-picture questions of the other two.
 
 **Next, in this order:** (1) three builds per exam, to learn how much luck is in a build; (2) compare each new source page with its original and correct it before other pages use it; (3) the wiki search should order by the best matching passage, not by the first 300 characters; (4) let the question decide how the hybrid shares its space.
