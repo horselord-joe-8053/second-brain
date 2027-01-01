@@ -8,6 +8,28 @@ The raw record of every experiment: what we asked, what we did, what came out, w
 
 **How sure is each lesson?** *Measured*: numbers or code prove it. *Likely*: it fits what we saw. *Guess*: not tested.
 
+## Why we do this
+
+Stated by the user on 2027-01-02. Every experiment below serves these goals.
+
+**1. The golden objective.** Build a **hybrid second brain** that stands on two legs: an **LLM Wiki**, and **RAG**, including hybrid search merged by RRF. Together they let it act as a **chief of staff**, who answers high-level questions well, and detailed questions well too.
+
+**2. The sub-objective.** Find out **when RAG works better and when the LLM Wiki works better**. Otherwise there is no reason for a hybrid: one of the two would be enough. So it must be proven that the LLM Wiki beats RAG, including RRF, in at least some situations.
+
+**3. The hypothesis.** The LLM Wiki works better for **"big-picture questions"**.
+
+```text
+Golden objective:   a hybrid of wiki and RAG that answers high-level AND detailed questions well
+      needs
+Sub-objective:      know when each leg is better; prove that the wiki wins in some situations
+      leads to
+Hypothesis:         the wiki wins on big-picture questions
+```
+
+**A condition for every fix: it must stay general.** The wiki will take in all kinds of material, not only repair reports. A fix that only helps the questions or documents of a test does not count, even if the scores rise.
+
+**Where it stands:** neither proven nor disproven. Results with 8 documents go both ways, and most of the text still fits into the context, which is not yet a realistic contest for RAG.
+
 ## Chapters
 
 1. [The question and the systems](#1-the-question-and-the-systems)
@@ -342,7 +364,11 @@ An answer counts as **right** if it has the core fact. The other facts only chan
 
 **Limits:** the corrected count was made by the agent, who also wrote the questions and the predictions. The hard questions were chosen because the facts were lost. Eight short documents fit completely into the context, which favors the originals.
 
-**Next:** keep who said what, and keep small remarks that repeat across documents; then rerun the three hard questions. Repair the judge before any further comparison.
+**First idea for a fix, not built:** make the wiki keep who said what, and small remarks that repeat across documents.
+
+**The user's objection (same day):** this is too narrow. It may suit emails or repair reports and improve exactly these three questions, but the wiki takes in all kinds of material. It must not lose its generality. So the fix is open again, and any new one must also be tested on a different kind of document.
+
+**Next:** repair the judge before any further comparison.
 
 ## 15. Evidence
 
