@@ -8,6 +8,18 @@ Known problems and open work in this repository. Newest first.
 
 The user expects that sooner or later we will need our own LLM Wiki, instead of a changed copy of someone else's app.
 
+### What counts: the answers
+
+**It is judged by its answers, not by how the wiki looks.** Nobody has to see the pages or a picture of their connections. Those are means to an end.
+
+| When the user asks | The answer must be |
+|---|---|
+| **A specific question** ("Which part failed in this repair?") | **Accurate and complete** |
+| **A general question** ("Why are our repairs late?") | **Insightful:** it sums up the situation at the right level, instead of listing single cases |
+| **Either kind** | **Traceable:** with links to the original files when needed |
+
+**What follows from this:** no graph view and no page browser are planned. The pages stay ordinary text files, so the admin can still open one to find out why an answer is wrong. And if another way of storing knowledge gives better answers than linked pages, it may replace them.
+
 ### What it should be
 
 **The heart is the processing in the background, not the app around it.** In this order:
