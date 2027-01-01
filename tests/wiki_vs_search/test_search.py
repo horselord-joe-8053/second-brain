@@ -1,5 +1,7 @@
 """Reading what the AI sends back for a search."""
 
+import pytest
+
 from evals.wiki_vs_search.ai import json_from
 from evals.wiki_vs_search.search import PASSAGE, PREVIEW, Hit, preview, strong_search
 
@@ -46,3 +48,16 @@ def test_ordering_sees_the_fitting_passage_when_asked() -> None:
     assert "life jacket was missing" not in asked[-1]
     strong_search(Side(), "Who reported the missing life jacket?", Ai(), passages=True)
     assert "life jacket was missing" in asked[-1]
+
+
+def test_a_bracket_too_many_at_the_end_is_ignored() -> None:
+    assert json_from('{"facts": {"a": 1}, "contradicting_findings": []}}', dict) == {
+        "facts": {"a": 1},
+        "contradicting_findings": [],
+    }
+
+
+@pytest.mark.parametrize("reply", ['{"facts": {"a": 1}', '{"a": 1} {"a": 0}', '{"a": 1} or not', "no"])
+def test_a_reply_that_is_cut_off_or_says_more_is_still_an_error(reply: str) -> None:
+    with pytest.raises(ValueError):
+        json_from(reply, dict)

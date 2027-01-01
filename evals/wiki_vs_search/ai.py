@@ -74,11 +74,20 @@ def json_from(reply: str, kind: type) -> object:
             value = json.loads(text)
         except json.JSONDecodeError:
             if kind is not list:
-                raise
+                # Sometimes the AI closes one bracket too many. Anything else behind the value is an error.
+                value, end = json.JSONDecoder().raw_decode(text)
+                if text[end:].strip(" \n\t}]"):
+                    raise
+                return _of_kind(value, kind, reply)
             # Sometimes the AI sends one list per line instead of one list.
             value = [item for line in text.splitlines() if line.strip() for item in json.loads(line)]
     except (json.JSONDecodeError, TypeError) as err:
         raise ValueError(f"the AI did not reply with JSON: {reply[:120]!r}") from err
+    return _of_kind(value, kind, reply)
+
+
+def _of_kind(value: object, kind: type, reply: str) -> object:
+    """Refuse JSON of another type than expected."""
     if not isinstance(value, kind):
         raise ValueError(f"expected a JSON {kind.__name__}: {reply[:120]!r}")
     return value
