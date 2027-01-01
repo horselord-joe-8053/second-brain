@@ -30,7 +30,9 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 24. [Story 23 — Not every build needs its debugging information](#war-story-23)
 25. [Story 24 — A fresh copy shows what the build takes for granted](#war-story-24)
 26. [Story 25 — Count the work, not the files](#war-story-25)
-27. [About the project](#about-project)
+27. [Story 26 — A summary can be longer than what it summarizes](#war-story-26)
+28. [Story 27 — A question about the usual case needs a usual case](#war-story-27)
+29. [About the project](#about-project)
 
 ---
 
@@ -66,6 +68,8 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 <tr><td style="background:#e3f2fd;color:#212121">23</td><td><a href="#war-story-23">Not every build needs its debugging information</a></td><td>A Rust debug build passed 10 GB before it was finished. One local setting reduced the whole folder to 5.9 GB.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">24</td><td><a href="#war-story-24">A fresh copy shows what the build takes for granted</a></td><td>A Tauri build failed near its end because a helper program, which Git ignores, had never been built.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">25</td><td><a href="#war-story-25">Count the work, not the files</a></td><td>Equal documents took 29 or 258 seconds. The time followed the number of wiki pages each one changed: one AI call per page, one after another.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">26</td><td><a href="#war-story-26">A summary can be longer than what it summarizes</a></td><td>An AI-written wiki was 11 times as long as its sources, so only a few pages fitted into the context. Measure the size of compiled knowledge.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">27</td><td><a href="#war-story-27">A question about the usual case needs a usual case</a></td><td>Two letters gave two different reasons, yet the answer key named one as "usual". Honest answers were marked wrong.</td></tr>
 </tbody>
 </table>
 
@@ -1808,6 +1812,130 @@ This changes what to improve. A faster computer or shorter documents would hardl
 <h3 id="war-story-25-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">25.6 Takeaway</h3>
 
 **Before making something faster, find the number that the time really follows.** A few lines of statistics on existing logs can replace a wrong guess.
+
+---
+
+<h2 id="war-story-26" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">26. A summary can be longer than what it summarizes</h2>
+
+**id:** SB-25  
+**creation:** 270102-022000  
+**last_updated:** 270102-022000  
+**concepts:** LLM Wiki, RAG, Context Window  
+**technologies:** Python  
+**keywords:** design, system design, LLM wiki, context budget, token count, knowledge compilation, compression ratio, page length  
+**difficulty:** 6  
+**significance:** 9  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-26-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">26.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">Knowledge that an AI has compiled is not automatically compact. Measure its length against the sources, because a page that is too long pushes other pages out.</strong>
+
+<h3 id="war-story-26-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">26.2 The Problem</h3>
+
+A wiki was built so that broad questions could be answered from a few well-prepared pages. In a small trial **it scored 40 out of 100 on such questions, while direct search in the original documents scored 88**, with the same amount of text allowed for both.
+
+<h3 id="war-story-26-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">26.3 Context</h3>
+
+The [assistant](#about-project) may read 8,000 tokens per question. The idea of a compiled wiki is that this space is used better: one page about a supplier should replace many single reports.
+
+It is like packing notes for a trip. Notes help only if they are shorter than the books.
+
+<h3 id="war-story-26-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">26.4 Root Cause</h3>
+
+The originals were short, about 269 tokens each. The wiki page about one of them had 1,571 on average: it repeated the facts, added definitions, and listed in detail what could *not* be concluded. <strong style="background:#fff3e0;color:#212121;padding:2px 6px">The whole wiki had about 118,000 tokens, 11 times as many as its sources.</strong>
+
+One page, about recurring faults, had 9,288 tokens. **It did not fit into the limit even on its own.**
+
+<h3 id="war-story-26-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">26.5 Resolution</h3>
+
+Counting the tokens on both sides showed the problem at once:
+
+```python
+raw = [tokens(p.read_text()) for p in (project / "raw/sources").glob("*.md")]
+wiki = [tokens(p.read_text()) for p in (project / "wiki").rglob("*.md")]
+sum(wiki) / sum(raw)            # above 1: the "summary" is longer than the sources
+8000 // statistics.mean(raw)    # how many documents fit into one answer
+```
+
+<table>
+<thead><tr style="background:#1565c0;color:white"><th style="padding:8px"></th><th style="padding:8px">Original documents</th><th style="padding:8px">Wiki</th></tr></thead>
+<tbody>
+<tr><td style="background:#e3f2fd;color:#212121;padding:8px"><strong>All text</strong></td><td style="background:#fff3e0;color:#212121;padding:8px">10,763 tokens</td><td style="background:#fff3e0;color:#212121;padding:8px">About 118,000 tokens</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121;padding:8px"><strong>Average length</strong></td><td style="background:#fff3e0;color:#212121;padding:8px">269 tokens</td><td style="background:#fff3e0;color:#212121;padding:8px">1,571 for a page about one document</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121;padding:8px"><strong>Fits into 8,000 tokens</strong></td><td style="background:#e8f5e9;color:#212121;padding:8px">About 29 of 40 documents</td><td style="background:#e8f5e9;color:#212121;padding:8px">3 to 5 pages</td></tr>
+</tbody>
+</table>
+
+**Checked:** the lengths were counted on the finished wiki, and the same search was repeated to see which pages reached the answering model. Four broad questions are too few for a verdict on wikis in general, and with so few documents direct search had an easy task. The lesson about length holds regardless.
+
+For the next version, three steps follow: a **length limit per page**, a short summary at the top of each page that can be used alone, and the ratio of wiki to sources as a number in every build report.
+
+<h3 id="war-story-26-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">26.6 Takeaway</h3>
+
+**Report the compression ratio of every knowledge build.** If it is above 1, the build has added words, and it still has to prove that it added knowledge.
+
+---
+
+<h2 id="war-story-27" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">27. A question about the usual case needs a usual case</h2>
+
+**id:** SB-26  
+**creation:** 270102-022000  
+**last_updated:** 270102-022000  
+**concepts:** Search Evaluation, AI Eval  
+**technologies:** Python  
+**keywords:** synthetic data, answer key, tie, majority, LLM judge, inter-rater agreement, blind rating  
+**difficulty:** 6  
+**significance:** 7  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-27-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">27.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">If a test asks for the most common cause, make sure that one cause really is the most common. In a tie, the best answer is marked wrong.</strong>
+
+<h3 id="war-story-27-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">27.2 The Problem</h3>
+
+An AI judge compared answers with a generated answer key. A blind check of 40 answers by a second reader agreed with the judge on **only 86% of the facts, below the 90% that had been required**. Most differences came from one kind of question: what is the *usual* reason for late deliveries?
+
+<h3 id="war-story-27-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">27.3 Context</h3>
+
+The test data for the [assistant](#about-project) comes in two sizes. In the large one, a supplier writes about eight letters, and one reason leads clearly. In the small one, made for a cheap trial, **each supplier writes only two letters, with two different reasons**.
+
+<h3 id="war-story-27-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">27.4 Root Cause</h3>
+
+The generator had marked one of the two as the usual reason, because that is how it builds its data. But a reader sees only the letters. <strong style="background:#fff3e0;color:#212121;padding:2px 6px">An answer such as "the documents do not show one usual reason" was correct, and the judge counted it as a contradiction.</strong>
+
+The data checker tested many things, such as whether half of the documents already give the answer. It did not test for a tie.
+
+<h3 id="war-story-27-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">27.5 Resolution</h3>
+
+The fault was found by rating the answers again **without seeing which system wrote them or what the judge had said**:
+
+```python
+agree = sum((fact in mine) == (fact in row["found"]) for fact in facts)
+# all questions: 116 of 135 (86%)
+# without the questions about the usual reason: 56 of 60 (93%)
+```
+
+Splitting the differences by question pointed straight to the cause: **the judge was not the main problem, the questions were**. The same rule already existed in the checker for the main defect, which must be clearly more frequent than the second:
+
+**second-brain** · `evals/wiki_vs_search/check_world.py`
+
+```python
+counts = Counter(r.cause.name for r in w.reports).most_common(2)
+if counts[0][0] != w.main_cause.name or (len(counts) > 1 and counts[0][1] < 1.25 * counts[1][1]):
+    problems.append("the main defect is not clearly the most frequent")
+```
+
+The reasons for late deliveries need the same rule.
+
+**Checked:** in five large data sets, the usual reason appears five times and the next one at most three times, so the tie only affects the small size.
+
+<h3 id="war-story-27-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">27.6 Takeaway</h3>
+
+**When a judge and a person disagree, sort the differences by question before blaming the judge.** And check small test sets by the same rules as large ones.
 
 ---
 

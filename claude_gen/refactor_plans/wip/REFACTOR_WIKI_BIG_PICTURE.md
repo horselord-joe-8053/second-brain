@@ -116,6 +116,28 @@ The Cochran paper was read in part and the 120-document article through a mirror
 - Wide questions share documents, so they are not fully independent. That is one more reason for several companies.
 - `tantivy`, `pyyaml` and `numpy` were installed beside pytest, in `.venv`.
 
+### Trial of phase 4, result (2027-01-02)
+
+40 documents, 12 questions, 60 answers, 8,000 tokens of text each. Answering and judging cost 0.32 USD, rewording 0.02; building the wiki is billed to the app's key and was not measured.
+
+| System | 1 document (4 questions) | 2 to 5 documents (4) | about 10 documents (4) |
+|---|---|---|---|
+| raw_simple | 100 | 62 | 88 |
+| raw_strong | 100 | 81 | 88 |
+| wiki_simple | 100 | 49 | 38 |
+| wiki_strong | 100 | 79 | 40 |
+| paste_all | 88 | 94 | 75 |
+
+**The gate is not passed, so phase 5 does not start yet.**
+
+- **Judge: 86% agreement (116 of 135 facts), 90% needed.** 40 answers were rated by the agent without seeing system or score. 15 of the 19 differences are in questions about late deliveries (q09, q15, q16, q17). In the other four questions it is 56 of 60 (93%). Contradictions agree in 28 of 40 answers, 18 of 20 outside those questions.
+- **Those four questions are unsound in the trial.** Each supplier wrote two letters with two different reasons, so there is no "usual" reason. An answer that says so is right, and was marked as contradicting. `check_world.py` does not look for a tie. In full-size companies the usual reason leads clearly (5 letters against at most 3).
+- **Other limits are met:** paste_all 75 on wide questions (at least 70), no system above 95 there.
+- **The trial is too small for a verdict.** All documents together are 10,763 tokens, so 8,000 tokens show direct search about 29 of the 40. It hardly has to search.
+- **The wiki is about 11 times longer than its sources:** 118,000 tokens. An average source page has 1,571 tokens for a document of 269. Only 3 to 5 pages fit in the limit, and `recurring-appliance-faults` alone has 9,288. This is a real weakness of the wiki at detail level "high", not a fault of the test.
+
+**Open before phase 5:** make the checker reject ties; let a wider text limit show how much of the gap is length; decide with the user whether the wiki is tested with shorter pages.
+
 ### Pass rules, fixed now
 
 Score per answer = 100 × planted facts found ÷ (facts expected + statements that contradict the facts). An answer gives at most 8 findings.
