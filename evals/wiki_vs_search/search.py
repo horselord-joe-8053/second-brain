@@ -32,6 +32,7 @@ class Hit:
 
     key: str
     text: str
+    documents: int = 1  # how many original documents the text was made from
 
 
 class Searcher(Protocol):
@@ -85,8 +86,17 @@ def _queries(ai: Ai, role: str, prompt: str, most: int) -> list[str]:
     return [str(q) for q in json_from(ai.ask(role, prompt), list) if str(q).strip()][:most]
 
 
-def strong_search(side: Searcher, question: str, ai: Ai) -> list[Hit]:
-    """Split the question, look, search again for what is missing, then reorder."""
+COMBINED = (
+    "Some texts combine several documents, as noted. For a question about totals, patterns or comparisons they "
+    "are usually the best start. For a question about one case, the text about that case is.\n"
+)
+
+
+def strong_search(side: Searcher, question: str, ai: Ai, *, combined: bool = False) -> list[Hit]:
+    """Split the question, look, search again for what is missing, then reorder.
+
+    With ``combined``, the ordering step also learns how many documents each text was made from.
+    """
     lists = [side.search(question)]
     for q in _queries(
         ai,
@@ -106,15 +116,19 @@ def strong_search(side: Searcher, question: str, ai: Ai) -> list[Hit]:
         MORE_SEARCHES,
     ):
         lists.append(side.search(q))
-    texts = {h.key: h.text for hits in lists for h in hits}
+    found = {h.key: h for hits in lists for h in hits}
     merged = reciprocal_rank_fusion([[h.key for h in hits] for hits in lists])
-    rows = [{"id": key, "text": texts[key]} for key, _ in merged]
+    rows = [{"id": key, "text": found[key].text} for key, _ in merged]
+    many = {k: h.documents for k, h in found.items() if combined and h.documents > 1}
 
     def order(query: str, pool: list[dict]) -> str:
-        listing = "\n".join(f"{i}: {r['text'][:300]}" for i, r in enumerate(pool))
+        listing = "\n".join(
+            f"{i}: " + (f"(combines {many[r['id']]} documents) " if r["id"] in many else "") + r["text"][:300]
+            for i, r in enumerate(pool)
+        )
         reply = ai.ask(
             "order",
-            "Order these texts by how much they help to answer the question. "
+            "Order these texts by how much they help to answer the question. " + (COMBINED if many else "") +
             f"Reply with a JSON list of their numbers only.\nQuestion: {query}\n{listing}",
         )
         wanted = {str(i) for i in range(len(pool))}
@@ -123,4 +137,4 @@ def strong_search(side: Searcher, question: str, ai: Ai) -> list[Hit]:
 
     ranked = listwise_rerank(question, rows, rank_fn=order, max_candidates=REORDERED)
     kept = {r["id"] for r in ranked}
-    return [Hit(r["id"], r["text"]) for r in ranked + [r for r in rows if r["id"] not in kept]]
+    return [found[r["id"]] for r in ranked + [r for r in rows if r["id"] not in kept]]

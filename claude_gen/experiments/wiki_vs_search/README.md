@@ -444,6 +444,17 @@ Right answers out of 3, big-picture questions:
 
 **Next, proposed (N9):** teach the search that a broad question needs pages that combine many documents. Shared pages already store how many documents they are based on. This is independent of the subject, and needs no new wiki.
 
+### E14: help the search find and read the right page (2027-01-02, written before the test)
+
+The user's rule: squeeze every legitimate improvement out of the small set before a bigger one. Two changes, both independent of the subject:
+
+1. **Combined pages are announced** (`wiki_c`). Every wiki page records which documents it is based on. The step that orders the results now sees, for example, "combines 7 documents", and is told that such texts suit questions about totals, patterns and comparisons, and single texts suit questions about one case. Original documents never combine others, so nothing changes for RAG.
+2. **Only useful parts are read** (`_p`). The best texts, up to three times the budget, are split into parts of about 100 tokens, each with the title of its text. Embeddings choose the parts that fill the budget. **RAG gets this too** (`rag_p`), because smaller pieces are a normal improvement for RAG.
+
+**Sets:** the 18 questions of E13 show whether it works at all. They inspired the changes, so they prove nothing. The judgment comes from questions that were not used: the generated questions for Port Linden, and for Milbrook, with other documents and another wiki.
+
+**Prediction:** `wiki_c` gains on big-picture questions (from 14 to about 19 of 27) and loses nothing on details. Parts help RAG too, perhaps more than the wiki, because it then sees more than two documents.
+
 ## 15. Evidence
 
 Everything is made up, so nothing here is confidential. Each line of an answer file is one answer: question, system, score, facts found, and the full text of the answer.

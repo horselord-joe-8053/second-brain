@@ -61,7 +61,8 @@ class WikiSearch:
         """Ask the app, then read every page it names."""
         try:
             paths = [str(h["path"]) for h in self.client.search(query, limit=PER_SEARCH)]
-            return [Hit(p, _body(self.client.read(p))) for p in paths if Path(p).name not in LISTS]
+            pages = {p: self.client.read(p) for p in paths if Path(p).name not in LISTS}
+            return [Hit(p, _body(text), max(1, len(_sources(text)))) for p, text in pages.items()]
         except WikiUnavailable as e:
             raise AppNotReady(f"LLM Wiki did not answer a search: {e}") from e
 
@@ -86,9 +87,9 @@ def add_documents(project: Path, documents: Iterable[Document]) -> None:
         (sources / f"{d.key}.md").write_text(d.text, encoding="utf-8")
 
 
-def _sources_of(page: Path) -> set[str]:
+def _sources(text: str) -> set[str]:
     """File names of the documents that a page with text says it is based on."""
-    parts = page.read_text(encoding="utf-8").split("---", 2)
+    parts = text.split("---", 2)
     if len(parts) < 3 or not parts[2].strip():
         return set()
     # Only this field is read: the app writes titles such as "Job 1: Mini" without quotes,
@@ -102,7 +103,7 @@ def unbuilt_documents(project: Path) -> list[str]:
     """Documents without a source page. Anything in this list means the build failed."""
     built: set[str] = set()
     for page in (project / "wiki" / "sources").rglob("*.md"):
-        built |= _sources_of(page)
+        built |= _sources(page.read_text(encoding="utf-8"))
     return sorted(p.name for p in (project / "raw" / "sources").rglob("*.md") if p.name not in built)
 
 
