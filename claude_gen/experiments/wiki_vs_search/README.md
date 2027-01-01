@@ -503,6 +503,48 @@ Details, unused questions: RAG 92 and 100, wiki 93 and 86, with the change 83 an
 
 **Warning:** these sets are now used up. A gain here needs a check with new documents.
 
+#### E15, the result for Milbrook
+
+216 answers, 0.76 USD. Big-picture questions, 10 questions with 3 tries. RAG and the old wiki are from E14.
+
+| | RAG | Old wiki | New wiki | **New wiki, summaries first** | Hybrid, half each, summaries first |
+|---|---|---|---|---|---|
+| Main fact right, of 30 | 19 | 20 | 19 | **25** | 22 |
+| Average score | 42 | 72 | 62 | **68** | 60 |
+
+**The new first paragraphs alone did not help: 72 to 62.** The prediction was wrong. Where the right page was read, they worked (100 on q11, q12 and q16). Two reasons why the average fell:
+
+1. **Pages for everyday words.** The list of names contained "store" and "office", so they got pages. "store" took the place of a better page in many searches.
+2. **One whole page is longer than the budget.** With about 500 words, the first page fills everything. A comparison of two models or three stores needs several pages.
+
+**Summaries first** is the answer to the second reason: of the first five texts, pages that combine documents show only title and first paragraph. Details follow if there is room. It is a rule about the kind of page, not about the subject.
+
+| Question | Before | Summaries first | Why |
+|---|---|---|---|
+| m3 Could another supplier deliver the same part faster? | 0 for everybody | **100** | The pages of both suppliers fit: Kestrel 1 week, Delmora 7 weeks |
+| m4 Which store caused the highest costs? | 0 to 67 | 50, main fact 3 of 3 | The summaries of two stores stand side by side: 270 and 193 dollars |
+| m5 Is the Tundra Mini more expensive? | 33 | 67 | 194 against 421 for five |
+| q11 What goes wrong in Milbrook? | **100** | 28 | The summary has costs and endings, but **not the causes** |
+| q04 What do stores believe? | 33 to 42 | 8 | No summary says **who claimed** that the shelves were overfilled |
+
+**Also found:** "Orchard Street branch" and "Orchard Street store" were counted as two names, so that store got no page.
+
+**The hybrid** is again behind the wiki alone on big-picture questions. Half of a small budget is too little for both.
+
+### E16: causes, claims and proper names, and two exams (2027-01-02, written before the test)
+
+**Changes in the wiki app**, commit `fe273e0`, all general:
+1. The first paragraph also names the main problems with their causes.
+2. Names are proper names only, each without a general word such as store or company.
+3. If someone disputes or disproves a claim, the claim is kept together with who made it. This is the user's conditional rule.
+
+After this, the wiki app and the search are **frozen** for two exams:
+
+- **Festival:** eight documents of eight kinds (contract, emails, electrician's report, log as a table, minutes, survey, invoices as a table, newspaper). Written by the agent before the frozen wiki saw them, with six big-picture questions and four about details. This tests whether the changes are general.
+- **Fridges, unseen:** eight documents of the fridge company that were in no small set before.
+
+**Prediction:** Milbrook: q11 and q04 recover, average about 80. Festival: the wiki beats RAG on the questions that need three or more documents (f1, f3, f5, f6), by less than in Milbrook, because there are few names that connect the documents. If the wiki loses there, the changes are not general.
+
 ## 15. Evidence
 
 Everything is made up, so nothing here is confidential. Each line of an answer file is one answer: question, system, score, facts found, and the full text of the answer.
