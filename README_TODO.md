@@ -2,6 +2,12 @@
 
 Known problems and open work in this repository. Newest first.
 
+## 4. A simulated corporate world
+
+**Status: IDEA** · Kind: new project · Noted: 2 January 2027 · Distant future
+
+A "Second Life" for companies, where people create, build, sell and sometimes ruin simulated companies. The fridge retailer is the first one. Details: [claude_gen/todos/SIMULATED_CORPORATE_WORLD.md](claude_gen/todos/SIMULATED_CORPORATE_WORLD.md)
+
 ## 3. Build our own LLM Wiki
 
 **Status: IDEA** · Kind: new project · Noted: 2 January 2027 · Distant future
