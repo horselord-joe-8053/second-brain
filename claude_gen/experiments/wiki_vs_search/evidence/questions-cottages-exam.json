@@ -1,0 +1,162 @@
+[
+ {
+  "key": "g1",
+  "kind": "big",
+  "question": "Which of our houses costs us the most in repairs?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "Heron House."
+   },
+   {
+    "key": "f1",
+    "statement": "400 euros together (220 and 180)."
+   }
+  ]
+ },
+ {
+  "key": "g2",
+  "kind": "big",
+  "question": "How much money have we given back to guests altogether?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "370 euros."
+   },
+   {
+    "key": "f1",
+    "statement": "It was paid for six of the eight stays."
+   }
+  ]
+ },
+ {
+  "key": "g3",
+  "kind": "big",
+  "question": "Which repairs did not last, and why?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "The boiler valve at Gull Cottage: it was only tightened at first, not replaced."
+   },
+   {
+    "key": "f1",
+    "statement": "The gutter at Heron House: it was only cleared at first and got blocked by leaves again."
+   }
+  ]
+ },
+ {
+  "key": "g4",
+  "kind": "big",
+  "question": "Our guests complained about bad cleaning at Heron House. Are our cleaners to blame?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "No: the smell came from a wet wall, because the gutter was blocked."
+   },
+   {
+    "key": "f1",
+    "statement": "The same had already happened in May."
+   }
+  ]
+ },
+ {
+  "key": "g5",
+  "kind": "big",
+  "question": "Why do guests keep running out of towels?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "The laundry Whitesheet delivers late."
+   },
+   {
+    "key": "f1",
+    "statement": "It happened twice: at Heron House and at Otter Lodge."
+   }
+  ]
+ },
+ {
+  "key": "g6",
+  "kind": "big",
+  "question": "When guests complain that it is cold, is it always the same fault?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "No: there were two different causes."
+   },
+   {
+    "key": "f1",
+    "statement": "A leaking boiler valve (twice) and a wrongly set heating timer (once)."
+   }
+  ]
+ },
+ {
+  "key": "g7",
+  "kind": "big",
+  "question": "Which tradespeople did we pay the most?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "Roofline."
+   },
+   {
+    "key": "f1",
+    "statement": "400 euros for two visits."
+   }
+  ]
+ },
+ {
+  "key": "g8",
+  "kind": "big",
+  "question": "How often did we need no outside tradespeople to solve a problem?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "In four of the eight cases."
+   }
+  ]
+ },
+ {
+  "key": "d1",
+  "kind": "detail",
+  "question": "Why could the guests at Otter Lodge not get in?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "The battery of the key box was dead."
+   }
+  ]
+ },
+ {
+  "key": "d2",
+  "kind": "detail",
+  "question": "Why was the living room at Gull Cottage cold in June?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "The heating timer was set to switch off at four in the afternoon."
+   }
+  ]
+ },
+ {
+  "key": "d3",
+  "kind": "detail",
+  "question": "What does the neighbour of Heron House want trimmed?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "The hedge."
+   }
+  ]
+ },
+ {
+  "key": "d4",
+  "kind": "detail",
+  "question": "What was wrong with one of the life jackets?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "It had a broken zip."
+   }
+  ]
+ }
+]

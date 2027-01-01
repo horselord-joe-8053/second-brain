@@ -126,7 +126,7 @@ def test_the_overview_is_always_offered_last() -> None:
     page = '---\ntype: overview\nsources: ["a.md", "b.md", "c.md"]\n---\n\n# Overview\n\nOne repair failed.'
     hits = WikiSearch(WithOverview(page)).search("how often did it fail?")
     assert [h.key for h in hits][-1] == "wiki/overview.md"
-    assert hits[-1].documents == 3
+    assert hits[-1].documents == 3 and hits[-1].whole
     assert "One repair failed" in hits[-1].text
 
 

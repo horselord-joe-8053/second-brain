@@ -110,3 +110,44 @@ def test_the_summaries_of_a_hybrid_leave_room_for_the_originals():
     text = fill_hybrid(wiki, [Hit("r1", "original " * 400)], 400)
     assert len(text) <= 1_620
     assert text.count("original") > 80
+
+
+class Asks:
+    """Keeps the request for the order and gives no new searches."""
+
+    def __init__(self) -> None:
+        self.ordering = ""
+
+    def ask(self, role: str, prompt: str) -> str:
+        if role != "order":
+            return "[]"
+        self.ordering = prompt
+        return "[0]"
+
+
+class Many:
+    """A wiki with so many pages that the last one would not be looked at."""
+
+    def search(self, query: str) -> list[Hit]:
+        pages = [Hit(f"p{i}", f"# Page {i}", 2) for i in range(30)]
+        return [*pages, Hit("wiki/overview.md", "# Overview", 8, whole=True)]
+
+
+def test_the_page_about_everything_is_named_as_such_and_always_considered() -> None:
+    """Otherwise a question about the whole is answered from the page about one thing."""
+    ai = Asks()
+    strong_search(Many(), "How often did it fail?", ai, combined=True)
+    assert "(covers ALL 8 documents)" in ai.ordering
+    assert "names nothing in particular" in ai.ordering
+
+
+def test_without_an_overview_the_rule_about_it_is_left_out() -> None:
+    """The request stays as it was in earlier experiments."""
+    ai = Asks()
+
+    class Few:
+        def search(self, query: str) -> list[Hit]:
+            return [Hit("p", "# Page", 2)]
+
+    strong_search(Few(), "x", ai, combined=True)
+    assert "names nothing in particular" not in ai.ordering

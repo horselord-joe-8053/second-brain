@@ -33,6 +33,7 @@ class Hit:
     key: str
     text: str
     documents: int = 1  # how many original documents the text was made from
+    whole: bool = False  # the page about everything
 
 
 class Searcher(Protocol):
@@ -90,6 +91,10 @@ COMBINED = (
     "Some texts combine several documents, as noted. For a question about totals, patterns or comparisons they "
     "are usually the best start. For a question about one case, the text about that case is.\n"
 )
+WHOLE = (
+    "One text covers all documents. If the question names nothing in particular, it comes first, because a text "
+    "about one thing would pass off a part as the whole.\n"
+)
 
 
 def strong_search(side: Searcher, question: str, ai: Ai, *, combined: bool = False) -> list[Hit]:
@@ -120,15 +125,22 @@ def strong_search(side: Searcher, question: str, ai: Ai, *, combined: bool = Fal
     merged = reciprocal_rank_fusion([[h.key for h in hits] for hits in lists])
     rows = [{"id": key, "text": found[key].text} for key, _ in merged]
     many = {k: h.documents for k, h in found.items() if combined and h.documents > 1}
+    whole = {k for k in many if found[k].whole}
+    rows.sort(key=lambda row: row["id"] not in whole)  # never beyond the texts that are looked at
+
+    def note(key: str) -> str:
+        if key not in many:
+            return ""
+        return f"(covers ALL {many[key]} documents) " if key in whole else f"(combines {many[key]} documents) "
 
     def order(query: str, pool: list[dict]) -> str:
         listing = "\n".join(
-            f"{i}: " + (f"(combines {many[r['id']]} documents) " if r["id"] in many else "") + r["text"][:300]
+            f"{i}: " + note(r["id"]) + r["text"][:300]
             for i, r in enumerate(pool)
         )
         reply = ai.ask(
             "order",
-            "Order these texts by how much they help to answer the question. " + (COMBINED if many else "") +
+            "Order these texts by how much they help to answer the question. " + (COMBINED if many else "") + (WHOLE if whole else "") +
             f"Reply with a JSON list of their numbers only.\nQuestion: {query}\n{listing}",
         )
         wanted = {str(i) for i in range(len(pool))}

@@ -64,7 +64,7 @@ class WikiSearch:
             paths = [str(h["path"]) for h in self.client.search(query, limit=PER_SEARCH)]
             pages = {p: self.client.read(p) for p in paths if Path(p).name not in LISTS}
             pages.setdefault(OVERVIEW, self._overview())
-            hits = [Hit(p, _body(text), max(1, len(_sources(text)))) for p, text in pages.items()]
+            hits = [Hit(p, _body(text), max(1, len(_sources(text))), whole=p == OVERVIEW) for p, text in pages.items()]
             return [h for h in hits if h.key != OVERVIEW or h.documents > 1]
         except WikiUnavailable as e:
             raise AppNotReady(f"LLM Wiki did not answer a search: {e}") from e

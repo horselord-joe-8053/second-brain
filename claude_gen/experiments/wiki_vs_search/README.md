@@ -628,6 +628,20 @@ The festival is now used for tuning too, and a further exam needs new documents.
 
 **One more rule in the wiki app**, commit `adf0f72`: the first sentence says what the sources show, not a general definition. It is in the festival wiki that is built next.
 
+#### E17, result for the festival
+
+87 answers on the rebuilt wiki. Three answers are missing, because the judge's reply for one try of f2 could not be read and stopped that whole try. The festival counts as used for tuning.
+
+| Big picture, average score | Before (E16) | After |
+|---|---|---|
+| Wiki, summaries first | 68 | **81** |
+| Hybrid, half each | 46 | 62 |
+| Hybrid by division of work | not run | 69 |
+
+- **f3, cost of the generator: 17 to 100.** Both pages, generator and stage, are now among the first five, so all three amounts are seen.
+- **The new hybrid is not better than the wiki alone**, here and on the fridge documents. The prediction was wrong.
+- **The name fix did not work in the app.** "Brightwave" and "Brightwave Audio" still have two pages, so f5 stayed low (28 to 50). Reason: the instruction said "if in doubt, they are different", and the AI refused an obvious short form in one of three repeats. Reworded (commit `dc87489`): the real pair was joined in 12 of 12 tries, and none of 48 decisions about different things was wrong. Two real short forms out of eight are still mostly left apart.
+
 ### E18: the empty overview (written before the test)
 
 **Found while looking for the cause of e2:** every wiki has a page `overview.md`, meant as "a high-level summary of what this wiki covers". **In every wiki checked it is still the empty template.** The prompt forbids the AI to write it, because "the application maintains" it, but the application only maintains the index. So the page that should answer big-picture questions best was never written.
@@ -635,6 +649,30 @@ The festival is now used for tuning too, and a further exam needs new documents.
 **Change in the wiki app**, commit `602297d`: when the queue is empty, one page is written from all source pages, or from their first paragraphs if they are too long together. It is refreshed when the number of documents changes. An overview that a person wrote is never touched. **Change in the search:** the overview is always offered as the last candidate, and the AI that orders the results decides.
 
 **Prediction:** e2, "how often did a repair fail?", rises from 0 to at least 67 on the unseen fridge documents. Questions that name a store or a model stay as they are. **Risk:** the overview could push better pages out of the 550 tokens, so the average of the other questions must not fall by more than 5 points. With hundreds of documents one page cannot hold everything, and that is not tested here.
+
+#### E18, result
+
+Same wiki as in the fridge exam, and only the overview was added. It was written by a script with the exact prompt of the app. 84 answers per round.
+
+| Big picture | No overview | Overview, not announced | **Overview, announced as "covers ALL"** |
+|---|---|---|---|
+| Main fact right, of 30 | 24 | 23 | **29** |
+| Average score | 74 | 72 | **84** |
+| e2 How often did a repair fail? | 0 | 0 | **78** |
+
+**The prediction was wrong at first.** The overview had the answer, but the AI that orders the results saw only its first 300 characters and "combines 8 documents". It chose the page of one model, and the answer presented a part as the whole. So the search now says that the page covers everything, and that it comes first **if the question names nothing in particular**.
+
+**Be careful with the average.** Ten points more rest mainly on e2 (+78) and e3 (+39). q14 fell from 78 to 58 and q06 from 67 to 56, because the overview takes space. In practice the AI put the overview first for nearly every question, also for some that name a model.
+
+**Also found:** the first overview was written in German, although all documents are in English. The prompt said "in the language of the summaries" without naming it. The app's own language line is now part of the request.
+
+### E19: a third subject, similar documents (written before the test)
+
+**The question:** does the wiki win because the documents are similar and must be added up? So far that rests on one company.
+
+**The test:** eight reports about visits to holiday houses, written by the agent before the wiki was built, with eight big-picture questions and four about details. Free text in the first person, no fixed form. The wiki app (`23fa1bb` and a type fix in a test) and the search are frozen. This is also the first run in which the app itself writes the overview.
+
+**Prediction:** the wiki leads RAG by at least 20 points on the big-picture questions. Details: both right. **If the lead is under 10 points, the explanation is wrong or depends on the fridge company.**
 
 ## 15. Evidence
 
