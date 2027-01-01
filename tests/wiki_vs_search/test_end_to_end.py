@@ -45,3 +45,10 @@ def test_spending_limit_stops_before_the_limit() -> None:
 def test_real_ai_is_refused_in_this_phase(tmp_path) -> None:
     with pytest.raises(SystemExit):
         run.main(["--tiny", "--out", str(tmp_path)])
+
+
+def test_every_answer_says_which_texts_were_read(tmp_path) -> None:
+    run.main(["--pretend", "--tiny", "--out", str(tmp_path)])
+    rows = [json.loads(line) for line in (tmp_path / "answers.jsonl").read_text().splitlines()]
+    assert all(r["read"] for r in rows if r["text_tokens"])
+    assert any(k.startswith("wiki/") for r in rows if r["system"] == "wiki_strong" for k in r["read"])

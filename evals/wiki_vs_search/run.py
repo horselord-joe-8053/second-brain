@@ -110,14 +110,15 @@ def run_company(name: str, world: World, questions: list[Question], ai: Ai, out:
                 if (name, q.key, system) in done:
                     continue
                 room = ALL_DOCUMENTS if system == "paste_all" else limit
-                text = fill_text(hits_for(system, q.text, raw, wiki, world, ai), room)
+                hits = hits_for(system, q.text, raw, wiki, world, ai)
+                text = fill_text(hits, room)
                 findings = answer(q.text, text, ai)
                 judged = judge_answer(q.text, list(q.facts), findings, ai)
                 row = {
                     "company": name, "question": q.key, "kind": q.kind, "width": q.width, "system": system,
                     "score": score(len(q.facts), judged), "found": sorted(judged.found),
                     "expected": len(q.facts), "contradictions": judged.contradictions,
-                    "text_tokens": len(text) // 4, "findings": findings,
+                    "text_tokens": len(text) // 4, "read": [h.key for h in hits if h.text[:80] in text], "findings": findings,
                 }
                 file.write(json.dumps(row, ensure_ascii=False) + "\n")
                 file.flush()

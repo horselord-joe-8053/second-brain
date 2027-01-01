@@ -1,0 +1,261 @@
+[
+ {
+  "key": "q02",
+  "kind": "many_faces",
+  "question": "Is there one problem that hides behind many different complaints?",
+  "documents": [
+   "doc-013",
+   "doc-020",
+   "doc-002",
+   "doc-004",
+   "doc-024",
+   "doc-022"
+  ],
+  "facts": [
+   {
+    "key": "cause",
+    "statement": "Very different complaints share one main cause: stuck water valve (in the reports for example: the inlet valve did not close fully; the water valve was jammed with scale; the solenoid at the water inlet was sticking)."
+   },
+   {
+    "key": "cause_count",
+    "statement": "About 3 of the 6 repairs in question have this cause."
+   },
+   {
+    "key": "faces",
+    "statement": "It shows itself in different ways, for example (two are enough): a puddle formed under the unit; food in the lower drawer went soft; ice was building up on the back wall."
+   }
+  ]
+ },
+ {
+  "key": "q04",
+  "kind": "wrong_belief",
+  "question": "What do our stores believe is behind the breakdowns, and are they right?",
+  "documents": [
+   "doc-013",
+   "doc-020",
+   "doc-002",
+   "doc-004",
+   "doc-024",
+   "doc-022"
+  ],
+  "facts": [
+   {
+    "key": "belief",
+    "statement": "Stores blame customers overfilling the shelves, and technicians ruled that out."
+   },
+   {
+    "key": "belief_count",
+    "statement": "Stores did so in about 3 of the 6 repairs."
+   },
+   {
+    "key": "cause",
+    "statement": "The most frequent real cause is: stuck water valve (in the reports for example: the inlet valve did not close fully; the water valve was jammed with scale; the solenoid at the water inlet was sticking)."
+   },
+   {
+    "key": "cause_count",
+    "statement": "About 3 of the 6 repairs in question have this cause."
+   }
+  ]
+ },
+ {
+  "key": "q06",
+  "kind": "broken_rule",
+  "question": "Which of our own rules exists only on paper, and what happens instead?",
+  "documents": [
+   "doc-013",
+   "doc-020",
+   "doc-002",
+   "doc-004",
+   "doc-024",
+   "doc-022"
+  ],
+  "facts": [
+   {
+    "key": "rule",
+    "statement": "The rule that is not followed: a new unit must run a two-hour cooling test before it leaves the store."
+   },
+   {
+    "key": "breach",
+    "statement": "What happens instead: the unit had left the store without its cooling test."
+   },
+   {
+    "key": "breach_count",
+    "statement": "This was so in about 5 of the 6 repairs."
+   }
+  ]
+ },
+ {
+  "key": "q07",
+  "kind": "late_supplier",
+  "question": "Which supplier hurts us the most with waiting times, and how badly?",
+  "documents": [
+   "doc-013",
+   "doc-020",
+   "doc-002",
+   "doc-004",
+   "doc-024",
+   "doc-022",
+   "doc-007"
+  ],
+  "facts": [
+   {
+    "key": "supplier",
+    "statement": "Delmora Components keeps us waiting far longer than the other suppliers."
+   },
+   {
+    "key": "weeks",
+    "statement": "With Delmora Components it takes about 7 weeks; with the others 1 to 2."
+   },
+   {
+    "key": "cases",
+    "statement": "That happened about 3 times."
+   }
+  ]
+ },
+ {
+  "key": "q11",
+  "kind": "city_picture",
+  "question": "What goes wrong with the fridges we sell in Milbrook, and what does it cost us?",
+  "documents": [
+   "doc-013",
+   "doc-020",
+   "doc-002",
+   "doc-004",
+   "doc-024",
+   "doc-022"
+  ],
+  "facts": [
+   {
+    "key": "first",
+    "statement": "The most frequent defect is: stuck water valve (in the reports for example: the inlet valve did not close fully; the water valve was jammed with scale; the solenoid at the water inlet was sticking)."
+   },
+   {
+    "key": "second",
+    "statement": "The second most frequent defect is: faulty temperature sensor (in the reports for example: the thermistor read four degrees too low; the temperature probe had drifted; the sensor reported cold air that was not there)."
+   },
+   {
+    "key": "sum",
+    "statement": "The visits cost about 615 dollars together."
+   }
+  ]
+ },
+ {
+  "key": "q12",
+  "kind": "model_picture",
+  "question": "What do owners of the Polaro 210 typically complain about, and what does that cost us?",
+  "documents": [
+   "doc-013",
+   "doc-002",
+   "doc-004",
+   "doc-024",
+   "doc-022"
+  ],
+  "facts": [
+   {
+    "key": "symptom",
+    "statement": "The typical complaint is that ice was building up on the back wall."
+   },
+   {
+    "key": "symptom_count",
+    "statement": "That was the complaint in about 3 of 5 visits."
+   },
+   {
+    "key": "sum",
+    "statement": "The visits cost about 421 dollars together."
+   }
+  ]
+ },
+ {
+  "key": "q15",
+  "kind": "store_story",
+  "question": "What was wrong with the units repaired for our Orchard Street store in Milbrook?",
+  "documents": [
+   "doc-002",
+   "doc-004"
+  ],
+  "facts": [
+   {
+    "key": "job2910",
+    "statement": "One unit, a Polaro 210, had this defect: bent door hinge (in the reports for example: the upper hinge had bent under the weight of the door; the door hung three millimetres too low; the hinge pin was out of line)."
+   },
+   {
+    "key": "job4583",
+    "statement": "One unit, a Polaro 210, had this defect: stuck water valve (in the reports for example: the inlet valve did not close fully; the water valve was jammed with scale; the solenoid at the water inlet was sticking)."
+   }
+  ]
+ },
+ {
+  "key": "q16",
+  "kind": "store_story",
+  "question": "What was wrong with the units repaired for our Hill Crescent store in Milbrook?",
+  "documents": [
+   "doc-024",
+   "doc-022"
+  ],
+  "facts": [
+   {
+    "key": "job2475",
+    "statement": "One unit, a Polaro 210, had this defect: faulty temperature sensor (in the reports for example: the thermistor read four degrees too low; the temperature probe had drifted; the sensor reported cold air that was not there)."
+   },
+   {
+    "key": "job7040",
+    "statement": "One unit, a Polaro 210, had this defect: stuck water valve (in the reports for example: the inlet valve did not close fully; the water valve was jammed with scale; the solenoid at the water inlet was sticking)."
+   }
+  ]
+ },
+ {
+  "key": "q17",
+  "kind": "store_story",
+  "question": "What was wrong with the units repaired for our North Arcade store in Milbrook?",
+  "documents": [
+   "doc-013",
+   "doc-020"
+  ],
+  "facts": [
+   {
+    "key": "job7682",
+    "statement": "One unit, a Polaro 210, had this defect: faulty temperature sensor (in the reports for example: the thermistor read four degrees too low; the temperature probe had drifted; the sensor reported cold air that was not there)."
+   },
+   {
+    "key": "job4556",
+    "statement": "One unit, a Tundra Mini, had this defect: stuck water valve (in the reports for example: the inlet valve did not close fully; the water valve was jammed with scale; the solenoid at the water inlet was sticking)."
+   }
+  ]
+ },
+ {
+  "key": "q18",
+  "kind": "one_visit",
+  "question": "What did the technician find on job 7682, and what did the visit cost?",
+  "documents": [
+   "doc-013"
+  ],
+  "facts": [
+   {
+    "key": "cause",
+    "statement": "The defect was: faulty temperature sensor (in the reports for example: the thermistor read four degrees too low; the temperature probe had drifted; the sensor reported cold air that was not there)."
+   },
+   {
+    "key": "cost",
+    "statement": "The visit cost 76 dollars."
+   }
+  ]
+ },
+ {
+  "key": "q22",
+  "kind": "one_visit",
+  "question": "What did the technician find on job 4556, and what did the visit cost?",
+  "documents": [
+   "doc-020"
+  ],
+  "facts": [
+   {
+    "key": "cause",
+    "statement": "The defect was: stuck water valve (in the reports for example: the inlet valve did not close fully; the water valve was jammed with scale; the solenoid at the water inlet was sticking)."
+   },
+   {
+    "key": "cost",
+    "statement": "The visit cost 194 dollars."
+   }
+  ]
+ }
+]

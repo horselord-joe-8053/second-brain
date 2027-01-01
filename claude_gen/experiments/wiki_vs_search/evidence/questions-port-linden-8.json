@@ -1,0 +1,259 @@
+[
+ {
+  "key": "q02",
+  "kind": "many_faces",
+  "question": "Is there one problem that hides behind many different complaints?",
+  "documents": [
+   "doc-026",
+   "doc-029",
+   "doc-003",
+   "doc-037",
+   "doc-036",
+   "doc-023"
+  ],
+  "facts": [
+   {
+    "key": "cause",
+    "statement": "Very different complaints share one main cause: faulty temperature sensor (in the reports for example: the thermistor read four degrees too low; the temperature probe had drifted; the sensor reported cold air that was not there)."
+   },
+   {
+    "key": "cause_count",
+    "statement": "About 3 of the 6 repairs in question have this cause."
+   },
+   {
+    "key": "faces",
+    "statement": "It shows itself in different ways, for example (two are enough): a warning light was blinking; food in the lower drawer went soft; ice was building up on the back wall."
+   }
+  ]
+ },
+ {
+  "key": "q04",
+  "kind": "wrong_belief",
+  "question": "What do our stores believe is behind the breakdowns, and are they right?",
+  "documents": [
+   "doc-026",
+   "doc-029",
+   "doc-003",
+   "doc-037",
+   "doc-036",
+   "doc-023"
+  ],
+  "facts": [
+   {
+    "key": "belief",
+    "statement": "Stores blame customers overfilling the shelves, and technicians ruled that out."
+   },
+   {
+    "key": "belief_count",
+    "statement": "Stores did so in about 4 of the 6 repairs."
+   },
+   {
+    "key": "cause",
+    "statement": "The most frequent real cause is: faulty temperature sensor (in the reports for example: the thermistor read four degrees too low; the temperature probe had drifted; the sensor reported cold air that was not there)."
+   },
+   {
+    "key": "cause_count",
+    "statement": "About 3 of the 6 repairs in question have this cause."
+   }
+  ]
+ },
+ {
+  "key": "q06",
+  "kind": "broken_rule",
+  "question": "Which of our own rules exists only on paper, and what happens instead?",
+  "documents": [
+   "doc-026",
+   "doc-029",
+   "doc-003",
+   "doc-037",
+   "doc-036",
+   "doc-023"
+  ],
+  "facts": [
+   {
+    "key": "rule",
+    "statement": "The rule that is not followed: a new unit must run a two-hour cooling test before it leaves the store."
+   },
+   {
+    "key": "breach",
+    "statement": "What happens instead: the unit had left the store without its cooling test."
+   },
+   {
+    "key": "breach_count",
+    "statement": "This was so in about 5 of the 6 repairs."
+   }
+  ]
+ },
+ {
+  "key": "q10",
+  "kind": "dear_model",
+  "question": "Which model should we think about dropping because of its repair costs?",
+  "documents": [
+   "doc-026",
+   "doc-029",
+   "doc-003",
+   "doc-037",
+   "doc-036",
+   "doc-023"
+  ],
+  "facts": [
+   {
+    "key": "model",
+    "statement": "The Tundra Mini is by far the most expensive model to repair."
+   },
+   {
+    "key": "each",
+    "statement": "One visit for it costs about 188 dollars; for other models about 105."
+   },
+   {
+    "key": "sum",
+    "statement": "Together its visits cost about 376 dollars."
+   }
+  ]
+ },
+ {
+  "key": "q11",
+  "kind": "city_picture",
+  "question": "What goes wrong with the fridges we sell in Port Linden, and what does it cost us?",
+  "documents": [
+   "doc-026",
+   "doc-029",
+   "doc-003",
+   "doc-037",
+   "doc-036",
+   "doc-023"
+  ],
+  "facts": [
+   {
+    "key": "first",
+    "statement": "The most frequent defect is: faulty temperature sensor (in the reports for example: the thermistor read four degrees too low; the temperature probe had drifted; the sensor reported cold air that was not there)."
+   },
+   {
+    "key": "second",
+    "statement": "The second most frequent defect is: refrigerant leak (in the reports for example: the cooling circuit had lost gas; there was a pinhole in the evaporator pipe; the pressure in the cooling loop was far too low)."
+   },
+   {
+    "key": "sum",
+    "statement": "The visits cost about 796 dollars together."
+   }
+  ]
+ },
+ {
+  "key": "q12",
+  "kind": "model_picture",
+  "question": "What do owners of the Polaro 210 typically complain about, and what does that cost us?",
+  "documents": [
+   "doc-026",
+   "doc-029",
+   "doc-003",
+   "doc-037"
+  ],
+  "facts": [
+   {
+    "key": "symptom",
+    "statement": "The typical complaint is that ice was building up on the back wall."
+   },
+   {
+    "key": "symptom_count",
+    "statement": "That was the complaint in about 2 of 4 visits."
+   },
+   {
+    "key": "sum",
+    "statement": "The visits cost about 420 dollars together."
+   }
+  ]
+ },
+ {
+  "key": "q15",
+  "kind": "store_story",
+  "question": "What was wrong with the units repaired for our Quarry Road store in Port Linden?",
+  "documents": [
+   "doc-003",
+   "doc-037"
+  ],
+  "facts": [
+   {
+    "key": "job3488",
+    "statement": "One unit, a Polaro 210, had this defect: faulty temperature sensor (in the reports for example: the thermistor read four degrees too low; the temperature probe had drifted; the sensor reported cold air that was not there)."
+   },
+   {
+    "key": "job6750",
+    "statement": "One unit, a Polaro 210, had this defect: faulty temperature sensor (in the reports for example: the thermistor read four degrees too low; the temperature probe had drifted; the sensor reported cold air that was not there)."
+   }
+  ]
+ },
+ {
+  "key": "q16",
+  "kind": "store_story",
+  "question": "What was wrong with the units repaired for our Station Road store in Port Linden?",
+  "documents": [
+   "doc-026",
+   "doc-029"
+  ],
+  "facts": [
+   {
+    "key": "job4476",
+    "statement": "One unit, a Polaro 210, had this defect: faulty temperature sensor (in the reports for example: the thermistor read four degrees too low; the temperature probe had drifted; the sensor reported cold air that was not there)."
+   },
+   {
+    "key": "job7268",
+    "statement": "One unit, a Polaro 210, had this defect: refrigerant leak (in the reports for example: the cooling circuit had lost gas; there was a pinhole in the evaporator pipe; the pressure in the cooling loop was far too low)."
+   }
+  ]
+ },
+ {
+  "key": "q17",
+  "kind": "store_story",
+  "question": "What was wrong with the units repaired for our Lakeshore Drive store in Port Linden?",
+  "documents": [
+   "doc-036",
+   "doc-023"
+  ],
+  "facts": [
+   {
+    "key": "job6380",
+    "statement": "One unit, a Tundra Mini, had this defect: moisture on the control board (in the reports for example: there were water marks on the circuit board; the control board was corroded; condensation had crept into the electronics)."
+   },
+   {
+    "key": "job1389",
+    "statement": "One unit, a Tundra Mini, had this defect: refrigerant leak (in the reports for example: the cooling circuit had lost gas; there was a pinhole in the evaporator pipe; the pressure in the cooling loop was far too low)."
+   }
+  ]
+ },
+ {
+  "key": "q18",
+  "kind": "one_visit",
+  "question": "What did the technician find on job 4476, and what did the visit cost?",
+  "documents": [
+   "doc-026"
+  ],
+  "facts": [
+   {
+    "key": "cause",
+    "statement": "The defect was: faulty temperature sensor (in the reports for example: the thermistor read four degrees too low; the temperature probe had drifted; the sensor reported cold air that was not there)."
+   },
+   {
+    "key": "cost",
+    "statement": "The visit cost 104 dollars."
+   }
+  ]
+ },
+ {
+  "key": "q22",
+  "kind": "one_visit",
+  "question": "What did the technician find on job 3488, and what did the visit cost?",
+  "documents": [
+   "doc-003"
+  ],
+  "facts": [
+   {
+    "key": "cause",
+    "statement": "The defect was: faulty temperature sensor (in the reports for example: the thermistor read four degrees too low; the temperature probe had drifted; the sensor reported cold air that was not there)."
+   },
+   {
+    "key": "cost",
+    "statement": "The visit cost 97 dollars."
+   }
+  ]
+ }
+]
