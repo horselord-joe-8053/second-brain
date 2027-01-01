@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Optional, Sequence
 
 from retail_brain.lexical_search.paths import backend_index_dir
+from retail_brain.lexical_search.query_text import plain_query
 from retail_brain.text_normalize import fts_query_text, search_text_for_fts
 
 TicketRow = tuple[str, str, Optional[str]]
@@ -55,6 +56,8 @@ class TantivyLexicalIndex:
             raise FileNotFoundError(
                 f"Tantivy index missing at {self.path}. Reload the corpus so the keyword index is rebuilt."
             )
+        if not plain_query(query):
+            return []  # only signs, nothing to look for
         index = tantivy.Index.open(str(self.path))
         parsed = index.parse_query(self._expr(query, model_filter), ["body", "model"])
         searcher = index.searcher()
@@ -69,19 +72,11 @@ class TantivyLexicalIndex:
         """Fail loud if reload never built the index (``meta.json`` missing)."""
         return [tid for tid, _ in self.search_scored(query, k=k, model_filter=model_filter)]
 
-    @staticmethod
-    def _sanitize_body_query(text: str) -> str:
-        """Strip Tantivy field syntax triggers (e.g. ``help:`` in live intakes) while keeping tokens."""
-        cleaned = text.replace(":", " ")
-        for ch in '()+[]{}^~"\\':
-            cleaned = cleaned.replace(ch, " ")
-        return " ".join(cleaned.split())
-
     @classmethod
     def _expr(cls, query: str, model_filter: str | None) -> str:
         """Tantivy query string: body term search plus optional ``AND model:"..."``."""
         body = fts_query_text(query) or query
-        safe = cls._sanitize_body_query(body)
+        safe = plain_query(body)
         if not model_filter:
             return f"body:({safe})"
         model = model_filter.replace("\\", "\\\\").replace('"', '\\"')

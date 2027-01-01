@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Optional, Sequence
 
 from retail_brain.lexical_search.paths import backend_index_dir
+from retail_brain.lexical_search.query_text import plain_query
 from retail_brain.text_normalize import fts_query_text, search_text_for_fts
 
 ManualChunkRow = tuple[str, str, str, str]
@@ -61,6 +62,8 @@ class ManualTantivyLexicalIndex:
             raise FileNotFoundError(
                 f"Manual Tantivy index missing at {self.path}. Rebuild after manual PG ingest."
             )
+        if not plain_query(query):
+            return []  # only signs, nothing to look for
         index = tantivy.Index.open(str(self.path))
         parsed = index.parse_query(
             self._expr(query, brand_filter, oem_model_filter),
@@ -74,14 +77,6 @@ class ManualTantivyLexicalIndex:
             out.append((doc["chunk_id"][0], float(score)))
         return out
 
-    @staticmethod
-    def _sanitize_body_query(text: str) -> str:
-        """Strip Tantivy field-syntax triggers while keeping tokens."""
-        cleaned = text.replace(":", " ")
-        for ch in '()+[]{}^~"\\':
-            cleaned = cleaned.replace(ch, " ")
-        return " ".join(cleaned.split())
-
     @classmethod
     def _expr(
         cls,
@@ -91,7 +86,7 @@ class ManualTantivyLexicalIndex:
     ) -> str:
         """Body term search with optional brand and OEM model clauses."""
         body = fts_query_text(query) or query
-        safe = cls._sanitize_body_query(body)
+        safe = plain_query(body)
         parts = [f"body:({safe})"]
         if brand_filter:
             b = brand_filter.replace("\\", "\\\\").replace('"', '\\"')
