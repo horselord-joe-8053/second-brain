@@ -269,9 +269,17 @@ Asked for by the user, so that the result cannot change the judgment afterwards.
 | B | Which kind of repair looks finished but does not last, and what works better? | Resetting the sensor: both customers called again after 4 weeks. Replacing the probe lasted | **Yes.** `polaro-210` says so almost word for word | 4 of 4 | 4 of 4 |
 | C | Who keeps giving our customers a wrong explanation for the breakdowns, and what is it? | The stores. They blamed overfilled shelves in 4 of 6 repairs, and the technicians ruled it out | **No.** The pages say that overfilled shelves were ruled out, but never that the stores had said so | At most 1 of 4 names the stores, and then by guessing | 4 of 4 |
 
-**Why A is uncertain:** the pages put the missing cooling tests before the sensor or beside it, and repeat them. The question does not ask for a technical fault either.
+**Why, question by question** (added at the user's request, still before the test):
+
+| | What the wiki pages say | Why it can or cannot be answered | Why not always the same result |
+|---|---|---|---|
+| A | `polaro-210`: "Temperature-sensor faults appeared in three reports", and "The reported symptoms varied", with ice, soft food and a warning light | **Can:** cause and complaints are on one page. The AI only has to connect them | The pages repeat just as often that cooling tests were missing, in 5 of 6 repairs. That is also "one problem behind many complaints", so the AI may choose it. The question does not ask for a technical fault |
+| B | `polaro-210`: "Two sensor-reset repairs were followed by the same problem after four weeks, whereas the pipe repair and the probe replacement had no further calls recorded" | **Can:** one sentence holds nearly the whole answer. Nothing has to be connected | No competing answer, so all tries should agree |
+| C | Only "Shelf overfilling was ruled out in all four reports" | **Cannot:** the wrong explanation is there, but not who gave it. The originals say "The store had suggested" each time; the wiki dropped those words | The AI can guess. Stores are named on many pages, and customers, technicians or the supplier are possible guesses too. A right guess is luck, not knowledge |
 
 **Why C matters:** the wiki kept the technician's finding and dropped who had been wrong. Each page is correct, and together they hide that the stores mislead customers. That would be the important kind of loss: not a detail, but a big-picture fact.
+
+**How to recognize a guess in C:** the answer names the stores, but cannot point to a report in which a store said so.
 
 **What would prove the agent wrong:** C answered well from the wiki, or B answered badly.
 
