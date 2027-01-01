@@ -1,7 +1,48 @@
 """Reading what the AI sends back for a search."""
 
 from evals.wiki_vs_search.ai import json_from
+from evals.wiki_vs_search.search import PASSAGE, PREVIEW, Hit, preview, strong_search
 
 
 def test_several_lists_in_one_reply_are_joined() -> None:
     assert json_from('["one"]\n["two", "three"]', list) == ["one", "two", "three"]
+
+
+LONG = "# Heron House\n\n" + "The house has four rooms and a garden. " * 12 + "\n\nOn 3 June a life jacket was missing from the boat.\n\n" + "The heating was serviced. " * 20
+
+
+def test_preview_shows_the_passage_that_fits_the_question() -> None:
+    shown = preview("Who reported the missing life jacket?", LONG)
+    assert shown.startswith("# Heron House")
+    assert "a life jacket was missing" in shown
+    assert len(shown) <= PREVIEW + PASSAGE + 10
+
+
+def test_preview_of_a_short_text_is_the_text() -> None:
+    assert preview("anything", "Two visits, 95 euros.") == "Two visits, 95 euros."
+
+
+def test_preview_adds_nothing_when_no_passage_fits() -> None:
+    assert preview("Which invoices are overdue?", LONG) == LONG[:PREVIEW]
+
+
+def test_preview_ignores_words_that_every_question_has() -> None:
+    assert preview("What was the and of in it?", LONG) == LONG[:PREVIEW]
+
+
+def test_ordering_sees_the_fitting_passage_when_asked() -> None:
+    asked: list[str] = []
+
+    class Ai:
+        def ask(self, role: str, prompt: str) -> str:
+            asked.append(prompt if role == "order" else "")
+            return "[0]" if role == "order" else "[]"
+
+    class Side:
+        def search(self, query: str) -> list[Hit]:
+            return [Hit("heron", LONG), Hit("other", "Something else.")]
+
+    strong_search(Side(), "Who reported the missing life jacket?", Ai())
+    assert "life jacket was missing" not in asked[-1]
+    strong_search(Side(), "Who reported the missing life jacket?", Ai(), passages=True)
+    assert "life jacket was missing" in asked[-1]

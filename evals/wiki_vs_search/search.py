@@ -24,6 +24,12 @@ FIRST_SEARCHES = 6
 MORE_SEARCHES = 3
 PER_SEARCH = 30  # hits kept per search; enough to fill the largest text limit
 REORDERED = 20
+PREVIEW = 300  # characters of each text that the ordering step sees
+PASSAGE = 300  # further characters, from the passage that fits the question
+COMMON = frozenset(
+    "a about all an and any are as at be been by did do does for from had has have how in into is it its many much "
+    "not of on or our that the their them there they this to us was we were what when where which who why with".split()
+)
 
 
 @dataclass(frozen=True)
@@ -82,6 +88,24 @@ class RawSearch:
         return [Hit(k, self.by_id[k]) for k, _ in merged[:PER_SEARCH]]
 
 
+def _words(text: str) -> set[str]:
+    """Words that say something, without a plural s."""
+    return {w.rstrip("s") for w in re.findall(r"[^\W_]{2,}", text.lower()) if w not in COMMON}
+
+
+def preview(question: str, text: str) -> str:
+    """The start of a text, and the passage further down that shares most words with the question.
+
+    The start alone hides a detail deep in a long page, so the page would be passed over.
+    """
+    start, rest = text[:PREVIEW], text[PREVIEW:]
+    wanted = _words(question) - _words(start)
+    pieces = [p.strip() for p in re.split(r"(?<=[.!?|])\s+|\n+", rest) if p.strip()]
+    windows = [" ".join(pieces[i : i + 2])[:PASSAGE] for i in range(len(pieces))]
+    best = max(windows, key=lambda w: len(wanted & _words(w)), default="")
+    return f"{start} [...] {best}" if wanted & _words(best) else start
+
+
 def _queries(ai: Ai, role: str, prompt: str, most: int) -> list[str]:
     """Ask for a JSON list of searches."""
     return [str(q) for q in json_from(ai.ask(role, prompt), list) if str(q).strip()][:most]
@@ -97,10 +121,11 @@ WHOLE = (
 )
 
 
-def strong_search(side: Searcher, question: str, ai: Ai, *, combined: bool = False) -> list[Hit]:
+def strong_search(side: Searcher, question: str, ai: Ai, *, combined: bool = False, passages: bool = False) -> list[Hit]:
     """Split the question, look, search again for what is missing, then reorder.
 
     With ``combined``, the ordering step also learns how many documents each text was made from.
+    With ``passages``, it also sees the passage of each text that fits the question.
     """
     lists = [side.search(question)]
     for q in _queries(
@@ -112,7 +137,7 @@ def strong_search(side: Searcher, question: str, ai: Ai, *, combined: bool = Fal
     ):
         lists.append(side.search(q))
     texts = {h.key: h.text for hits in lists for h in hits}
-    seen = "\n".join(f"- {t[:300]}" for t in list(texts.values())[:REORDERED])
+    seen = "\n".join(f"- {t[:PREVIEW]}" for t in list(texts.values())[:REORDERED])
     for q in _queries(
         ai,
         "more",
@@ -135,7 +160,7 @@ def strong_search(side: Searcher, question: str, ai: Ai, *, combined: bool = Fal
 
     def order(query: str, pool: list[dict]) -> str:
         listing = "\n".join(
-            f"{i}: " + note(r["id"]) + r["text"][:300]
+            f"{i}: " + note(r["id"]) + (preview(query, r["text"]) if passages else r["text"][:PREVIEW])
             for i, r in enumerate(pool)
         )
         reply = ai.ask(
