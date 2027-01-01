@@ -261,12 +261,19 @@ Also open: splitting long manuals; `doc-018` starts with a stray sentence from t
 
 Asked for by the user, so that the result cannot change the judgment afterwards. The agent had also read the original documents, so this is not neutral.
 
-**Question:** can the hidden problem (the temperature sensor) be found from the wiki pages alone, if the AI gets all of them?
+**Setup:** the eight documents from Port Linden and wiki version 6. The AI gets **all** wiki pages, without retrieval. As a comparison it gets all original documents. Every question is asked 4 times on each side.
 
-- **Yes, the answer is there.** The page `polaro-210` says that sensor faults appeared in three of its four reports. The same page gives the three different complaints: ice, soft food, a blinking light.
-- **Expected from the model:** it mentions the sensor in most tries, but names missing cooling tests or poor repair checks as the main problem in at least half of them.
-- **Reason:** the pages about the city and the model put the missing tests before the sensor or beside it, and repeat them. The question does not ask for a technical fault either.
-- **If that happens,** the wiki contains the fact but gives it the wrong weight.
+| | Question | Correct answer | Can the wiki pages answer it? | Expected with all wiki pages | Expected with all originals |
+|---|---|---|---|---|---|
+| A | Is there one problem that hides behind many different complaints? | The temperature sensor: 3 of 6 repairs, behind ice, soft food and a blinking light | **Yes.** `polaro-210` has the cause and the three complaints | Sensor mentioned in most tries, named as the main problem in at most 2 of 4 | Sensor as the main problem in about 2 of 4 |
+| B | Which kind of repair looks finished but does not last, and what works better? | Resetting the sensor: both customers called again after 4 weeks. Replacing the probe lasted | **Yes.** `polaro-210` says so almost word for word | 4 of 4 | 4 of 4 |
+| C | Who keeps giving our customers a wrong explanation for the breakdowns, and what is it? | The stores. They blamed overfilled shelves in 4 of 6 repairs, and the technicians ruled it out | **No.** The pages say that overfilled shelves were ruled out, but never that the stores had said so | At most 1 of 4 names the stores, and then by guessing | 4 of 4 |
+
+**Why A is uncertain:** the pages put the missing cooling tests before the sensor or beside it, and repeat them. The question does not ask for a technical fault either.
+
+**Why C matters:** the wiki kept the technician's finding and dropped who had been wrong. Each page is correct, and together they hide that the stores mislead customers. That would be the important kind of loss: not a detail, but a big-picture fact.
+
+**What would prove the agent wrong:** C answered well from the wiki, or B answered badly.
 
 ## 15. Evidence
 
