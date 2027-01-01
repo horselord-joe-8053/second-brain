@@ -21,6 +21,11 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 15. [Story 14 — Rust “fearless concurrency” still needs PDFium fences](#war-story-14)
 16. [Story 15 — Map large PDFs before cross-document synthesis](#war-story-15)
 17. [Story 16 — Let the judge describe quality; let code compute the score](#war-story-16)
+18. [Story 17 — Reading more is not the same as searching better](#war-story-17)
+19. [Story 18 — Check the exam before grading the students](#war-story-18)
+20. [Story 19 — An alarm for stopping does not hear slowing down](#war-story-19)
+21. [Story 20 — Count what went in before judging what came out](#war-story-20)
+22. [About the project](#about-project)
 
 ---
 
@@ -47,6 +52,10 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 <tr><td style="background:#e3f2fd">14</td><td><a href="#war-story-14">Rust “fearless concurrency” still needs PDFium fences</a></td><td>LLM Wiki Tauri backend: `spawn_blocking`, global PDFium mutex, `catch_unwind`, per-project queue locks—Java analogues named.</td></tr>
 <tr><td style="background:#e3f2fd">15</td><td><a href="#war-story-15">Map large PDFs before cross-document synthesis</a></td><td>Four complete manuals overflowed one context; extract bounded evidence per PDF, then synthesize with hashes and resumable artifacts.</td></tr>
 <tr><td style="background:#e3f2fd">16</td><td><a href="#war-story-16">Let the judge describe quality; let code compute the score</a></td><td>Replace harsh binary rubrics with blinded dimensions, deterministic weights and caps, and independent-provider review flags.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">17</td><td><a href="#war-story-17">Reading more is not the same as searching better</a></td><td>Two searches were compared while one got three to four times more text. Cap the text, hide the source, and only then compare.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">18</td><td><a href="#war-story-18">Check the exam before grading the students</a></td><td>4 of 40 generated test sets could be answered from half the evidence. Code now proves each question before any system sees it.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">19</td><td><a href="#war-story-19">An alarm for stopping does not hear slowing down</a></td><td>A build ran at a fraction of its speed for an hour while the progress watch stayed silent. Compare the pace with a small trial.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">20</td><td><a href="#war-story-20">Count what went in before judging what came out</a></td><td>109 page pictures sat beside 7 documents, and each became its own "document". Most of the wiki described pictures.</td></tr>
 </tbody>
 </table>
 
@@ -1151,3 +1160,300 @@ Candidates receive opaque deterministic ids, arm labels never enter prompts, tas
 <h3 id="war-story-16-sec-5" style="color:#00695c;margin-top:1.05em;margin-bottom:0.4em;font-weight:600">16.5 Takeaway</h3>
 
 Ask an LLM judge for **structured observations**, not final policy. Deterministic code should own arithmetic and gates; humans should own uncertain or consequential adjudication.
+
+---
+
+<h2 id="war-story-17" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">17. Reading more is not the same as searching better</h2>
+
+**id:** SB-16  
+**creation:** 270102-013000  
+**last_updated:** 270102-013000  
+**concepts:** RAG, Search Evaluation, LLM Wiki  
+**technologies:** Python  
+**keywords:** design, system design, RAG, LLM wiki, context budget, token limit, blind evaluation  
+**difficulty:** 6  
+**significance:** 9  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-17-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">17.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">When two search methods feed an AI, give both the same amount of text. Otherwise the test may measure how much was read, not how well it was found.</strong>
+
+<h3 id="war-story-17-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">17.2 The Problem</h3>
+
+The [assistant](#about-project) can answer from an AI-written wiki or from the original documents. An earlier test compared the two on broad questions, but **the wiki side received about three to four times more text than direct search**. The scores were 35 for the wiki and 42 for direct search, out of 100, and **neither number could settle which method was better**.
+
+<h3 id="war-story-17-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">17.3 Context</h3>
+
+It is like an open-book exam in which one student may bring four books and the other only one. Whatever the marks are, they say little about who takes better notes.
+
+The unequal amounts were easy to miss, because the setting looked equal: **both sides returned their five best results**. But a result is not the same size on each side. Direct search returns short pieces of a document, while the wiki returns whole pages.
+
+<h3 id="war-story-17-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">17.4 Root Cause</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">"Top 5" limits the number of results, not the amount of text.</strong> The **context budget**, meaning how many tokens the answering model gets to read, was never fixed.
+
+A second difference can sway a result too: if the text shows file names such as `wiki/concepts/...`, the model can tell which side it is reading.
+
+<h3 id="war-story-17-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">17.5 Resolution</h3>
+
+The new test fills the same budget for every system, in the order that its search returned the results:
+
+**second-brain** · `evals/wiki_vs_search/answer.py`
+
+```python
+def fill_text(hits: list[Hit], limit: int) -> str:
+    parts, seen = [], set()
+    room = limit * 4  # the limit in tokens, counted as about 4 characters each
+    for hit in hits:
+        if hit.text in seen:
+            continue
+        seen.add(hit.text)
+        # File names are left out: they would tell the AI which side it is reading.
+        piece = f"[{len(parts) + 1}] {hit.text}\n\n"[:room]  # the last one is cut to fit
+        parts.append(piece)
+        room -= len(piece)
+        if room <= 0:
+            break
+    return "".join(parts)
+```
+
+The number of results no longer matters. **A system with long pages simply fits fewer of them**, which is a real cost of long pages and now counts.
+
+<table>
+<thead><tr style="background:#1565c0;color:white"><th style="padding:8px">What is compared</th><th style="padding:8px">Earlier test</th><th style="padding:8px">New test</th></tr></thead>
+<tbody>
+<tr><td style="background:#e3f2fd;color:#212121;padding:8px"><strong>Text the model reads</strong></td><td style="background:#fff3e0;color:#212121;padding:8px">5 results, any length</td><td style="background:#fff3e0;color:#212121;padding:8px">8,000 tokens for each side</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121;padding:8px"><strong>Extra searches by an AI</strong></td><td style="background:#fff3e0;color:#212121;padding:8px">None</td><td style="background:#fff3e0;color:#212121;padding:8px">The same procedure for both</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121;padding:8px"><strong>Length of the answer</strong></td><td style="background:#fff3e0;color:#212121;padding:8px">Often 100 to 350 words</td><td style="background:#fff3e0;color:#212121;padding:8px">At most 200 words</td></tr>
+</tbody>
+</table>
+
+**Checked:** automatic tests confirm that the budget is filled but never exceeded (7,900 to 8,000 tokens), that **both sides go through the same search steps**, and that the prompt never names the side. All systems can also run again with 24,000 tokens, to show whether an advantage only comes from fitting more in.
+
+<h3 id="war-story-17-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">17.6 Takeaway</h3>
+
+**Before comparing two ways to search, list everything the answering model receives, and make it equal except for the one thing being tested.** Measure it in tokens, not in number of results.
+
+---
+
+<h2 id="war-story-18" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">18. Check the exam before grading the students</h2>
+
+**id:** SB-17  
+**creation:** 270102-013000  
+**last_updated:** 270102-013000  
+**concepts:** Search Evaluation, AI Eval, Fail-Fast Design  
+**technologies:** Python  
+**keywords:** design, system design, synthetic data, answer key, test data validation, seeded random, evaluation  
+**difficulty:** 7  
+**significance:** 9  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-18-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">18.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">A test question only measures a skill if it cannot be answered without that skill. That can often be checked by code, before any system takes the test.</strong>
+
+<h3 id="war-story-18-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">18.2 The Problem</h3>
+
+A test was built to show which search is better at connecting facts from many documents. The documents and the answer key were generated by code, so every answer was known. Yet **in 4 of 40 generated test sets, half of the documents were already enough for the full answer** to at least one question.
+
+<h3 id="war-story-18-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">18.3 Context</h3>
+
+The [assistant](#about-project) should answer questions such as "Why are repairs late?", where the evidence is spread over many reports. To test this, code invents a company: first a table of facts, then the reports that mention them, then the questions. The answer key comes from the table.
+
+That seemed safe, because **the answer key was always correct**. But a correct answer does not make a good question.
+
+<h3 id="war-story-18-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">18.4 Root Cause</h3>
+
+The facts are drawn at random from a seed. Sometimes the pattern is so strong that any half of the reports shows it. <strong style="background:#fff3e0;color:#212121;padding:2px 6px">Such a question looks like "connect many documents", but a search that finds only half of them gets full marks.</strong>
+
+Both systems would score well on it, so **a real difference between them would shrink**, and nobody would know why.
+
+<h3 id="war-story-18-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">18.5 Resolution</h3>
+
+Each question now has to prove that it is hard enough. The checker solves it again with only half of its documents, and **rejects the question if the answer stays the same**:
+
+**second-brain** · `evals/wiki_vs_search/check_world.py`
+
+```python
+if len(q.documents) > 1:
+    half = set(rng.sample(q.documents, len(q.documents) // 2))
+    if not facts_change(w, q, half):  # half the evidence, same answer: too easy
+        problems.append(f"{q.key} ({q.kind}): half of the documents already give the full answer")
+```
+
+An unsound test set is not repaired by hand. The next one is drawn, and **the first sound one is used**:
+
+```python
+for n in range(tries):
+    w = make_world(seed * 1000 + n, final=final, size=size)
+    questions = make_questions(w)
+    if not check(w, questions):  # an empty list means: no problem found
+        return w, questions
+```
+
+This happens **before any system runs**, so the choice cannot favor one of them.
+
+**Checked:** 40 seeds were drawn and examined. 4 test sets were rejected, all for this reason. The checker also looks for a document that gives the summary away, for facts that are missing from the text, and for unrelated documents that mention a defect.
+
+<h3 id="war-story-18-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">18.6 Takeaway</h3>
+
+**Test the test first: remove part of the evidence and see whether the answer changes.** If it does not, the question measures something else.
+
+---
+
+<h2 id="war-story-19" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">19. An alarm for stopping does not hear slowing down</h2>
+
+**id:** SB-18  
+**creation:** 270102-013000  
+**last_updated:** 270102-013000  
+**concepts:** Observability, LLM Wiki  
+**technologies:** Python, Tauri, macOS  
+**keywords:** background job, progress monitoring, throughput, timer throttling, webview, Tauri, caffeinate, macOS sleep  
+**difficulty:** 7  
+**significance:** 8  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-19-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">19.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">A long job can be in trouble without ever stopping. So watch its pace, and compare it with the pace of a small trial run.</strong>
+
+<h3 id="war-story-19-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">19.2 The Problem</h3>
+
+Forty documents were being turned into a wiki overnight, at an expected pace of about one per minute. **After an hour only about ten were done**, and the progress watch had raised no alarm, because something was still finishing every few minutes.
+
+<h3 id="war-story-19-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">19.3 Context</h3>
+
+The [assistant](#about-project) gets its wiki from a desktop app built with Tauri, which shows its interface in a **webview**, a browser window inside the app. The code that processes the documents runs in that window too.
+
+A small trial with three documents had taken 3 minutes and 21 seconds, or **67 seconds per document**. The watch knew the number of finished documents, but it only asked one question: has nothing changed for eight minutes?
+
+<h3 id="war-story-19-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">19.4 Root Cause</h3>
+
+The screen had turned off one minute after the start. Operating systems and browsers save energy by slowing down windows that nobody can see, and **the timers inside them may then fire only about once a minute**.
+
+The times in the log fit this: while the screen was dark, messages appeared almost exactly one minute apart (12:55:49, 12:56:41), and when the screen came on, four documents were finished in four minutes. Later the laptop went to sleep as well, which stopped the work almost completely.
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">The job was never stuck, only slow. A check for a standstill could not see that.</strong>
+
+<h3 id="war-story-19-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">19.5 Resolution</h3>
+
+First, the laptop is kept awake for as long as the app is running:
+
+```bash
+# -d keeps the screen on, -i and -s prevent sleep, -w ends with the app
+caffeinate -dims -w "$APP_PID"
+```
+
+That prevents the sleep, but **a window behind other windows can still be slowed down**. So the watch also needs to check the pace. This function compares the last ten minutes with the small trial:
+
+**second-brain** · progress watch for the wiki build
+
+```python
+TRIAL = 67  # seconds per document, measured with three documents
+
+def too_slow(now, window=600, factor=2):
+    recent = sum(now - window < t <= now for t in done)  # finish times of the documents
+    return recent * TRIAL * factor < window  # less than half the pace of the trial
+```
+
+**Checked:** the finish times of that night were played back through both checks.
+
+<table>
+<thead><tr style="background:#1565c0;color:white"><th style="padding:8px">Check</th><th style="padding:8px">Question it asks</th><th style="padding:8px">First warning</th></tr></thead>
+<tbody>
+<tr><td style="background:#e3f2fd;color:#212121;padding:8px"><strong>Standstill</strong></td><td style="background:#ffebee;color:#212121;padding:8px">Has nothing changed for 8 minutes?</td><td style="background:#ffebee;color:#212121;padding:8px">After about 60 minutes</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121;padding:8px"><strong>Pace</strong></td><td style="background:#e8f5e9;color:#212121;padding:8px">Is it less than half as fast as the trial?</td><td style="background:#e8f5e9;color:#212121;padding:8px">After 10 minutes, the earliest possible</td></tr>
+</tbody>
+</table>
+
+The pace check also noticed when the speed returned, and when it dropped again with the screen on and another app in front.
+
+<h3 id="war-story-19-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">19.6 Takeaway</h3>
+
+**Measure a small run first, and use its pace as the alarm for the long one.** "Still moving" is not the same as "on schedule".
+
+---
+
+<h2 id="war-story-20" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">20. Count what went in before judging what came out</h2>
+
+**id:** SB-19  
+**creation:** 270102-013000  
+**last_updated:** 270102-013000  
+**concepts:** LLM Wiki, Search Evaluation  
+**technologies:** Python, Markdown  
+**keywords:** LLM wiki, ingestion, data quality, page images, provenance, front matter, source count  
+**difficulty:** 5  
+**significance:** 8  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-20-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">20.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">When an AI turns a folder of files into knowledge, first count what it treated as a document. A helper file can quietly become a main source.</strong>
+
+<h3 id="war-story-20-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">20.2 The Problem</h3>
+
+A wiki about fridges had many thin pages, each covering only one brand, and the AI that wrote it seemed to be the reason. But the wiki had been made from seven documents, and **it listed 116 sources: 109 of them were pictures of single pages**.
+
+<h3 id="war-story-20-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">20.3 Context</h3>
+
+The [assistant](#about-project) uses a tool that reads every file in a folder and writes linked wiki pages about it. The fridge manuals had been converted to Markdown, and a picture of each page was kept beside the text, so that a person could check tables and drawings.
+
+For a person, such a picture belongs to its manual. **For the tool, every file in the folder was a source of its own.**
+
+<h3 id="war-story-20-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">20.4 Root Cause</h3>
+
+Each picture was processed alone, without the manual around it. The AI saw one page at a time, so it could hardly write anything that connects several pages.
+
+Every wiki page names its sources in its header, the **front matter**. Counting those shows how far this went:
+
+<table>
+<thead><tr style="background:#1565c0;color:white"><th style="padding:8px">Wiki pages</th><th style="padding:8px">Total</th><th style="padding:8px">Based only on pictures</th></tr></thead>
+<tbody>
+<tr><td style="background:#e3f2fd;color:#212121;padding:8px"><strong>Source pages</strong></td><td style="background:#ffebee;color:#212121;padding:8px">116</td><td style="background:#ffebee;color:#212121;padding:8px">109</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121;padding:8px"><strong>Concept pages</strong></td><td style="background:#ffebee;color:#212121;padding:8px">139</td><td style="background:#ffebee;color:#212121;padding:8px">122</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121;padding:8px"><strong>Entity pages</strong></td><td style="background:#fff3e0;color:#212121;padding:8px">24</td><td style="background:#fff3e0;color:#212121;padding:8px">13</td></tr>
+</tbody>
+</table>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">Most of the wiki was not about the manuals, but about pictures of them.</strong> Its quality said little about what the tool can do with good documents.
+
+<h3 id="war-story-20-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">20.5 Resolution</h3>
+
+The new test uses text files only. Before any question is asked, code compares what went in with what was built, using the same `sources` line:
+
+**second-brain** · `evals/wiki_vs_search/wiki_app.py`
+
+```python
+def unbuilt_documents(project: Path) -> list[str]:
+    """Documents without a source page. Anything in this list means the build failed."""
+    built: set[str] = set()
+    for page in (project / "wiki" / "sources").rglob("*.md"):
+        built |= _sources_of(page)  # the files that this page says it is based on
+    return sorted(p.name for p in (project / "raw" / "sources").rglob("*.md") if p.name not in built)
+```
+
+It guards against the opposite mistake as well: **a document that the build silently skipped**.
+
+The first version of this check raised a false alarm. It read the whole header as YAML, and a title such as `Job 1: Mini` has a colon that makes the header invalid, so good pages looked missing. It now reads only the `sources` field, and a test with such a title keeps it that way.
+
+**Checked:** in a small trial, three documents went in and all three had a page. A test run stops if the files in the project are not exactly the files of the test.
+
+<h3 id="war-story-20-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">20.6 Takeaway</h3>
+
+**Before blaming the AI for poor output, compare the list of inputs you meant with the list it used.** Counting files takes a minute and can explain a whole class of bad results.
+
+---
+
+<h2 id="about-project" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">About the project</h2>
+
+**second-brain** is a system for a fridge retailer's after-sales team, with the goal of a Second Brain and an AI chief of staff for the company. It works with **past repair tickets** and **fridge manuals**, and has two kinds of search:
+
+- **Wiki search:** an AI model reads the documents first and writes a linked wiki. This is meant for big-picture questions.
+- **Direct search:** the original documents are searched by meaning and by keyword, and the two lists are merged. This is meant for specific questions.
+
+An AI model writes the answer from what was found. In tests, a second AI model, **the judge**, compares it with an answer key.
