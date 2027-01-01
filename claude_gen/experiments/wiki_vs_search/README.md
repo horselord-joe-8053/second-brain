@@ -360,7 +360,10 @@ An answer counts as **right** if it has the core fact. The other facts only chan
 2. **If the wiki dropped a fact, it is gone.** 0 of 12 on the hard questions, against 12 of 12 from the originals. The loss happens when the pages are written.
 3. **The wiki's answer to question 10 can be harmful.** In 3 of 4 tries it did not stop at "not stated" but discussed whether the technicians' diagnosis was wrong. The technicians were the ones who were right; the stores were wrong.
 4. **Question 4 is a bad question.** All 8 answers named the missing cooling tests, 5 of 6 repairs, also with all originals in view. That is a defensible answer, and more frequent than the sensor (3 of 6). The expected answer was too narrow. The same question was q02 in E10 and the subject of E11, so the low scores there say little about retrieval or about the wiki.
-5. **The judge misses correct answers.** It marked 10 of 96 correct answers as wrong: 3 from the wiki, 7 from the originals. Example: "Repairs for customers in Port Linden cost $796 in total" was marked wrong for the fact "They cost 796 dollars in total". All answers marked wrong were read in full or in their first lines; no wrong answer marked as right was seen. Earlier experiments used the same judge, so their scores may be wrong by a similar amount, and small differences there mean nothing.
+5. **Our own program threw away correct verdicts.** 10 of 96 correct answers counted as wrong: 3 from the wiki, 7 from the originals. *First explanation, wrong:* the judge is unreliable. *Real cause, measured:* the judge sometimes replied with the **numbers of the findings**, `{"facts_found": [1, 4]}`, instead of the names of the facts. The program ignored every unknown name, and a test even demanded that, so a correct verdict became a silent zero.
+   - **Repair:** the judge must give every fact a 1 or a 0. A reply in another shape is asked again, and after three tries it is an error, never a zero. Two new tests.
+   - **Check:** the repaired judge agrees with the agent's reading in 93 of 96 answers, before it was 86. The last three are question 12, where the agent's own wording "3 of the 6 visits" did not fit the correct answer "3 of 8 documents".
+   - **Consequence:** E04 to E10 used the old program. Their scores are probably too low on both sides, by an unknown amount, and the replies of the judge were not saved.
 
 **Limits:** the corrected count was made by the agent, who also wrote the questions and the predictions. The hard questions were chosen because the facts were lost. Eight short documents fit completely into the context, which favors the originals.
 
@@ -368,7 +371,38 @@ An answer counts as **right** if it has the core fact. The other facts only chan
 
 **The user's objection (same day):** this is too narrow. It may suit emails or repair reports and improve exactly these three questions, but the wiki takes in all kinds of material. It must not lose its generality. So the fix is open again, and any new one must also be tested on a different kind of document.
 
-**Next:** repair the judge before any further comparison.
+**Why the small remarks were lost, found later the same day:** the wiki's rules for short pages say "Leave out routine steps and courtesies". The agent had added that rule in E06. So the losses in questions 11 and 12 are *likely* the price of short pages. For question 10 the rules already said "Report what the source says, and who says it", and the AI did not follow it.
+
+**The user's better version of the fix:** a rule that applies only when it fits. General form: *if a source reports a claim that someone disputes or disproves, keep who made it.* It is tested in N8, after the comparison below, and kept only if a manual, a contract and an email thread do not get worse.
+
+### E13: RAG, wiki and hybrid when the AI sees little (2027-01-02, written before the test)
+
+**Why now:** the user does not want to wait for a large collection to learn something about the hypothesis. Instead of adding documents, **we let the AI see less**: 550 tokens, about a quarter of the eight originals, so about two documents.
+
+**Setup:** systems 2 and 4 as before, and for the first time a **hybrid**: half of the same budget from each side. 18 questions, 3 tries, 162 answers. The wiki is version 6, unchanged.
+
+**Questions:** the twelve of E12 and six about details. Question 4 now asks for a *technical* fault. The facts of 11 and 12 name the number of visits without "of 6". The detail questions were written from the originals, without looking up whether the wiki has the answer.
+
+| | Detail question | Correct answer |
+|---|---|---|
+| 13 | What did we charge for job 7268? | 110 dollars |
+| 14 | Why does order 26873 arrive late? | Customs papers are missing |
+| 15 | What was broken in the fridge of job 6380? | Water marks on the circuit board |
+| 16 | When does the music stop at the summer party? | At ten |
+| 17 | How long do we have to report missing items from order 26873? | Ten working days |
+| 18 | What did the customer of job 4476 complain about? | Food in the lower drawer went soft |
+
+**Prediction, right answers:**
+
+| Questions | RAG | Wiki | Hybrid | Why |
+|---|---|---|---|---|
+| Big picture, 1 to 9 (27 answers) | 10 | **19** | 16 | RAG sees two of six repairs. A wiki page has already put them together |
+| Lost in the wiki, 10 to 12 (9 answers) | **4** | 0 | 3 | One report is enough for question 10. Counting three visits is hard with two documents |
+| Details, 13 to 18 (18 answers) | **18** | 14 | 17 | One document has the answer. The wiki may have dropped some |
+
+**What would speak against the hypothesis:** RAG is as good as the wiki, or better, on the big-picture questions.
+
+**What this cannot show:** finding the right text among thousands of files, or long documents with many chunks. The agent knows the documents and wrote the questions, and questions 1 to 9 were written after reading the wiki. So the result is a signal, not proof.
 
 ## 15. Evidence
 
