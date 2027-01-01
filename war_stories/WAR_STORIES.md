@@ -25,7 +25,10 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 19. [Story 18 — Check the exam before grading the students](#war-story-18)
 20. [Story 19 — An alarm for stopping does not hear slowing down](#war-story-19)
 21. [Story 20 — Count what went in before judging what came out](#war-story-20)
-22. [About the project](#about-project)
+22. [Story 21 — A spending limit must outlive the program](#war-story-21)
+23. [Story 22 — A missing certificate is no reason to stop checking](#war-story-22)
+24. [Story 23 — Not every build needs its debugging information](#war-story-23)
+25. [About the project](#about-project)
 
 ---
 
@@ -56,6 +59,9 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 <tr><td style="background:#e3f2fd;color:#212121">18</td><td><a href="#war-story-18">Check the exam before grading the students</a></td><td>4 of 40 generated test sets could be answered from half the evidence. Code now proves each question before any system sees it.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">19</td><td><a href="#war-story-19">An alarm for stopping does not hear slowing down</a></td><td>A build ran at a fraction of its speed for an hour while the progress watch stayed silent. Compare the pace with a small trial.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">20</td><td><a href="#war-story-20">Count what went in before judging what came out</a></td><td>109 page pictures sat beside 7 documents, and each became its own "document". Most of the wiki described pictures.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">21</td><td><a href="#war-story-21">A spending limit must outlive the program</a></td><td>A limit kept in memory starts again at zero after every restart. Keep the amount in a file, and check before the call.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">22</td><td><a href="#war-story-22">A missing certificate is no reason to stop checking</a></td><td>Every request failed, although the network was fine. The Python installation simply had no list of trusted certificates.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">23</td><td><a href="#war-story-23">Not every build needs its debugging information</a></td><td>A Rust debug build passed 10 GB before it was finished. One local setting reduced the whole folder to 5.9 GB.</td></tr>
 </tbody>
 </table>
 
@@ -1446,6 +1452,192 @@ The first version of this check raised a false alarm. It read the whole header a
 <h3 id="war-story-20-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">20.6 Takeaway</h3>
 
 **Before blaming the AI for poor output, compare the list of inputs you meant with the list it used.** Counting files takes a minute and can explain a whole class of bad results.
+
+---
+
+<h2 id="war-story-21" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">21. A spending limit must outlive the program</h2>
+
+**id:** SB-20  
+**creation:** 270102-013000  
+**last_updated:** 270102-013000  
+**concepts:** Fail-Fast Design  
+**technologies:** Python  
+**keywords:** design, system design, LLM API cost, spending limit, token pricing, resumable run, worst-case estimate  
+**difficulty:** 4  
+**significance:** 7  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-21-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">21.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">A spending limit is only real if it is checked before the money is spent, and if it remembers earlier runs.</strong>
+
+<h3 id="war-story-21-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">21.2 The Problem</h3>
+
+A test sends many paid requests to AI models, and it can be stopped and continued later. **A limit kept only in memory would start at zero again after each restart**, so three runs with a limit of 2.50 dollars could cost 7.50.
+
+<h3 id="war-story-21-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">21.3 Context</h3>
+
+It is like a monthly budget that is forgotten every time the wallet is closed.
+
+The tests of the [assistant](#about-project) ask several systems the same questions, and a second model scores each answer. Saved answers are skipped when a run continues. **That makes restarts normal**, which is exactly when a simple counter fails.
+
+<h3 id="war-story-21-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">21.4 Root Cause</h3>
+
+Two things are easy to get wrong:
+
+- **Where the amount is kept.** A variable lives as long as the program, but the bill does not.
+- **When the limit is checked.** The price of a call is known only afterwards, because the length of the reply is not known before. <strong style="background:#fff3e0;color:#212121;padding:2px 6px">A check after the call can only report that the limit has been passed.</strong>
+
+<h3 id="war-story-21-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">21.5 Resolution</h3>
+
+The amount is kept in a file beside the answers, and every call must first fit in what is left, **at its highest possible price**:
+
+**second-brain** · `evals/wiki_vs_search/real_ai.py`
+
+```python
+def __init__(self, limit: float, file: Path) -> None:
+    self.limit, self.file, self.lock = limit, file, threading.Lock()
+    # An earlier run may already have spent something.
+    self.spent = float(json.loads(file.read_text())["usd"]) if file.exists() else 0.0
+
+def reserve(self, most: float) -> None:
+    if self.spent + most > self.limit:  # checked before the call is sent
+        raise LimitReached(f"{self.spent:.2f} of {self.limit:.2f} USD spent")
+
+def charge(self, usd: float) -> None:
+    with self.lock:
+        self.spent += usd  # the real price, from the token counts in the reply
+        self.file.write_text(json.dumps({"usd": self.spent}))
+```
+
+The highest price comes from the length of the question plus the largest reply that is allowed. That is another reason to **set a maximum for the output tokens**.
+
+This version suits calls that are sent one after another. With parallel calls, the reserved amount would also have to be counted while a call is still open.
+
+**Checked:** a test sets a limit of 0.001 dollars and confirms that **no request leaves the program**. Another opens the file again, as a restarted run would, and finds the amount already spent.
+
+<h3 id="war-story-21-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">21.6 Takeaway</h3>
+
+**Check the worst case before each paid call, and store the running total where a restart cannot erase it.**
+
+---
+
+<h2 id="war-story-22" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">22. A missing certificate is no reason to stop checking</h2>
+
+**id:** SB-21  
+**creation:** 270102-013000  
+**last_updated:** 270102-013000  
+**concepts:** Fail-Fast Design  
+**technologies:** Python, macOS  
+**keywords:** TLS, certificate authority, CERTIFICATE_VERIFY_FAILED, python.org installer, OpenSSL, urllib, ssl.SSLContext  
+**difficulty:** 4  
+**significance:** 6  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-22-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">22.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">When a secure connection fails on one computer only, the list of trusted certificates is often missing. Give the program that list; do not switch the check off.</strong>
+
+<h3 id="war-story-22-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">22.2 The Problem</h3>
+
+The first real request to an AI service failed with **`CERTIFICATE_VERIFY_FAILED`**. The same address worked from other programs on the same Mac, so neither the network nor the service was the problem.
+
+<h3 id="war-story-22-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">22.3 Context</h3>
+
+Before sending a secret key, a program checks that the server really is who it claims to be. For that it needs a list of certificate authorities that it trusts.
+
+The tests of the [assistant](#about-project) call the service with `urllib` from Python's standard library, which **depends on the list that the Python installation offers**.
+
+<h3 id="war-story-22-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">22.4 Root Cause</h3>
+
+On a Mac, Python from python.org brings its own OpenSSL and does not use the list of the system by itself. <strong style="background:#fff3e0;color:#212121;padding:2px 6px">The list was empty, so no server at all could be trusted.</strong>
+
+Advice found online often suggests turning verification off. That removes the error, but then **the API key could be sent to anyone who answers**.
+
+<h3 id="war-story-22-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">22.5 Resolution</h3>
+
+The program now looks whether the list is empty, and only then loads the one that macOS already has:
+
+**second-brain** · `evals/wiki_vs_search/real_ai.py`
+
+```python
+def certificates() -> ssl.SSLContext:
+    context = ssl.create_default_context()  # verification stays on
+    if not context.cert_store_stats()["x509_ca"] and Path("/etc/ssl/cert.pem").exists():
+        context.load_verify_locations("/etc/ssl/cert.pem")
+    return context
+```
+
+**Checked:** the real requests went through, and a test makes sure that nobody takes the shortcut later:
+
+**second-brain** · `tests/wiki_vs_search/test_real_ai.py`
+
+```python
+def test_certificates_are_found_and_checked() -> None:
+    context = certificates()
+    assert context.cert_store_stats()["x509_ca"] > 0
+    assert context.check_hostname and context.verify_mode.name == "CERT_REQUIRED"
+```
+
+<h3 id="war-story-22-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">22.6 Takeaway</h3>
+
+**Repair the trust list, never the check.** Then add a test that fails if verification is ever turned off.
+
+---
+
+<h2 id="war-story-23" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">23. Not every build needs its debugging information</h2>
+
+**id:** SB-22  
+**creation:** 270102-013000  
+**last_updated:** 270102-013000  
+**concepts:** Native Libraries  
+**technologies:** Rust, Tauri, Cargo  
+**keywords:** Rust, Cargo, debug info, dev profile, disk space, build artifacts, Tauri, .git/info/exclude  
+**difficulty:** 3  
+**significance:** 5  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-23-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">23.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">A debug build can be far larger than the program itself, because it stores information for a debugger. If nobody will use one, leave that information out.</strong>
+
+<h3 id="war-story-23-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">23.2 The Problem</h3>
+
+A desktop app had to be compiled on a laptop with little free space. **The compiled files passed 10 GB before the app was finished**, and the build was stopped to keep the disk from filling up.
+
+<h3 id="war-story-23-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">23.3 Context</h3>
+
+The [assistant](#about-project) gets its wiki from a desktop app written in Rust with Tauri. The app was only needed as it is, to be run and not to be changed or debugged.
+
+Its start script uses a normal development build, and Cargo, the build tool of Rust, keeps **debugging information for the program and for every library it uses**.
+
+<h3 id="war-story-23-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">23.4 Root Cause</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">The space went to a feature that this task did not need.</strong> Debugging information links the compiled code to its source lines, and a Tauri app pulls in hundreds of libraries, each with its own share.
+
+<h3 id="war-story-23-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">23.5 Resolution</h3>
+
+Cargo reads settings from the project folder, so one small file was enough:
+
+**llm-wiki** · `src-tauri/.cargo/config.toml` (local only)
+
+```toml
+[profile.dev]
+debug = false  # no debugging information; the app behaves the same
+```
+
+The file is listed in `.git/info/exclude`, which works like `.gitignore` but stays on one computer. **The project itself is unchanged**, so other developers keep their debugging information.
+
+Changing this setting compiles everything once more, so it is best done before the first build.
+
+**Checked:** the full build finished in about four minutes, the app started, and the folder holds 5.9 GB. Messages about a crash will have less detail, which is the price of this choice.
+
+<h3 id="war-story-23-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">23.6 Takeaway</h3>
+
+**Before a large build on a small disk, ask what the result is for.** A build that is only run does not need what a debugger needs.
 
 ---
 
