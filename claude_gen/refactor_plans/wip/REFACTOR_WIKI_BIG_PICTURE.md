@@ -329,7 +329,10 @@ This order replaces going straight to phase 5. Phases 5 to 9 stay below as the l
 - [x] **Step 2b.** The rule of D16 is built in (E16), together with causes in the first paragraph and proper names only. Who made a wrong claim is still often lost (question q04). The check on a manual is still open; a contract and an email thread were part of the festival exam
 - [x] **Step 2c.** Exams with the software frozen: unseen fridge documents, wiki 74 and RAG 35; festival with mixed documents, 68 and 63 (E16)
 - [x] **Step 2d.** One page per thing, no dictionary definitions, an overview of everything, which the search knows about (E17, E18)
-- [ ] **Step 2e.** Third subject with similar documents, frozen again (E19)
+- [x] **Step 2e.** Third subject with similar documents, frozen again (E19): wiki 62, RAG 46, less than predicted. The wiki invented who paid; a rule reduced that but did not cure it (E20)
+- [ ] **Step 2g.** Three builds per exam. Builds of the same documents differ a lot, and no range so far includes that. Needs disk space
+- [ ] **Step 2h.** Compare every new source page with its original before other pages are made from it
+- [ ] **Step 2i.** Order wiki pages by their best matching passage, not by their first 300 characters
 - [ ] **Step 2f.** A better hybrid. Two ways of sharing the budget were not better than the wiki alone at 550 tokens. Next idea: decide per question which leg gets the space, which is the router that was set aside. Needs a talk with the user
 - [ ] **Step 3.** 8 long documents of different kinds, about 10% visible. Needs splitting of long files in the wiki, and the user's OK
 - [ ] **Step 4.** Hundreds of documents, then the final proof on unseen ones (phases 5 to 9), only if the small steps support it

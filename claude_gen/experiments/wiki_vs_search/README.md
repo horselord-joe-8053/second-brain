@@ -28,7 +28,7 @@ Hypothesis:         the wiki wins on big-picture questions
 
 **A condition for every fix: it must stay general.** The wiki will take in all kinds of material, not only repair reports. A fix that only helps the questions or documents of a test does not count, even if the scores rise.
 
-**Where it stands:** neither proven nor disproven. Results with 8 documents go both ways, and most of the text still fits into the context, which is not yet a realistic contest for RAG.
+**Where it stands (after E20):** supported, not proven. In three exams with frozen software the wiki was ahead on big-picture questions each time, clearly in one of them. RAG was as good or better on details. Each exam used only one build of the wiki, and builds differ. Details: "Where things stand after E12 to E20", before chapter 15.
 
 ## Chapters
 
@@ -711,6 +711,37 @@ Same wiki as in the fridge exam, and only the overview was added. It was written
 
 The cottages are now used for tuning. **Prediction:** no page says any more that guests paid for a repair. g1 rises above 0, and the details return to at least 11 of 12.
 
+#### E20, result: both predictions mostly failed
+
+72 answers. RAG was not run again; its values are from E19.
+
+| | RAG (E19) | Wiki, E19 | Wiki, E20 | Hybrid, E19 | Hybrid, E20 |
+|---|---|---|---|---|---|
+| Big picture, average score | 46 | 62 | 65 | 58 | 56 |
+| Details, main fact right of 12 | 12 | 9 | **6** | 12 | 11 |
+
+- **Invented payers:** pages that name the guests as payer fell from 7 to 1. But "refunded €120 of the €180 charge" is still on several pages.
+- **g1 rose only from 0 to 17.** The 180 euros are still not recognized as Roofline's bill. Now the page often says just "the €180 charge", and **g7 fell from 100 to 22** for the same reason.
+- **Details got worse, not better.** The overview was still first in two of three tries for the life jacket. The AI that orders results sees 300 characters of each page, and no preview mentions a life jacket. RAG finds it because its similarity search compares the whole text. The hybrid keeps the details, because it reads originals.
+
+**The important limit: a wiki built twice from the same documents is not the same wiki.** g7 and g5 changed by 78 and 50 points between two builds. The ranges in this notebook are calculated over questions only and **do not contain this variation**. Every exam was made with one build. So "+39 (19 to 59)" for the fridge documents holds for that one wiki, and a second build could differ. Before a final claim, each exam needs at least three builds.
+
+### Where things stand after E12 to E20
+
+| Exam, software frozen | Documents | RAG | Wiki | Difference (95%, one build) |
+|---|---|---|---|---|
+| Fridges, unseen | similar | 35 | 74 | +39 (+19 to +59) |
+| Cottages | similar | 46 | 62 | +17 (−10 to +44) |
+| Festival | mixed | 63 | 68 | +4 (−1 to +10) |
+
+Big-picture questions only. The wiki was ahead in all three, clearly in one.
+
+1. **The hypothesis is supported, not proven:** the wiki tends to win when many similar documents must be added up and do not fit into the budget.
+2. **RAG is better or equal for details**, and it cannot inherit an error from a summary.
+3. **The hybrid is the right goal, but not solved.** At 550 tokens there is no room for both. It was ahead over all questions of the cottages exam, and behind the wiki on the big-picture questions of the other two.
+
+**Next, in this order:** (1) three builds per exam, to learn how much luck is in a build; (2) compare each new source page with its original and correct it before other pages use it; (3) the wiki search should order by the best matching passage, not by the first 300 characters; (4) let the question decide how the hybrid shares its space.
+
 ## 15. Evidence
 
 Everything is made up, so nothing here is confidential. Each line of an answer file is one answer: question, system, score, facts found, and the full text of the answer.
@@ -747,6 +778,8 @@ The code is on the branch `feature/librarian-routing` here (test) and `feature/p
 | A smaller piece can forget what it belongs to | E14 | 33 |
 | Search finds the best few, a total needs them all | E16 | 34 |
 | To compare things, see them side by side | E15 | 35 |
+| A mistake in a summary is copied, not corrected | E19, E20 | 37 |
+| **Building twice gives two different wikis** | E20 | wait until it is measured |
 | **Save what was read, not only what was answered** | E11 | not written |
 | **Doubts in a summary can become the answer** | E11 | wait for N2 |
 

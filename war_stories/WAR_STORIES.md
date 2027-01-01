@@ -41,7 +41,8 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 35. [Story 34 — A search finds the best few, but a total needs them all](#war-story-34)
 36. [Story 35 — To compare things, you have to see them side by side](#war-story-35)
 37. [Story 36 — A part that looks complete is easily taken for the whole](#war-story-36)
-38. [About the project](#about-project)
+38. [Story 37 — A mistake in a summary is copied, not corrected](#war-story-37)
+39. [About the project](#about-project)
 
 ---
 
@@ -88,6 +89,7 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 <tr><td style="background:#e3f2fd;color:#212121">34</td><td><a href="#war-story-34">A search finds the best few, but a total needs them all</a></td><td>When every document counts, picking some of them gives a confident wrong total. Adding them up beforehand helped a lot, but only for that kind of question.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">35</td><td><a href="#war-story-35">To compare things, you have to see them side by side</a></td><td>One or two complete pages filled the whole space that the model could read. Showing the first paragraph of several pages made comparisons possible.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">36</td><td><a href="#war-story-36">A part that looks complete is easily taken for the whole</a></td><td>A perfect overview page changed nothing, until the search was told what it covers. Before that, a true answer about one model was passed off as true for the company.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">37</td><td><a href="#war-story-37">A mistake in a summary is copied, not corrected</a></td><td>An AI filled in who had paid a bill. The guess then appeared on seven pages and looked like a fact with many sources.</td></tr>
 </tbody>
 </table>
 
@@ -2525,6 +2527,62 @@ The overview also takes space: three of the other questions lost 6 to 20 points.
 <h3 id="war-story-36-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">36.6 Takeaway</h3>
 
 **An exact number can hide a wrong base.** When an answer says "0 of 5", ask: five of how many? And when a program chooses between texts, tell it not only what each text is about, but how much it covers.
+
+---
+
+<h2 id="war-story-37" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">37. A mistake in a summary is copied, not corrected</h2>
+
+**id:** SB-36  
+**creation:** 270102-070500  
+**last_updated:** 270102-070500  
+**concepts:** LLM Wiki, Knowledge Compilation, Data Quality  
+**technologies:** TypeScript, LLM Wiki  
+**keywords:** pronoun resolution, hallucination, error propagation, derived data, provenance, ingest prompt  
+**difficulty:** 7  
+**significance:** 9  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-37-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">37.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">When one summary is built from another, a wrong guess at the start can look better confirmed with every copy. Check the first summary against the original, not the pages against each other.</strong>
+
+<h3 id="war-story-37-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">37.2 The Problem</h3>
+
+A report said: "He asked for 95 euros. The guests were quite annoyed." The AI-written wiki said: **"The guests paid 95 euros for the repair."** Nobody had written that. It was the plumber who asked, and the report does not name the payer.
+
+<h3 id="war-story-37-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">37.3 Context</h3>
+
+The [assistant](#about-project) has a wiki that an AI writes in layers. Each document gets a page. From these pages it then writes pages about houses, companies and people, and an overview of everything.
+
+It is like a rumour: by the time you have heard it from five people, it sounds certain, although all five heard it from the same one.
+
+<h3 id="war-story-37-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">37.4 Root Cause</h3>
+
+The model had filled a gap with a plausible guess. In a second report, "They charged 180 euros" became "The guests were charged €180".
+
+**Two wrong sentences on two document pages ended up on seven pages**, including the overview. The later steps never see the original, so they could not notice. One result was that the 180 euros no longer counted as a repair of that house, and the question about the most expensive house was answered wrongly every time.
+
+<h3 id="war-story-37-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">37.5 Resolution</h3>
+
+The instruction that every writing step shares now forbids filling such gaps:
+
+**llm-wiki** · `src/lib/page-length.ts`
+
+```typescript
+"Report what the source says, and who says it. ... " +
+// a missing actor stays missing
+"Say who paid, received or did something only as the source says it: " +
+"if it names nobody, or a pronoun is unclear, never fill in a person."
+```
+
+**Checked** by building the wiki again from the same eight documents: pages that name the guests as payer fell **from seven to one**, and the sentence about the 95 euros was gone.
+
+It is not a complete cure. Several pages still said "refunded €120 of the €180 charge", which mixes up two payments, and the scores did not improve. **An instruction makes such errors rarer, but only a comparison with the original can find the rest.** That is also a reason to keep the original documents searchable beside the wiki.
+
+<h3 id="war-story-37-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">37.6 Takeaway</h3>
+
+**Several pages that agree are not several sources.** Ask where each of them got the statement. If they all go back to one summary, it has been confirmed exactly once, or not at all.
 
 ---
 
