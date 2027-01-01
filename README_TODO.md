@@ -17,9 +17,33 @@ The user expects that sooner or later we will need our own LLM Wiki, instead of 
 3. **Connects them:** pages are linked nodes, as in a graph, and the links can be followed and searched.
 4. **Searchable**, by people and by other programs such as an AI assistant.
 
-**The screen stays simple.** A plain web page is enough. A desktop app is not needed; Electron is possible, but only for the screen. Today's app is built with Tauri and does more than we need.
+### The simplest design
 
-**What follows from this:** the processing runs as its own service with an interface for other programs, and the web page is only one user of it. Closing the page never slows the work down.
+```mermaid
+graph LR
+  A["Admin: puts files<br/>into the vault folder"] --> V["Vault:<br/>just a folder"]
+  C["One settings file"] --> B
+  V --> B["Second Brain service:<br/>reads, connects, searches"]
+  B --> W["Linked wiki pages"]
+  W --> B
+  U["User: asks a question"] <--> F["Any front end"]
+  F <-->|"question, answer"| B
+```
+
+| Part | What it does |
+|---|---|
+| **One settings file** | Holds everything there is to set: the vault folder, the AI models, the limits |
+| **The vault** | Only a folder. Whatever is put there gets processed |
+| **The service** | Runs in the background, without a window. It processes new files, takes questions and gives back answers |
+| **The admin** | Feeds the vault, by copying files or with a command |
+| **The user** | Sees one place to ask questions, and never has to think about what is being processed |
+| **The front end** | Separate, and built however we like: a web page, a chat channel or another program |
+
+The user is willing to give up the screen for speed. A simple status page or command (what is waiting, what failed, what it cost) is still worth having, because a service without a window can fail without anyone noticing.
+
+**Is the screen what makes the current app slow?** Mostly not. With the screen on, the time followed the number of pages that were merged one after another, see number 2. But because the work runs *inside* the window, it probably also suffers when the screen is off. So leaving out the window solves the smaller problem; **merging pages at the same time solves the bigger one**.
+
+**To decide later:** how a deleted or changed file updates the pages made from it, and who may ask about what, once there is more than one user.
 
 ### What we have learned from the current app
 
