@@ -574,6 +574,41 @@ One Milbrook answer is missing (m3, wiki): the judge's reply could not be read, 
 2. **A page is not corrected when a later document settles the matter.** "Unresolved" stayed on several pages, although the electrician's report answers the question.
 3. **Pages of people repeat whatever stood in the same document**, such as the number of missing cups on the page of a finance officer. They cost space and look relevant.
 
+#### E16, result for the unseen fridge documents
+
+168 answers. Eight documents that no small test had used, with the wiki app and the search frozen. Ten big-picture questions: four written for this exam from the originals, six from the question generator, whose kinds of question were known from earlier tests.
+
+| | RAG | Wiki, whole pages | **Wiki, summaries first** | Hybrid, half each, summaries first |
+|---|---|---|---|---|
+| Big picture, main fact right of 30 | 14 | 25 | **24** | 23 |
+| Big picture, average score | 35 | 73 | **74** | 69 |
+| Details, main fact right of 12 | 12 | 12 | 12 | 12 |
+
+**The wiki is 39 points better than RAG. The 95% range is 19 to 59**, calculated over the ten questions. It was better on 7, equal on 3 and worse on none.
+
+| Question | RAG | Wiki, summaries first | Why |
+|---|---|---|---|
+| e4 Which store caused the highest costs? | 0 | **100** | RAG sees two or three reports and compares single visits. The wiki has the sum of each store |
+| q14 Typical complaints about the Tundra Mini | 11 | 78 | RAG calls it "two cases", but there are five |
+| e1 Does sour milk always mean the same defect? | 17 | 83 | One of the three reports did not fit for RAG |
+| q10 Which model is too expensive? | 39 | **100** | 989 dollars for five visits stands on one page |
+| q19 What was wrong at Bridge Street? | 67 | **100** | RAG finds two of three reports |
+| q07 Which supplier is slow? | 67 | **100** | Three cases on the supplier's page |
+| e3 Why are deliveries late? | 34 | 61 | Both reasons are found more often |
+| q04, q06 What do stores believe, which rule is ignored? | 50, 67 | 50, 67 | The same |
+| e2 How often did a repair fail? | 0 | 0 | See below |
+
+**e2 is wrong for every system, and confidently so:** "0 of 5 cases". The one repeat concerned the Polaro 210. The search put the page of the Tundra Mini first, because most documents are about it, and the answer took one model for the whole company. **A question without a name needs a page about everything.** Only the page "Milbrook" mentions the repeat, and nothing leads there.
+
+#### What the two exams say together
+
+| | Festival | Fridges, unseen |
+|---|---|---|
+| Documents | 8, each of its own kind and subject | 8, of which 6 look almost alike |
+| Wiki, summaries first, minus RAG | +4 (−1 to +10) | **+39 (+19 to +59)** |
+
+**The wiki beats RAG when many similar documents must be added up and not all of them fit into the budget.** Then the search cannot know which of them matters, because all of them do. When each document has its own subject, the search finds the right ones by their words, and the wiki gains little. This is an explanation that fits two small exams, and not yet a proven rule. Also, 550 tokens are only enough for about two reports. With a budget that holds everything, E12 showed the originals ahead.
+
 ### E17: a hybrid with a division of work, and one page per thing (written before the test)
 
 The festival is now used for tuning too, and a further exam needs new documents.
@@ -586,6 +621,12 @@ The festival is now used for tuning too, and a further exam needs new documents.
 3. A page contains only what concerns its name.
 
 **Prediction:** festival: the new hybrid scores at least as much as the better of RAG and wiki (68), and f2 recovers from 25 to about 100. With the rebuilt wiki, f5 rises because one page has the late hours of all days. f3 depends on the search finding the page with the whole total, so it may stay low.
+
+**First result of the new hybrid, on the wiki of the fridge exam:** 67, against 74 for the wiki alone and 69 for half and half. The prediction was not for these documents, but it is not a success. Two causes:
+1. Some summaries were **dictionary definitions**: "A delivery delay is the arrival of a shipment later than agreed." Every concept page that was checked starts this way. They take the place of a useful summary.
+2. Once it mixed two levels: asked for the cost of one visit (177 dollars), it gave the supplier's total for two (290).
+
+**One more rule in the wiki app**, commit `adf0f72`: the first sentence says what the sources show, not a general definition. It is in the festival wiki that is built next.
 
 ## 15. Evidence
 
