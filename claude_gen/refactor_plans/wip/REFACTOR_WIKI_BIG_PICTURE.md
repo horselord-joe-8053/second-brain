@@ -140,6 +140,27 @@ The Cochran paper was read in part and the 120-document article through a mirror
 
 **Open before phase 5:** make the checker reject ties; let a wider text limit show how much of the gap is length; decide with the user whether the wiki is tested with shorter pages.
 
+### Design: how long a wiki page may be (user, 2027-01-02; not built yet)
+
+The user's rule for the detail levels: **a percentage of the document, with a minimum and a maximum.** The percentage fits the page to the document, the minimum protects very short documents, and the maximum protects the space for reading.
+
+Target = percentage of the original, at least the minimum, **never more than the original itself**. Percentages are the user's examples; the other numbers are proposals to be tested.
+
+| Length of the document | Low: 10%, at least 60 | Medium: 30%, at least 100 | High: 50%, at least 150 |
+|---|---|---|---|
+| 30 words | 30 | 30 | 30 |
+| 200 words | 60 | 100 | 150 |
+| 2,000 words | 200 | 600 | 1,000 |
+| 20,000 words | 2,000 | 6,000 | 10,000 |
+
+**Proposed by the agent:** the maximum applies to **each page**, about 700 words, and not to the whole document. A manual of 20,000 words at "high" then becomes about 15 pages of one topic each, plus a short overview that links to them. Nothing is cut off, and a search reads only the pages it needs. About 8 such pages fit into the limit of 8,000 tokens.
+
+Also needed:
+
+- **The code counts, the AI writes.** It calculates the target and puts it in the prompt as a number of words. After that it measures the page, and asks once for a shorter version if the page is far too long. An AI does not keep to a length reliably by itself.
+- **The same maximum for pages that grow,** such as cities, suppliers and faults. They get longer with every document.
+- **Keep every fact once.** No second copy in a table, and no list of what the document does not say.
+
 ### Pass rules, fixed now
 
 Score per answer = 100 × planted facts found ÷ (facts expected + statements that contradict the facts). An answer gives at most 8 findings.
