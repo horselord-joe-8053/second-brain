@@ -2,7 +2,7 @@
 
 import json
 
-from evals.wiki_vs_search.answer import fill_summaries_first, fill_text
+from evals.wiki_vs_search.answer import fill_hybrid, fill_summaries_first, fill_text
 from evals.wiki_vs_search.search import Hit, strong_search
 from evals.wiki_vs_search.wiki_app import WikiSearch
 
@@ -87,3 +87,26 @@ def test_details_follow_in_search_order_without_repeating_the_summary() -> None:
 def test_without_combined_pages_nothing_changes() -> None:
     hits = [Hit("a", "Text A\n\nmore"), Hit("b", "Text B\n\nmore")]
     assert fill_summaries_first(hits, 50) == fill_text(hits, 50)
+
+
+def test_a_hybrid_takes_summaries_from_the_wiki_and_everything_else_from_the_originals():
+    """A wiki page about one document only repeats the original, so it gets no space."""
+    wiki = [
+        Hit("w1", "# Town\n\nThree visits, 300 dollars.\n\nLong details.", 3),
+        Hit("w2", "# Report 7\n\nOne visit.\n\nMore.", 1),
+        Hit("w3", "# Maker\n\nLate twice.\n\nLong details.", 2),
+    ]
+    raw = [Hit("r1", "The original report 7."), Hit("r2", "The original report 9.")]
+    text = fill_hybrid(wiki, raw, 500)
+    assert [text.index(s) for s in ("300 dollars", "Late twice", "original report 7", "original report 9")] == sorted(
+        text.index(s) for s in ("300 dollars", "Late twice", "original report 7", "original report 9")
+    )
+    assert "One visit" not in text and "Long details" not in text
+
+
+def test_the_summaries_of_a_hybrid_leave_room_for_the_originals():
+    """Never more than a fixed number of summaries, and never more than half of the space."""
+    wiki = [Hit(f"w{i}", f"# Page {i}\n\n" + "word " * 200, 2) for i in range(5)]
+    text = fill_hybrid(wiki, [Hit("r1", "original " * 400)], 400)
+    assert len(text) <= 1_620
+    assert text.count("original") > 80

@@ -574,6 +574,19 @@ One Milbrook answer is missing (m3, wiki): the judge's reply could not be read, 
 2. **A page is not corrected when a later document settles the matter.** "Unresolved" stayed on several pages, although the electrician's report answers the question.
 3. **Pages of people repeat whatever stood in the same document**, such as the number of missing cups on the page of a finance officer. They cost space and look relevant.
 
+### E17: a hybrid with a division of work, and one page per thing (written before the test)
+
+The festival is now used for tuning too, and a further exam needs new documents.
+
+**Hybrid by division of work** instead of half and half. From the wiki only the summaries of up to three pages that **combine** documents, at most half of the space. Then whole original documents. Reason: a wiki page about one document only repeats the original, with fewer details.
+
+**In the wiki app**, commit `6ea2ddf`:
+1. Names that contain one another are possible pairs, and the AI decides whether they mean the same thing. If in doubt, they stay apart. Checked with the real AI: the festival pair was joined, and in 3 runs over 8 made-up pairs it never joined two different things, but left 2 real pairs apart each time.
+2. If one document settles what another leaves open, the page says so first.
+3. A page contains only what concerns its name.
+
+**Prediction:** festival: the new hybrid scores at least as much as the better of RAG and wiki (68), and f2 recovers from 25 to about 100. With the rebuilt wiki, f5 rises because one page has the late hours of all days. f3 depends on the search finding the page with the whole total, so it may stay low.
+
 ## 15. Evidence
 
 Everything is made up, so nothing here is confidential. Each line of an answer file is one answer: question, system, score, facts found, and the full text of the answer.

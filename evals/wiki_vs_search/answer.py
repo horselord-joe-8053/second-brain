@@ -8,8 +8,9 @@ from .search import Hit
 ANSWER_WORDS = 200
 MAX_FINDINGS = 8
 SUMMARIES = 5  # pages whose summary is read before any details
+HYBRID_SUMMARIES = 3  # summaries from the wiki in front of the originals
 
-__all__ = ["ANSWER_WORDS", "MAX_FINDINGS", "answer", "fill_summaries_first", "fill_text", "tokens"]
+__all__ = ["ANSWER_WORDS", "MAX_FINDINGS", "answer", "fill_hybrid", "fill_summaries_first", "fill_text", "tokens"]
 
 
 def fill_text(hits: list[Hit], limit: int) -> str:
@@ -46,6 +47,18 @@ def fill_summaries_first(hits: list[Hit], limit: int, pages: int = SUMMARIES) ->
         else:
             (first if place < pages else rest).append(hit)
     return fill_text(first + rest, limit)
+
+
+def fill_hybrid(wiki: list[Hit], originals: list[Hit], limit: int) -> str:
+    """Summaries of wiki pages that combine documents, then the original documents.
+
+    Each side does what the other cannot: the wiki brings documents together, the originals keep
+    every detail. A wiki page about one document only repeats the original, so it is left out.
+    """
+    combined = [h for h in wiki[:SUMMARIES] if h.documents > 1][:HYBRID_SUMMARIES]
+    summaries = fill_text([Hit(h.key, "\n\n".join(h.text.split("\n\n")[:2])) for h in combined], limit // 2)
+    top = f"Summaries of several documents:\n\n{summaries}Original documents:\n\n"
+    return top + fill_text(originals, limit - len(top) // 4)
 
 
 def answer(question: str, text: str, ai: Ai) -> list[str]:
