@@ -726,6 +726,14 @@ The cottages are now used for tuning. **Prediction:** no page says any more that
 
 **The important limit: a wiki built twice from the same documents is not the same wiki.** g7 and g5 changed by 78 and 50 points between two builds. The ranges in this notebook are calculated over questions only and **do not contain this variation**. Every exam was made with one build. So "+39 (19 to 59)" for the fridge documents holds for that one wiki, and a second build could differ. Before a final claim, each exam needs at least three builds.
 
+### E21: how much luck is in a build? (written before the test)
+
+**The question:** every exam so far rests on one wiki. Would a second and a third wiki from the same documents give the same result?
+
+**The test:** two more builds for each of the three exams, so three per exam. Each uses **the software that was frozen for that exam**, not today's: wiki app `fe273e0` and search `e3741bd` for the festival and the fridges, wiki app `adac7f9` and search `b3410c0` for the cottages. Same questions, 550 tokens, 3 tries. Systems: wiki with summaries first, and the hybrid by division of work. RAG does not read the wiki, so its answers stay as they are.
+
+**Prediction:** single questions change a lot between builds, often by 50 points. The average of an exam changes by 5 to 12 points. Fridges: the wiki stays at least 20 points ahead of RAG in every build. Cottages: ahead on average, but not in every build. Festival: no clear lead. **If the fridge lead falls under 20 in any build, the first result was partly luck.**
+
 ### Where things stand after E12 to E20
 
 | Exam, software frozen | Documents | RAG | Wiki | Difference (95%, one build) |
