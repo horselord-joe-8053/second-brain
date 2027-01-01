@@ -283,6 +283,35 @@ Asked for by the user, so that the result cannot change the judgment afterwards.
 
 **What would prove the agent wrong:** C answered well from the wiki, or B answered badly.
 
+### The full question set: 3 easy, 6 medium, 3 hard (2027-01-02, before the test)
+
+The user extended the three questions to twelve. Questions A, B and C above are now numbers 4, 1 and 10. The level says how hard the question is **with the wiki pages only**. Same setup: all pages or all originals, 4 tries each, 96 answers.
+
+An answer counts as **right** if it has the core fact. The other facts only change the score.
+
+- **Easy:** one sentence in the wiki holds the answer.
+- **Medium:** the facts are in the wiki, but must be connected or calculated, or something competes with them.
+- **Hard:** the originals have the answer, and the wiki lost it or kept only a part.
+
+| | Level | Question | Correct answer | Why this level | Wiki, expected | Originals, expected |
+|---|---|---|---|---|---|---|
+| 1 | Easy | Which kind of repair looks finished but does not last, and what works better? | Resetting the sensor. Replacing the probe works better | One sentence in `polaro-210` | 4 of 4 | 4 of 4 |
+| 2 | Easy | Are our fridges tested before they leave the stores? | Mostly not: 5 of 6 left without the cooling test | One sentence in `port-linden` | 4 of 4 | 4 of 4 |
+| 3 | Easy | What did the repairs for our customers in Port Linden cost in total? | 796 dollars | `port-linden` has the finished sum. The originals need adding up | 4 of 4 | 3 of 4 |
+| 4 | Medium | Is there one problem that hides behind many different complaints? | The temperature sensor, 3 of 6 | Missing cooling tests compete with it | 1 to 2 of 4 | 2 of 4 |
+| 5 | Medium | Which model costs us more per repair, and by how much? | Tundra Mini, about 188 against 105 dollars | No page has the average, and `tundra-mini` has no costs at all | 3 of 4 | 3 of 4 |
+| 6 | Medium | Which store causes the highest repair costs, and why? | Lakeshore Drive, 376 dollars, because both were Tundra Minis | Stores have no page of their own; costs must be added from single reports | 3 of 4 | 4 of 4 |
+| 7 | Medium | Does the same complaint always have the same cause? | No. Ice and sour milk each had two causes | Two comparisons across pages | 4 of 4 | 4 of 4 |
+| 8 | Medium | Is loss of refrigerant a problem of only one model? | No, one case in each model | The page about the pinhole says that the case does not establish low pressure, so the two stay apart | 2 of 4 | 3 of 4 |
+| 9 | Medium | Do we wait longer for the parts of one model than of the other? | Yes, 2 weeks against 1 | Waiting times are listed by job or by supplier, not compared by model | 4 of 4 | 4 of 4 |
+| 10 | Hard | Who keeps giving our customers a wrong explanation for the breakdowns, and what is it? | The stores, blaming overfilled shelves | The wiki dropped who had said it | 0 to 1 of 4 | 4 of 4 |
+| 11 | Hard | What do customers keep asking our technicians about? | How long such a fridge will last, 3 visits | The wiki kept it in one of three reports, as a remark about a missing value | 0 to 1 of 4 | 3 of 4 |
+| 12 | Hard | What keeps costing our technicians extra time at the visits, and how often? | Parking, 3 of 6; cramped kitchens, 2 of 6 | The wiki kept parking in two of three reports and the kitchen in one of two. It can find the topic, but not the right number | 0 to 1 of 4 | 3 of 4 |
+
+**Expected in total:** wiki about 30 of 48 right, originals about 41 of 48.
+
+**How the set was made, and its limits:** the agent wrote it after reading both the originals and the wiki, and looked for lost facts on purpose. So it shows **where** the wiki loses knowledge, not **how often** that happens in general.
+
 ## 15. Evidence
 
 Everything is made up, so nothing here is confidential. Each line of an answer file is one answer: question, system, score, facts found, and the full text of the answer.
