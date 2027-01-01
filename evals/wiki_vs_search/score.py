@@ -9,6 +9,8 @@ from .ai import Ai, json_from
 from .answer import MAX_FINDINGS
 from .questions import Fact
 
+ATTEMPTS = 3  # the judge is asked again if its reply has the wrong shape
+
 
 @dataclass(frozen=True)
 class Judgement:
@@ -32,17 +34,22 @@ def judge_answer(question: str, facts: list[Fact], findings: list[str], ai: Ai) 
         "facts": {f.key: f.statement for f in facts},
         "findings": {str(i + 1): f for i, f in enumerate(findings)},
     }
-    reply = ai.ask(
-        "judge",
+    prompt = (
         "Compare the findings of an answer with the known facts.\n"
-        "A fact is found if a finding says the same in any words. Numbers may differ by up to a "
+        "A fact is found if the findings say the same in any words, also when several findings say it "
+        "together. Numbers may differ by up to a "
         "quarter. A vague finding that does not name the thing itself does not count.\n"
         "A finding is contradicting only if it cannot be true when the facts are true. "
         "Extra information is not a contradiction.\n"
-        'Reply with JSON only: {"facts_found": [fact ids], "contradicting_findings": [numbers]}\n'
-        f"Question: {question}\n" + json.dumps(data, ensure_ascii=False),
+        "Reply with JSON only. Give every fact, by its name, a 1 if it is found or a 0 if not: "
+        f'{{"facts": {json.dumps({f.key: 0 for f in facts})}, "contradicting_findings": [numbers]}}\n'
+        f"Question: {question}\n" + json.dumps(data, ensure_ascii=False)
     )
-    out = json_from(reply, dict)
-    known = {f.key for f in facts}
-    wrong = {str(n) for n in out.get("contradicting_findings", [])} & set(data["findings"])
-    return Judgement({str(k) for k in out.get("facts_found", [])} & known, len(wrong))
+    for _ in range(ATTEMPTS):
+        out = json_from(ai.ask("judge", prompt), dict)
+        verdicts = out.get("facts")
+        # Every fact needs a verdict. A reply in another shape once counted as "nothing found".
+        if isinstance(verdicts, dict) and set(verdicts) == set(data["facts"]) and set(verdicts.values()) <= {0, 1}:
+            wrong = {str(n) for n in out.get("contradicting_findings", [])} & set(data["findings"])
+            return Judgement({k for k, v in verdicts.items() if v}, len(wrong))
+    raise ValueError(f"the judge did not give a verdict for every fact: {out}")

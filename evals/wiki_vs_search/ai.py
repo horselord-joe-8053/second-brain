@@ -61,8 +61,8 @@ class PretendAi:
         if role == "judge":
             data = json.loads(prompt[prompt.rindex("\n{") :])
             said = words(" ".join(data["findings"].values()))
-            hit = [k for k, v in data["facts"].items() if len(words(v) & said) >= 0.6 * len(words(v))]
-            return json.dumps({"facts_found": hit, "contradicting_findings": []})
+            hit = {k: int(len(words(v) & said) >= 0.6 * len(words(v))) for k, v in data["facts"].items()}
+            return json.dumps({"facts": hit, "contradicting_findings": []})
         return "[]"
 
 
