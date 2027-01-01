@@ -455,6 +455,54 @@ The user's rule: squeeze every legitimate improvement out of the small set befor
 
 **Prediction:** `wiki_c` gains on big-picture questions (from 14 to about 19 of 27) and loses nothing on details. Parts help RAG too, perhaps more than the wiki, because it then sees more than two documents.
 
+#### E14, the result
+
+720 answers at 550 tokens, 2.02 USD. Average score on big-picture questions, 0 to 100:
+
+| Set | RAG | RAG, parts | Wiki | Wiki, combined pages announced | the same, parts | Hybrid | Hybrid with the better wiki |
+|---|---|---|---|---|---|---|---|
+| Port Linden, 9 own questions. **Inspired the change** | not repeated | 15 | not repeated | 55 | 63 | not repeated | 60 (with parts) |
+| Port Linden, 5 generated questions, not used for the change | 40 | | 44 | 46 | 49 | 35 | 35 |
+| Milbrook, 10 questions, not used for the change | 42 | | 64 | **72** | 46 | 42 | 48 |
+
+Difference between the better wiki and RAG, with a 95% interval from resampling the questions: Milbrook **+31 (1 to 58)**, Port Linden +6 (-31 to 43). So Milbrook is the first result that speaks for the hypothesis, and only just. The wiki app was improved on the Milbrook documents and five of these ten questions in E07 to E09, so it is not neutral evidence. Announcing combined pages by itself: +8 (-7 to 24) and +2 (-12 to 14), so its gain is not proven.
+
+Details, unused questions: RAG 92 and 100, wiki 93 and 86, with the change 83 and 85, with parts 60 and 83.
+
+**Change 1, announcing combined pages: kept, with care.** On the questions that inspired it, right answers rose from 14 to 18 of 27. On unused ones the gain is small: 44 to 46, and 64 to 72. It costs a little on details about one store, because a page about the whole city then comes before the single report.
+
+**Change 2, reading only parts: dropped.**
+- It made RAG worse, 11 to 6 right answers of 27. A part such as "Total visit charge: 97 dollars" had lost its model and its store. *Measured* in the answers: "The documents do not identify the appliance models".
+- It made details worse on both sides.
+- These documents are so short that a whole one is the natural piece. For long documents this must be tested again.
+
+**Why the wiki won or lost, question by question**
+
+| Question | Winner | Cause |
+|---|---|---|
+| m2 How often did a repair fail? | Wiki, 100 against 0 | The page `milbrook` already says "Job 2910 is the exception". RAG sees two of six reports |
+| q11 What goes wrong in Milbrook, and the cost? | Wiki, 100 against 25 | Same page: defects and the total of 615 dollars together |
+| q12 Typical complaint and cost for the Polaro 210 | Milbrook: wiki, 78 to 89 against 33. Port Linden: nobody, 25 to 33 | **The first paragraph.** In Milbrook it holds "the visits cost $421". In Port Linden the total stands at the end of the page and is cut off |
+| q10, m5 Which model is more expensive? | RAG | `tundra-mini` has **no costs at all** in either wiki. Only two documents mention it, or one, so it was written by the older page merging |
+| m3 Could another supplier be faster? | Nobody | One must connect two suppliers through the same part. No page is about the part across suppliers |
+| q15, q16 What was wrong at one store? | RAG in Milbrook | No page per store. The store's name does not stand out in pages about single reports |
+
+**What this means:** the wiki wins when the first paragraph of a page that combines documents holds the result. That is a matter of writing, and independent of the subject.
+
+**The simple hybrid is not good enough here.** With half of a small budget each, both sides lose their second text. It won nothing on big-picture questions. A hybrid must decide how to divide the space.
+
+### E15: first paragraphs that answer alone (2027-01-02, written before the test)
+
+**Change in the wiki app**, commit `9be9044`, both parts general:
+1. The first paragraph of a shared page, at most 80 words, holds what recurs, how things ended, and all totals with their number of cases.
+2. A name gets a shared page from two documents on, not three.
+
+**Test:** both wikis are built again from nothing, the same questions, 550 tokens, search with change 1.
+
+**Prediction:** Port Linden q12 and q10 rise clearly, questions about one store reach RAG, m5 rises. m3 stays at 0. More pages also mean more competition in the search, so some question may get worse.
+
+**Warning:** these sets are now used up. A gain here needs a check with new documents.
+
 ## 15. Evidence
 
 Everything is made up, so nothing here is confidential. Each line of an answer file is one answer: question, system, score, facts found, and the full text of the answer.
