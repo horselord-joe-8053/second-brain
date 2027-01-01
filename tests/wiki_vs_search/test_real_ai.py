@@ -8,7 +8,7 @@ import pytest
 
 from evals.wiki_vs_search import run
 from evals.wiki_vs_search.ai import LimitReached
-from evals.wiki_vs_search.real_ai import Budget, OpenAi
+from evals.wiki_vs_search.real_ai import Budget, OpenAi, certificates
 
 KEY = "test-key-not-real"
 
@@ -98,3 +98,33 @@ def test_estimate_costs_nothing_and_names_a_price(tmp_path) -> None:
     assert report["documents"] == 40 and report["questions"] == 12
     assert 0 < report["usd"] < 5
     assert json.dumps(report)
+
+
+def test_reworded_documents_are_saved_checked_and_used(tmp_path) -> None:
+    world, _ = run.pick_company(1, "trial")
+
+    class Writer:
+        def ask(self, role: str, prompt: str) -> str:
+            return "Well, here it is. " + prompt.rsplit("TEXT:\n", 1)[1]
+
+    file = tmp_path / "practice-1.json"
+    changed = run.write_documents(world, Writer(), file)
+    assert changed == 40
+    again, questions = run.pick_company(1, "trial", texts=file)
+    assert all(d.text.startswith("Well, here it is.") for d in again.documents)
+    assert len(questions) == 12 and again.reports == world.reports
+    assert [q.text for q in questions] == [q.text for q in run.pick_company(1, "trial")[1]]
+
+
+def test_saved_documents_that_lost_a_fact_are_refused(tmp_path) -> None:
+    world, _ = run.pick_company(1, "trial")
+    file = tmp_path / "practice-1.json"
+    file.write_text(json.dumps({d.key: "nothing left" for d in world.documents}))
+    with pytest.raises(SystemExit):
+        run.pick_company(1, "trial", texts=file)
+
+
+def test_certificates_are_found_and_checked() -> None:
+    context = certificates()
+    assert context.cert_store_stats()["x509_ca"] > 0
+    assert context.check_hostname and context.verify_mode.name == "CERT_REQUIRED"

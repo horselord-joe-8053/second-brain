@@ -10,9 +10,11 @@ LLM_WIKI_API_TOKEN and --wiki-root with one built project per company (practice-
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
 from statistics import mean
@@ -26,14 +28,14 @@ from retail_brain.answer_manuals import FixtureWikiClient, LlmWikiHttpClient  # 
 
 from .ai import Ai, Metered, PretendAi, tokens  # noqa: E402
 from .answer import answer, fill_text  # noqa: E402
-from .check_world import sound_company  # noqa: E402
+from .check_world import check, sound_company  # noqa: E402
 from .questions import Question  # noqa: E402
 from .real_ai import Budget, OpenAi, estimate  # noqa: E402
 from .score import judge_answer, score  # noqa: E402
 from .search import Embed, Hit, RawSearch, Searcher, pretend_embed, strong_search  # noqa: E402
 from .verdict import Pair, decide  # noqa: E402
 from .wiki_app import AppNotReady, WikiSearch, check_running, live_check, unbuilt_documents  # noqa: E402
-from .world import World  # noqa: E402
+from .world import World, reword  # noqa: E402
 
 SYSTEMS = ("raw_simple", "raw_strong", "wiki_simple", "wiki_strong", "paste_all")
 ALL_DOCUMENTS = 10**9  # text limit of the system that reads everything
@@ -59,13 +61,26 @@ def load_answers(path: Path) -> list[dict]:
     return rows
 
 
-def pick_company(seed: int, size: str) -> tuple[World, list[Question]]:
-    """A sound company with fewer questions if it is small."""
+def pick_company(seed: int, size: str, texts: Path | None = None) -> tuple[World, list[Question]]:
+    """A sound company, with fewer questions if it is small. ``texts`` holds its reworded documents."""
     world, questions = sound_company(seed, size=size)
+    if texts:
+        new = json.loads(texts.read_text(encoding="utf-8"))
+        world = dataclasses.replace(world, documents=tuple(dataclasses.replace(d, text=new[d.key]) for d in world.documents))
+        if problems := check(world, questions):
+            raise SystemExit(f"{texts} is not sound: {problems}")
     each = {"tiny": {1: 1, 3: 1, 10: 2}, "trial": {1: 4, 3: 4, 10: 4}}.get(size)
     if each:
         questions = [q for w, n in each.items() for q in [q for q in questions if q.width == w][:n]]
     return world, questions
+
+
+def write_documents(world: World, ai: Ai, file: Path) -> int:
+    """Let the AI reword every document and save the texts. Returns how many changed."""
+    with ThreadPoolExecutor(4) as pool:
+        new = list(pool.map(lambda d: reword(d, ai), world.documents))
+    file.write_text(json.dumps({d.key: d.text for d in new}, indent=1, ensure_ascii=False), encoding="utf-8")
+    return sum(a.text != b.text for a, b in zip(new, world.documents, strict=True))
 
 
 def pretend_wiki(world: World) -> Searcher:
@@ -144,6 +159,7 @@ def main(argv: list[str] | None = None) -> dict:
     p.add_argument("--estimate", action="store_true", help="print the expected cost; sends nothing")
     p.add_argument("--max-usd", type=float, help="with --real: stop before this many US dollars")
     p.add_argument("--wiki-root", type=Path, help="with --real: folder with the built wiki projects")
+    p.add_argument("--write-documents", action="store_true", help="with --real: only reword the documents into --wiki-root (practice-1.json, ...)")
     p.add_argument("--size", choices=("tiny", "trial", "full"), default="full", help="12, 40 or 120 documents")
     p.add_argument("--tiny", action="store_const", const="tiny", dest="size", help="same as --size tiny")
     p.add_argument("--seeds", default="1", help="practice companies, for example 1,2,3")
@@ -158,7 +174,11 @@ def main(argv: list[str] | None = None) -> dict:
         project = a.check_app.resolve()
         return live_check(project, LlmWikiHttpClient(str(project)), a.ask or ["problems"])
     seeds = [int(s) for s in a.seeds.split(",")]
-    companies = {f"practice-{s}": pick_company(s, a.size) for s in seeds}
+    def texts(seed: int) -> Path | None:
+        file = a.wiki_root / f"practice-{seed}.json" if a.wiki_root else None
+        return file if file and file.exists() else None
+
+    companies = {f"practice-{s}": pick_company(s, a.size, texts(s)) for s in seeds}
     documents = sum(len(w.documents) for w, _ in companies.values())
     if a.estimate:
         usd = sum(estimate(len(w.documents), sum(tokens(d.text) for d in w.documents), len(q), a.limit) for w, q in companies.values())
@@ -170,6 +190,13 @@ def main(argv: list[str] | None = None) -> dict:
     key = os.environ.get("OPENAI_API_KEY", "")
     if a.real and not (a.max_usd and a.wiki_root and key):
         p.error("--real needs --max-usd, --wiki-root and the environment variable OPENAI_API_KEY")
+    if a.write_documents and a.real:
+        a.out.mkdir(parents=True, exist_ok=True)
+        ai = OpenAi(Budget(a.max_usd, a.out / "spent.json"), key=key)
+        # A second run would change documents that a wiki may already be built from.
+        todo = {n: w for s, (n, (w, _)) in zip(seeds, companies.items(), strict=True) if not texts(s)}
+        changed = {n: write_documents(w, ai, a.wiki_root / f"{n}.json") for n, w in todo.items()}
+        return {"reworded": changed, "usd": round(ai.budget.spent, 4)}
     if a.real:
         check_running()
         wikis = {n: real_wiki((a.wiki_root / n).resolve(), w) for n, (w, _) in companies.items()}

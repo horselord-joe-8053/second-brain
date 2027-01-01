@@ -7,6 +7,8 @@ Prices: https://developers.openai.com/api/docs/pricing, read on 1 January 2027.
 from __future__ import annotations
 
 import json
+import ssl
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -39,7 +41,7 @@ class Budget:
     """Money spent so far, kept in a file so that a continued run has the same limit."""
 
     def __init__(self, limit: float, file: Path) -> None:
-        self.limit, self.file = limit, file
+        self.limit, self.file, self.lock = limit, file, threading.Lock()
         self.spent = float(json.loads(file.read_text())["usd"]) if file.exists() else 0.0
 
     def reserve(self, most: float) -> None:
@@ -49,8 +51,17 @@ class Budget:
 
     def charge(self, usd: float) -> None:
         """Record what a call really cost."""
-        self.spent += usd
-        self.file.write_text(json.dumps({"usd": self.spent}))
+        with self.lock:
+            self.spent += usd
+            self.file.write_text(json.dumps({"usd": self.spent}))
+
+
+def certificates() -> ssl.SSLContext:
+    """Normal certificate checks. Python from python.org finds no certificates on a Mac by itself."""
+    context = ssl.create_default_context()
+    if not context.cert_store_stats()["x509_ca"] and Path("/etc/ssl/cert.pem").exists():
+        context.load_verify_locations("/etc/ssl/cert.pem")
+    return context
 
 
 def send_http(path: str, body: dict, key: str) -> tuple[int, dict]:
@@ -61,7 +72,7 @@ def send_http(path: str, body: dict, key: str) -> tuple[int, dict]:
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
     )
     try:
-        with urllib.request.urlopen(request, timeout=300) as reply:
+        with urllib.request.urlopen(request, timeout=300, context=certificates()) as reply:
             return reply.status, json.load(reply)
     except urllib.error.HTTPError as e:
         try:
@@ -69,7 +80,7 @@ def send_http(path: str, body: dict, key: str) -> tuple[int, dict]:
         except ValueError:
             return e.code, {}
     except OSError as e:
-        return 503, {"error": {"message": type(e).__name__}}
+        return 503, {"error": {"message": str(getattr(e, "reason", e))}}
 
 
 class OpenAi:
