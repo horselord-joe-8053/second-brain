@@ -662,7 +662,7 @@ Same wiki as in the fridge exam, and only the overview was added. It was written
 
 **The prediction was wrong at first.** The overview had the answer, but the AI that orders the results saw only its first 300 characters and "combines 8 documents". It chose the page of one model, and the answer presented a part as the whole. So the search now says that the page covers everything, and that it comes first **if the question names nothing in particular**.
 
-**Be careful with the average.** Ten points more rest mainly on e2 (+78) and e3 (+39). q14 fell from 78 to 58 and q06 from 67 to 56, because the overview takes space. In practice the AI put the overview first for nearly every question, also for some that name a model.
+**Be careful with the average.** Ten points more rest mainly on e2 (+78) and e3 (+39). q14 fell from 78 to 58, q06 from 67 to 56 and q04 from 50 to 44, because the overview takes space. In practice the AI put the overview first for nearly every question, also for some that name a model.
 
 **Also found:** the first overview was written in German, although all documents are in English. The prompt said "in the language of the summaries" without naming it. The app's own language line is now part of the request.
 

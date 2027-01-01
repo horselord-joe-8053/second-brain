@@ -2520,7 +2520,7 @@ def note(key: str) -> str:
 | "How often did a repair fail?" | 0 | 0 | **78** |
 | Main fact of ten broad questions, of 30 | 24 | 23 | **29** |
 
-The overview also takes space: two of the other questions lost 11 and 20 points.
+The overview also takes space: three of the other questions lost 6 to 20 points.
 
 <h3 id="war-story-36-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">36.6 Takeaway</h3>
 
