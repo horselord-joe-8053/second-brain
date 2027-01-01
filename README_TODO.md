@@ -2,6 +2,21 @@
 
 Known problems and open work in this repository. Newest first.
 
+## 3. Build our own LLM Wiki
+
+**Status: IDEA** · Kind: new project · Noted: 2 January 2027 · Distant future
+
+The user expects that sooner or later we will need our own LLM Wiki, instead of a changed copy of someone else's app.
+
+What we have learned so far that speaks for it, and that an own version should do better:
+
+- **Speed:** merge pages at the same time, see number 2.
+- **No window needed:** today the processing runs inside a desktop window. An own version could run as a background service.
+- **Patterns across many documents:** the app writes pages for one document at a time. No step describes what many documents have in common.
+- **A complete table of contents:** the app keeps only the latest 200 lines.
+
+**Decide after the test of wiki against direct search.** If the wiki does not answer big-picture questions better, there is no reason to build one. If it does, the test also shows which parts matter.
+
 ## 2. LLM Wiki takes too long to process a short document
 
 **Status: PENDING** · Kind: bug (speed) · Found: 2 January 2027 · Needs investigation, then possibly an improvement in the app
@@ -10,36 +25,38 @@ LLM Wiki took **more than 5 minutes for a text of about 200 words**, several tim
 
 ### What was measured
 
-Building a wiki from short Markdown documents (median 194 words, longest 213) in the night of 1 to 2 January 2027, with `gpt-5.6-luna` and detail level "high", one document at a time:
+A wiki was built from short Markdown documents (median 194 words, longest 213) in the night of 1 to 2 January 2027, with `gpt-5.6-luna` and detail level "high", one document at a time.
 
-| Situation | Documents | Time per document |
+| Situation | Wiki pages written per document | Time per document |
 |---|---|---|
-| Fast periods, such as 00:57 to 01:01 | 7 | 29 to 58 seconds |
-| Screen on, another app in front | 11 | 100 to 287 seconds |
-| Screen off, laptop still awake | 7 | 193 to 661 seconds |
+| Laptop awake, screen on | 1 to 3 | 29 to 77 seconds |
+| Laptop awake, screen on | 7 to 10 | 135 to 258 seconds |
+| Screen off, laptop awake (documents 4 to 10) | 1 to 3 | 294 to 726 seconds |
 
-The laptop also slept for part of the night. Those times are left out.
+### Two causes
 
-**So there are two questions:** why does the same work sometimes take five to ten times longer, and is even the fast case, up to a minute for 200 words, necessary?
+**1. Every existing page is merged by its own AI call, one after another.** With the screen on, the time was about **15 seconds plus 22 seconds per page** (19 documents, correlation 0.91). One repair report changes the pages of its fridge model, supplier, city, fault and more. `buildPageMerger` in the app's `src/lib/ingest.ts` rewrites each of them completely. Then each changed page is embedded again, also one after another.
 
-### Likely cause of the slow periods, not proven
+This is likely to get worse as a wiki grows, because more pages already exist and they get longer. At the pace of these 19 documents (140 seconds on average), **360 documents would take about 14 hours**.
 
-The processing runs inside the app's window. macOS slows down windows that nobody can see, and log messages came in steps of about one minute while it was slow.
+**2. With the screen off, the same work took several times longer.** The processing runs inside the app's window, and macOS slows down windows that nobody can see. This fits the times, but is not proven.
 
 ### To investigate
 
-- [ ] **Prove or rule out the hidden window.** Process the same document with the window visible, covered, and with the screen off.
-- [ ] **Measure each step of one document:** every AI call, embeddings, saving pages, and waiting. `src/lib/ingest.ts` in the app has several AI calls.
-- [ ] **Count the AI calls and tokens** per document, and check whether the "high" detail level or the model's thinking time adds most.
-- [ ] **Check whether unchanged pages are embedded again** after each document.
+- [x] Find out why it is also slow with the window visible. It is the merging, see above.
+- [ ] **Measure each step of one document:** the AI calls for reading, writing and merging, the embeddings, and waiting.
+- [ ] **Check how much the merges add to the cost**, not only to the time.
+- [ ] **Prove or rule out the hidden window:** the same document with the window visible, covered, and with the screen off.
 
 ### Possible improvements, to choose after measuring
 
-- [ ] Move the processing out of the window, into the app's Rust part, or stop macOS from slowing the window down.
-- [ ] Run steps that do not depend on each other at the same time. Several documents at once is harder, because they may change the same page.
-- [ ] Warn when the pace drops far below normal.
+- [ ] **Merge the pages of one document at the same time.** They are different files, so they should not disturb each other. This looks like the biggest gain for the least change.
+- [ ] **Collect changes and merge a page once for several documents**, instead of once per document.
+- [ ] Add small facts, such as one more case in a list, by code instead of by an AI that rewrites the whole page.
+- [ ] Embed the changed pages together.
+- [ ] Move the processing out of the window, into the app's Rust part.
 
-Until then: keep the app's window visible and the laptop awake while it works.
+Until then: keep the laptop awake with the screen on while it works.
 
 ## 1. OpenAI models that shut down on 14 January 2027
 

@@ -29,7 +29,8 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 23. [Story 22 — A missing certificate is no reason to stop checking](#war-story-22)
 24. [Story 23 — Not every build needs its debugging information](#war-story-23)
 25. [Story 24 — A fresh copy shows what the build takes for granted](#war-story-24)
-26. [About the project](#about-project)
+26. [Story 25 — Count the work, not the files](#war-story-25)
+27. [About the project](#about-project)
 
 ---
 
@@ -64,6 +65,7 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 <tr><td style="background:#e3f2fd;color:#212121">22</td><td><a href="#war-story-22">A missing certificate is no reason to stop checking</a></td><td>Every request failed, although the network was fine. The Python installation simply had no list of trusted certificates.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">23</td><td><a href="#war-story-23">Not every build needs its debugging information</a></td><td>A Rust debug build passed 10 GB before it was finished. One local setting reduced the whole folder to 5.9 GB.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">24</td><td><a href="#war-story-24">A fresh copy shows what the build takes for granted</a></td><td>A Tauri build failed near its end because a helper program, which Git ignores, had never been built.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">25</td><td><a href="#war-story-25">Count the work, not the files</a></td><td>Equal documents took 29 or 258 seconds. The time followed the number of wiki pages each one changed: one AI call per page, one after another.</td></tr>
 </tbody>
 </table>
 
@@ -1351,7 +1353,7 @@ The times in the log fit this: while the screen was dark, messages appeared almo
 12:41:44 am [vite] (client) [Unhandled rejection] Unknown Error: The resource id 3103716051 is invalid.
 ```
 
-What causes this message itself was not confirmed. It helped here because of its rhythm: **while the build was slow, it came in steps of about a whole minute**, and not while it was fast.
+What causes this message itself was not confirmed. It helped here because of its rhythm: **while the screen was off, it came in steps of about a whole minute**. Later, with the window in view, the steps were irregular.
 
 Later the laptop went to sleep as well, which stopped the work almost completely.
 
@@ -1366,7 +1368,7 @@ First, the laptop is kept awake for as long as the app is running:
 caffeinate -dims -w "$APP_PID"
 ```
 
-That prevents the sleep, but **a window behind other windows can still be slowed down**. So the watch also needs to check the pace. This function compares the last ten minutes with the small trial:
+That prevents the sleep, but the next slowdown may have another cause. So the watch also needs to check the pace. This function compares the last ten minutes with the small trial:
 
 **second-brain** · progress watch for the wiki build
 
@@ -1388,7 +1390,7 @@ def too_slow(now, window=600, factor=2):
 </tbody>
 </table>
 
-The pace check also noticed when the speed returned, and when it dropped again with the screen on and another app in front.
+The pace check also noticed when the speed returned. Later it warned again, with the screen on. That time nothing was wrong with the computer: [the documents had simply become more work](#war-story-25). **The alarm says that something changed, not what.**
 
 <h3 id="war-story-19-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">19.6 Takeaway</h3>
 
@@ -1734,6 +1736,78 @@ A lasting fix would let the start script build the helper when the folder is mis
 <h3 id="war-story-24-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">24.6 Takeaway</h3>
 
 **When a build fails only on a new computer, compare what it needs with what Git ignores.** A missing generated file is a likely reason, and a build from a fresh copy finds it early.
+
+---
+
+<h2 id="war-story-25" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">25. Count the work, not the files</h2>
+
+**id:** SB-24  
+**creation:** 270102-014500  
+**last_updated:** 270102-014500  
+**concepts:** LLM Wiki, Observability  
+**technologies:** TypeScript, Python  
+**keywords:** LLM wiki, ingestion speed, page merge, sequential LLM calls, latency, linear regression, correlation, fan-out  
+**difficulty:** 6  
+**significance:** 8  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-25-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">25.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">When tasks look the same but take very different times, count what each one sets in motion. The size of the input may not be what costs the time.</strong>
+
+<h3 id="war-story-25-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">25.2 The Problem</h3>
+
+A wiki was built from forty short documents, all about 200 words long. Yet **one document took 29 seconds and another 258**. The first explanation, that the app was slowed down because its window was hidden, **failed a simple test: with the window in full view, it was still slow**.
+
+<h3 id="war-story-25-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">25.3 Context</h3>
+
+The [assistant](#about-project) uses an app that reads each document and keeps linked wiki pages up to date. A note about a coffee machine gets one page of its own. A repair report also touches the pages of the fridge model, the supplier, the city and the fault.
+
+It is like filing a letter. The letter takes a second, but updating every list that mentions its sender takes much longer.
+
+<h3 id="war-story-25-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">25.4 Root Cause</h3>
+
+When a page already exists, the app asks an AI to merge the old and the new version, and the AI **writes the whole page again**:
+
+**llm-wiki** · `src/lib/ingest.ts`
+
+```typescript
+for (const { path: rawRelativePath, content: rawContent } of blocks) {
+  // ... for a page that already exists:
+  const merged = await mergePageContent(   // waits here before the next page starts
+    // ...
+    buildPageMerger(llmConfig),            // one AI call that rewrites this page
+```
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">So one short document can start up to ten AI calls, and they run one after another.</strong> The more the wiki knows, the more pages a new document touches.
+
+<h3 id="war-story-25-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">25.5 Resolution</h3>
+
+The app keeps a record of the pages that each document wrote. Comparing it with the finish times settled the question:
+
+```python
+pages = [r[1] for r in documents]    # wiki pages that each document wrote
+seconds = [r[2] for r in documents]  # time until the next one was finished
+statistics.correlation(pages, seconds)        # 0.91
+statistics.linear_regression(pages, seconds)  # about 22 s per page, plus 15 s
+```
+
+<table>
+<thead><tr style="background:#1565c0;color:white"><th style="padding:8px">Wiki pages changed</th><th style="padding:8px">Documents</th><th style="padding:8px">Time per document</th></tr></thead>
+<tbody>
+<tr><td style="background:#e3f2fd;color:#212121;padding:8px"><strong>1 to 3</strong></td><td style="background:#e8f5e9;color:#212121;padding:8px">7</td><td style="background:#e8f5e9;color:#212121;padding:8px">29 to 77 seconds</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121;padding:8px"><strong>7 to 10</strong></td><td style="background:#ffebee;color:#212121;padding:8px">12</td><td style="background:#ffebee;color:#212121;padding:8px">135 to 258 seconds</td></tr>
+</tbody>
+</table>
+
+**Checked:** the numbers come from 19 documents that were processed in one stretch with the screen on.
+
+This changes what to improve. A faster computer or shorter documents would hardly help. **Merging the pages of one document at the same time** is the promising step, because they are separate files. It also corrects the forecast: the time for a large collection must be estimated from pages, not from documents.
+
+<h3 id="war-story-25-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">25.6 Takeaway</h3>
+
+**Before making something faster, find the number that the time really follows.** A few lines of statistics on existing logs can replace a wrong guess.
 
 ---
 
