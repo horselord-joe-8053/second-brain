@@ -734,6 +734,22 @@ The cottages are now used for tuning. **Prediction:** no page says any more that
 
 **Prediction:** single questions change a lot between builds, often by 50 points. The average of an exam changes by 5 to 12 points. Fridges: the wiki stays at least 20 points ahead of RAG in every build. Cottages: ahead on average, but not in every build. Festival: no clear lead. **If the fridge lead falls under 20 in any build, the first result was partly luck.**
 
+### E22: stop mistakes at the door, and find details deep in a page (written before the test)
+
+**1. Compare new pages with the original**, wiki app `9908260`. Before the pages of a document are written, the AI lists statements that the original does not support. It names only the wrong sentence and its correction, and the code replaces exactly that sentence. One more call per document.
+
+Tried first on 32 finished source pages, for about 5 cents, with two versions of the instruction:
+- The two invented payers of the first cottages wiki were found: one in 4 of 4 tries, the other in 3 of 4.
+- **The same kind of mistake exists in the fridge wiki:** "paid 177 dollars", where the report only gives the cost of the visit. Found in 2 of 2 tries.
+- Other real mistakes: a battery "replaced" on a visit that only mentions the new battery, and "insurance terms not provided" although they are.
+- Weak point: some corrections are only a matter of taste. They did no harm in the ones read, but they show that the AI is not strict.
+
+**2. Order by the passage that fits**, for RAG and the wiki alike. The ordering step saw only the first 300 characters of a text. It now also sees the passage further down that shares most words with the question.
+
+**The test:** the three document sets are built again with today's wiki app. Each wiki is asked with the old and with the new ordering, so the effect of the ordering is measured on one and the same wiki. All three sets are now used for tuning, so this is **not** an exam.
+
+**Prediction:** no page says that guests or customers paid something the original does not say. Cottages: details at least 11 of 12 with the new ordering, g1 and g7 both above 50. Fridges and festival change by less than 8 points. The new ordering helps the wiki on details and changes RAG little, because its texts are short.
+
 ### Where things stand after E12 to E20
 
 | Exam, software frozen | Documents | RAG | Wiki | Difference (95%, one build) |
