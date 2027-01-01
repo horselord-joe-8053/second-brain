@@ -257,6 +257,17 @@ Worked out by the user while discussing E11:
 
 Also open: splitting long manuals; `doc-018` starts with a stray sentence from the rewording AI; the unclear question of E11.
 
+### Prediction for N1, written before the test (2027-01-02)
+
+Asked for by the user, so that the result cannot change the judgment afterwards. The agent had also read the original documents, so this is not neutral.
+
+**Question:** can the hidden problem (the temperature sensor) be found from the wiki pages alone, if the AI gets all of them?
+
+- **Yes, the answer is there.** The page `polaro-210` says that sensor faults appeared in three of its four reports. The same page gives the three different complaints: ice, soft food, a blinking light.
+- **Expected from the model:** it mentions the sensor in most tries, but names missing cooling tests or poor repair checks as the main problem in at least half of them.
+- **Reason:** the pages about the city and the model put the missing tests before the sensor or beside it, and repeat them. The question does not ask for a technical fault either.
+- **If that happens,** the wiki contains the fact but gives it the wrong weight.
+
 ## 15. Evidence
 
 Everything is made up, so nothing here is confidential. Each line of an answer file is one answer: question, system, score, facts found, and the full text of the answer.
