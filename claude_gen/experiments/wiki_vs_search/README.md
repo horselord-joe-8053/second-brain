@@ -293,20 +293,20 @@ An answer counts as **right** if it has the core fact. The other facts only chan
 - **Medium:** the facts are in the wiki, but must be connected or calculated, or something competes with them.
 - **Hard:** the originals have the answer, and the wiki lost it or kept only a part.
 
-| | Level | Question | Correct answer | Why this level | Wiki, expected | Originals, expected |
-|---|---|---|---|---|---|---|
-| 1 | Easy | Which kind of repair looks finished but does not last, and what works better? | Resetting the sensor. Replacing the probe works better | One sentence in `polaro-210` | 4 of 4 | 4 of 4 |
-| 2 | Easy | Are our fridges tested before they leave the stores? | Mostly not: 5 of 6 left without the cooling test | One sentence in `port-linden` | 4 of 4 | 4 of 4 |
-| 3 | Easy | What did the repairs for our customers in Port Linden cost in total? | 796 dollars | `port-linden` has the finished sum. The originals need adding up | 4 of 4 | 3 of 4 |
-| 4 | Medium | Is there one problem that hides behind many different complaints? | The temperature sensor, 3 of 6 | Missing cooling tests compete with it | 1 to 2 of 4 | 2 of 4 |
-| 5 | Medium | Which model costs us more per repair, and by how much? | Tundra Mini, about 188 against 105 dollars | No page has the average, and `tundra-mini` has no costs at all | 3 of 4 | 3 of 4 |
-| 6 | Medium | Which store causes the highest repair costs, and why? | Lakeshore Drive, 376 dollars, because both were Tundra Minis | Stores have no page of their own; costs must be added from single reports | 3 of 4 | 4 of 4 |
-| 7 | Medium | Does the same complaint always have the same cause? | No. Ice and sour milk each had two causes | Two comparisons across pages | 4 of 4 | 4 of 4 |
-| 8 | Medium | Is loss of refrigerant a problem of only one model? | No, one case in each model | The page about the pinhole says that the case does not establish low pressure, so the two stay apart | 2 of 4 | 3 of 4 |
-| 9 | Medium | Do we wait longer for the parts of one model than of the other? | Yes, 2 weeks against 1 | Waiting times are listed by job or by supplier, not compared by model | 4 of 4 | 4 of 4 |
-| 10 | Hard | Who keeps giving our customers a wrong explanation for the breakdowns, and what is it? | The stores, blaming overfilled shelves | The wiki dropped who had said it | 0 to 1 of 4 | 4 of 4 |
-| 11 | Hard | What do customers keep asking our technicians about? | How long such a fridge will last, 3 visits | The wiki kept it in one of three reports, as a remark about a missing value | 0 to 1 of 4 | 3 of 4 |
-| 12 | Hard | What keeps costing our technicians extra time at the visits, and how often? | Parking, 3 of 6; cramped kitchens, 2 of 6 | The wiki kept parking in two of three reports and the kitchen in one of two. It can find the topic, but not the right number | 0 to 1 of 4 | 3 of 4 |
+|  | Level | Question | Correct answer | Why this level | Why not the same every time | Wiki, expected | Originals, expected |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Easy | Which kind of repair looks finished but does not last, and what works better? | Resetting the sensor. Replacing the probe works better | One sentence in `polaro-210` | Nothing competes with it | 4 of 4 | 4 of 4 |
+| 2 | Easy | Are our fridges tested before they leave the stores? | Mostly not: 5 of 6 left without the cooling test | One sentence in `port-linden` | Nothing competes with it | 4 of 4 | 4 of 4 |
+| 3 | Easy | What did the repairs for our customers in Port Linden cost in total? | 796 dollars | `port-linden` has the finished sum. The originals need adding up | The sum is finished. Only mixing it up with another total (420 or 686) could go wrong | 4 of 4 | 3 of 4 |
+| 4 | Medium | Is there one problem that hides behind many different complaints? | The temperature sensor, 3 of 6 | Missing cooling tests compete with it | The AI may choose the missing cooling tests as the one problem | 1 to 2 of 4 | 2 of 4 |
+| 5 | Medium | Which model costs us more per repair, and by how much? | Tundra Mini, about 188 against 105 dollars | No page has the average, and `tundra-mini` has no costs at all | It must add and divide by itself, and may compare single repairs instead | 3 of 4 | 3 of 4 |
+| 6 | Medium | Which store causes the highest repair costs, and why? | Lakeshore Drive, 376 dollars, because both were Tundra Minis | Stores have no page of their own; costs must be added from single reports | It must collect costs by store, and may miss a report or name a store for another reason | 3 of 4 | 4 of 4 |
+| 7 | Medium | Does the same complaint always have the same cause? | No. Ice and sour milk each had two causes | Two comparisons across pages | Little risk: one clear example is enough | 4 of 4 | 4 of 4 |
+| 8 | Medium | Is loss of refrigerant a problem of only one model? | No, one case in each model | The page about the pinhole says that the case does not establish low pressure, so the two stay apart | It must see that two differently named faults are the same kind; the wiki advises against that | 2 of 4 | 3 of 4 |
+| 9 | Medium | Do we wait longer for the parts of one model than of the other? | Yes, 2 weeks against 1 | Waiting times are listed by job or by supplier, not compared by model | Little risk: the weeks are listed on several pages | 4 of 4 | 4 of 4 |
+| 10 | Hard | Who keeps giving our customers a wrong explanation for the breakdowns, and what is it? | The stores, blaming overfilled shelves | The wiki dropped who had said it | Only a guess can be right: the stores, the technicians or the supplier | 0 to 1 of 4 | 4 of 4 |
+| 11 | Hard | What do customers keep asking our technicians about? | How long such a fridge will last, 3 visits | The wiki kept it in one of three reports, as a remark about a missing value | The one remark left is easy to miss, and it does not show that customers ask often | 0 to 1 of 4 | 3 of 4 |
+| 12 | Hard | What keeps costing our technicians extra time at the visits, and how often? | Parking, 3 of 6; cramped kitchens, 2 of 6 | The wiki kept parking in two of three reports and the kitchen in one of two. It can find the topic, but not the right number | It can find parking, but would count 2 visits instead of 3 | 0 to 1 of 4 | 3 of 4 |
 
 **Expected in total:** wiki about 30 of 48 right, originals about 41 of 48.
 
