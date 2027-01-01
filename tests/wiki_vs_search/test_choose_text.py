@@ -139,6 +139,7 @@ def test_the_page_about_everything_is_named_as_such_and_always_considered() -> N
     strong_search(Many(), "How often did it fail?", ai, combined=True)
     assert "(covers ALL 8 documents)" in ai.ordering
     assert "names nothing in particular" in ai.ordering
+    assert "one event, object or detail" in ai.ordering  # there the page about everything comes last
 
 
 def test_without_an_overview_the_rule_about_it_is_left_out() -> None:

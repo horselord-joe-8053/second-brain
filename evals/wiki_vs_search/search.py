@@ -93,7 +93,7 @@ COMBINED = (
 )
 WHOLE = (
     "One text covers all documents. If the question names nothing in particular, it comes first, because a text "
-    "about one thing would pass off a part as the whole.\n"
+    "about one thing would pass off a part as the whole. If it asks about one event, object or detail, it comes last.\n"
 )
 
 

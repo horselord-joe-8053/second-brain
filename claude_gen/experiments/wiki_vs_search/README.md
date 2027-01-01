@@ -674,6 +674,43 @@ Same wiki as in the fridge exam, and only the overview was added. It was written
 
 **Prediction:** the wiki leads RAG by at least 20 points on the big-picture questions. Details: both right. **If the lead is under 10 points, the explanation is wrong or depends on the fridge company.**
 
+#### E19, result: the explanation is only partly confirmed
+
+108 answers, software frozen.
+
+| | RAG | Wiki, summaries first | Hybrid by division of work |
+|---|---|---|---|
+| Big picture, 8 questions, average score | 46 | **62** | 58 |
+| Big picture, main fact right of 24 | 11 | 16 | 16 |
+| Details, 4 questions, average score | **100** | 75 | **100** |
+| Details, main fact right of 12 | **12** | 9 | **12** |
+| All 12 questions, average score | 64 | 67 | **72** |
+
+**The wiki leads by 17 points on big-picture questions, less than the 20 that were predicted, and the 95% range is −10 to +44.** This exam alone does not prove a lead. For the first time the wiki also lost on details, and the hybrid had the best average over all questions, though not by a margin that would prove anything.
+
+| Question | RAG | Wiki | Why |
+|---|---|---|---|
+| g2 Money given back | 0 | **83** | RAG adds up what it sees, 160 euros. The overview has all six payments, 370 |
+| g7 Which tradespeople got the most? | 33 | **100** | Two bills each, on one page per company |
+| g6 Is "cold" always the same fault? | 67 | **100** | All three visits seen |
+| g4 Are the cleaners to blame? | 100 | 100 | One report explains it |
+| g3 Which repairs did not last? | 67 | 67 | Both usually name one of two |
+| g5 Why no towels? | **100** | 50 | Only two reports matter, and RAG finds both. The wiki said less precisely in which houses it happened |
+| g1 Most expensive house | 0 | 0 | See below |
+| g8 How often without tradespeople? | 0 | 0 | Nobody had counted that in advance, and no page can hold every possible count |
+| d3, d4 Hedge, life jacket | **100** | 67, 33 | The overview was put first for a detail it does not contain |
+
+**The most serious fault so far: the wiki invented who paid.** The original says: "He asked for 95 euros. The guests were quite annoyed." The wiki says: "The guests paid 95 euros for the repair." The same happened with "They charged 180 euros", which became "The guests were charged €180". The errors then **spread from two source pages to the pages of both houses, the heating company, Roofline, the office, Ana and the overview**. In g1 the 180 euros no longer counted as a repair of Heron House. RAG reads the original, so it cannot inherit such an error.
+
+**What this says about the golden objective:** the wiki is better at adding up, the originals are better at details and are not spoiled by earlier mistakes. That is the first result that speaks **for** a hybrid and not only for one of the two.
+
+### E20: no invented payers, and the overview last for details (written before the test)
+
+1. Wiki app, commit `d8a762e`: who paid, received or did something is written only as the source says it. If nobody is named or a pronoun is unclear, no person is filled in.
+2. Search: for a question about one event, object or detail, the page about everything comes last.
+
+The cottages are now used for tuning. **Prediction:** no page says any more that guests paid for a repair. g1 rises above 0, and the details return to at least 11 of 12.
+
 ## 15. Evidence
 
 Everything is made up, so nothing here is confidential. Each line of an answer file is one answer: question, system, score, facts found, and the full text of the answer.
