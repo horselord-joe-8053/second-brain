@@ -40,7 +40,8 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 34. [Story 33 — A smaller piece can forget what it belongs to](#war-story-33)
 35. [Story 34 — A search finds the best few, but a total needs them all](#war-story-34)
 36. [Story 35 — To compare things, you have to see them side by side](#war-story-35)
-37. [About the project](#about-project)
+37. [Story 36 — A part that looks complete is easily taken for the whole](#war-story-36)
+38. [About the project](#about-project)
 
 ---
 
@@ -86,6 +87,7 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 <tr><td style="background:#e3f2fd;color:#212121">33</td><td><a href="#war-story-33">A smaller piece can forget what it belongs to</a></td><td>Splitting short reports into smaller pieces made RAG worse, because the cost stayed and the product name was gone.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">34</td><td><a href="#war-story-34">A search finds the best few, but a total needs them all</a></td><td>When every document counts, picking some of them gives a confident wrong total. Adding them up beforehand helped a lot, but only for that kind of question.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">35</td><td><a href="#war-story-35">To compare things, you have to see them side by side</a></td><td>One or two complete pages filled the whole space that the model could read. Showing the first paragraph of several pages made comparisons possible.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">36</td><td><a href="#war-story-36">A part that looks complete is easily taken for the whole</a></td><td>A perfect overview page changed nothing, until the search was told what it covers. Before that, a true answer about one model was passed off as true for the company.</td></tr>
 </tbody>
 </table>
 
@@ -2455,6 +2457,74 @@ It also had a price. One question fell from 100 to 28, because its page began wi
 <h3 id="war-story-35-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">35.6 Takeaway</h3>
 
 **Decide what must be seen together before you decide what is shown in full.** Then write every page so that its first paragraph can stand alone.
+
+---
+
+<h2 id="war-story-36" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">36. A part that looks complete is easily taken for the whole</h2>
+
+**id:** SB-35  
+**creation:** 270102-070500  
+**last_updated:** 270102-070500  
+**concepts:** LLM Wiki, Retrieval, Reranking  
+**technologies:** Python, TypeScript, LLM Wiki  
+**keywords:** listwise LLM reranking, candidate preview, corpus overview page, document coverage, aggregation query, context budget  
+**difficulty:** 7  
+**significance:** 9  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-36-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">36.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">When several texts could answer a question, say how much each one covers. Otherwise a good answer about one part can be taken for the answer about everything.</strong>
+
+<h3 id="war-story-36-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">36.2 The Problem</h3>
+
+"How often did a repair fail, so that the customer came back?" Every system answered: **"0 of 5 repairs"**. It sounded exact and even gave its base. But there were six repairs, and the sixth had failed.
+
+<h3 id="war-story-36-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">36.3 Context</h3>
+
+The [assistant](#about-project) searches an AI-written wiki with pages about stores, suppliers and fridge models. An AI orders the search results, and the best ones are read.
+
+Five of the six repairs concerned one model, so its page was full of repairs and looked like the best match. **Everything on that page was true.** It just was not about the whole company. It is like asking how the school did and getting the results of one class.
+
+<h3 id="war-story-36-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">36.4 Root Cause</h3>
+
+There were two causes, one behind the other.
+
+**First, the page about everything was empty.** The wiki app creates an overview page as a template. The prompt tells the AI not to write it, because "the application maintains" it. The application only maintained the index, so nobody wrote it.
+
+**Second, filling it changed nothing.** The new overview said in its first paragraph that one complaint had returned, and the answer was still "0 of 5". The AI that orders the results sees only a short preview of each page, and **nothing in the preview said that this page covers all documents**.
+
+<h3 id="war-story-36-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">36.5 Resolution</h3>
+
+The app now writes the overview from all documents when its queue is empty. And the search **states the coverage** and says when it matters:
+
+**second-brain** · `evals/wiki_vs_search/search.py`
+
+```python
+WHOLE = (
+    "One text covers all documents. If the question names nothing in particular, it comes first, "
+    "because a text about one thing would pass off a part as the whole.\n"
+)
+
+def note(key: str) -> str:
+    if key not in many:
+        return ""
+    return f"(covers ALL {many[key]} documents) " if key in whole else f"(combines {many[key]} documents) "
+```
+
+**Checked** on the same wiki and questions, three tries each:
+
+| | No overview | Overview | Overview, coverage stated |
+|---|---|---|---|
+| "How often did a repair fail?" | 0 | 0 | **78** |
+| Main fact of ten broad questions, of 30 | 24 | 23 | **29** |
+
+The overview also takes space: two of the other questions lost 11 and 20 points.
+
+<h3 id="war-story-36-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">36.6 Takeaway</h3>
+
+**An exact number can hide a wrong base.** When an answer says "0 of 5", ask: five of how many? And when a program chooses between texts, tell it not only what each text is about, but how much it covers.
 
 ---
 
