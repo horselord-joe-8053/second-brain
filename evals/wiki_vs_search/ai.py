@@ -70,8 +70,14 @@ def json_from(reply: str, kind: type) -> object:
     """Read JSON from a reply, with or without a code fence. Anything else is an error."""
     text = re.sub(r"^```\w*\s*|\s*```$", "", reply.strip())
     try:
-        value = json.loads(text)
-    except json.JSONDecodeError as err:
+        try:
+            value = json.loads(text)
+        except json.JSONDecodeError:
+            if kind is not list:
+                raise
+            # Sometimes the AI sends one list per line instead of one list.
+            value = [item for line in text.splitlines() if line.strip() for item in json.loads(line)]
+    except (json.JSONDecodeError, TypeError) as err:
         raise ValueError(f"the AI did not reply with JSON: {reply[:120]!r}") from err
     if not isinstance(value, kind):
         raise ValueError(f"expected a JSON {kind.__name__}: {reply[:120]!r}")
