@@ -1,4 +1,4 @@
-# Does a compiled wiki beat direct search on big-picture questions?
+# Does a compiled wiki beat RAG on big-picture questions?
 
 Written with: onlyref skill
 Date: 2027-01-01, corrected the same day: the wiki is tested as it is before anything is added to it
@@ -45,11 +45,11 @@ The user also explained that the original app took too little from each document
 
 ## 1. Goal
 
-**The claim we test:** the more documents an answer is spread over, the more a compiled wiki beats direct search.
+**The claim we test:** the more documents an answer is spread over, the more a compiled wiki beats RAG.
 
 We ask two questions, one after the other, and report them separately:
 
-1. **Is the wiki good enough as it is?** The unchanged LLM Wiki, with its own search and its links between pages, against direct search.
+1. **Is the wiki good enough as it is?** The unchanged LLM Wiki, with its own search and its links between pages, against RAG.
 2. **Only if it falls short: does an extra layer help?** The same wiki plus theme pages that describe patterns across documents. This layer is our addition, not a standard part of LLM Wiki.
 
 Each question gets one of three answers by rules fixed beforehand: **true**, **false**, or **too close to call**.
@@ -70,7 +70,7 @@ The wiki is built by a fork of LLM Wiki (repository `llm-wiki`, checked out as `
 | Long documents are read whole but written thin | A document over the limit (at most 300,000 characters) is read in parts. All its pages must then fit in one answer of 8,192 to 32,768 tokens. In `brain/retail-md`, 64,335 words of sources became 11,375 words of concept pages and 4,262 of entity pages |
 | The earlier changes in the fork deepen single documents | Detail levels, full copies of sources and the service-manual profile add facts per document. None adds connections between documents |
 
-The old test could not settle the claim: 7 source files; broad questions without a provable answer; and the wiki received about three to four times more text than direct search. On broad briefings the wiki scored 35 and direct search 42 out of 100.
+The old test could not settle the claim: 7 source files; broad questions without a provable answer; and the wiki received about three to four times more text than RAG. On broad briefings the wiki scored 35 and RAG 42 out of 100.
 
 **How the old tests used the app:** the user opened `brain/retail-md` in the LLM Wiki desktop app, which read `raw/sources/` and wrote `wiki/`. The tests then asked the running app over its local connection (`LlmWikiHttpClient` in `scripts/retail/retail_brain/answer_manuals.py`), naming that folder (lane B in `config/retail-ingest-lanes.yaml`). The app returned its 5 best pages.
 
@@ -80,8 +80,8 @@ The old test could not settle the claim: 7 source files; broad questions without
 
 | Source | Finding | What we take from it |
 |---|---|---|
-| [Cochran 2026](https://arxiv.org/abs/2605.18490), 24 papers, 13 questions | The wiki connected papers much better. A direct search that first splits the question closed most of that gap. The wiki used about 21 times more tokens per question | Test against a **strong** direct search too, and give both sides equal text |
-| [Test with 120 company documents](https://wpnews.pro/news/karpathy-s-llm-wiki-vs-rag-vs-pasting-everything-60-questions-on-the-same-120), 60 questions | Wiki 46, direct search 39 and 37, pasting everything 50. The wiki's misses on lookups and two-step questions came from the build, which silently skipped documents | Check that no document is lost. Include "paste everything" |
+| [Cochran 2026](https://arxiv.org/abs/2605.18490), 24 papers, 13 questions | The wiki connected papers much better. A RAG that first splits the question closed most of that gap. The wiki used about 21 times more tokens per question | Test against a **strong** RAG too, and give both sides equal text |
+| [Test with 120 company documents](https://wpnews.pro/news/karpathy-s-llm-wiki-vs-rag-vs-pasting-everything-60-questions-on-the-same-120), 60 questions | Wiki 46, RAG 39 and 37, pasting everything 50. The wiki's misses on lookups and two-step questions came from the build, which silently skipped documents | Check that no document is lost. Include "paste everything" |
 | [Unbiased evaluation of GraphRAG](https://arxiv.org/abs/2506.06331) | Order and length of answers sway an AI judge. Without those effects, gains shrank or vanished | Judge facts one answer at a time, with an equal length limit |
 | [GraphRAG](https://arxiv.org/abs/2404.16130) | Summaries of groups of related facts help with questions about a whole collection | Build theme pages from grouped notes |
 | [Summary of a Haystack](https://arxiv.org/abs/2407.01370) | Planted facts in made-up documents make summaries measurable | Plant patterns, so that every answer is provable |
@@ -103,7 +103,7 @@ The Cochran paper was read in part and the 120-document article through a mirror
 | D9 | The theme prompts never mention retail, the planted patterns or the questions | Agent | Otherwise the test is rigged |
 | D10 | Question 1 uses the wiki without any code change. For question 2: at most three builds on practice data, then a freeze. Each test gets new documents, created only after its freeze | Agent | Prevents tuning until it wins |
 | D11 | Theme pages go into the wiki fork, in one new module. `ingest.ts` gets as few changes as possible | Agent | Easy to follow, and upstream updates stay possible |
-| D12 | Direct search runs in memory, without Postgres. The wiki runs in the real desktop app | Agent | Fewer parts on one side; the real thing on the other |
+| D12 | RAG runs in memory, without Postgres. The wiki runs in the real desktop app | Agent | Fewer parts on one side; the real thing on the other |
 | D14 | "As it is" means branch `feature/evo-12-enhance-detail-levels` with detail level "high", plus embeddings switched on. All settings are recorded. Proposed, waiting for the user | Agent | The user found that the original app extracts too little and added the detail levels for that reason. Embeddings give both sides search by meaning |
 | D13 | The long-PDF cleanup gets its own plan after this test | Agent | It improves exact details; this test is about connections |
 
@@ -133,7 +133,7 @@ The Cochran paper was read in part and the 120-document article through a mirror
 - **Judge: 86% agreement (116 of 135 facts), 90% needed.** 40 answers were rated by the agent without seeing system or score. 15 of the 19 differences are in questions about late deliveries (q09, q15, q16, q17). In the other four questions it is 56 of 60 (93%). Contradictions agree in 28 of 40 answers, 18 of 20 outside those questions.
 - **Those four questions are unsound in the trial.** Each supplier wrote two letters with two different reasons, so there is no "usual" reason. An answer that says so is right, and was marked as contradicting. `check_world.py` does not look for a tie. In full-size companies the usual reason leads clearly (5 letters against at most 3).
 - **Other limits are met:** paste_all 75 on wide questions (at least 70), no system above 95 there.
-- **The trial is too small for a verdict.** All documents together are 10,763 tokens, so 8,000 tokens show direct search about 29 of the 40. It hardly has to search.
+- **The trial is too small for a verdict.** All documents together are 10,763 tokens, so 8,000 tokens show RAG about 29 of the 40. It hardly has to search.
 - **The wiki is about 11 times longer than its sources:** 118,000 tokens. An average source page has 1,571 tokens for a document of 269. Only 3 to 5 pages fit in the limit, and `recurring-appliance-faults` alone has 9,288. This is a real weakness of the wiki at detail level "high", not a fault of the test.
 
 - **Cause, suggested by the user and confirmed in the code:** `src/lib/ingest-detail-prompts.yaml` defines each level by being longer than another ("three to five times the depth of low", "significantly longer than medium"). No level looks at the length of the document. Pages about one document have a median of 920 words for 194 in the original. About a fifth of their words say what the document does *not* say.
@@ -178,14 +178,14 @@ The user's rule: solve everything with about 8 documents before a big batch. Six
 
 Big-picture questions, points out of 100, systems 2 (`raw_strong`) and 4 (`wiki_strong`):
 
-| Step | Times asked (wiki) | Direct search, 1,000 | Wiki, 1,000 | Direct search, 2,000 | Wiki, 2,000 |
+| Step | Times asked (wiki) | RAG, 1,000 | Wiki, 1,000 | RAG, 2,000 | Wiki, 2,000 |
 |---|---|---|---|---|---|
 | Short pages and a page per shared name | 1 | 51 | 39 | 94 | 53 |
 | Test corrected: no technical header in wiki hits | 2 | 48 | 63 | 88 | 52 |
 | Shared pages about causes, results and totals | 2 | 48 | 78 | 88 | 83 |
 | **Eight unseen documents, nothing changed** | 2 | **61** | **62** | **86** | **53** |
 
-The direct search numbers of rows 2 and 3 are the same answers; they include those of row 1. Narrow questions, unseen documents: direct search 90 and 100, wiki 95 and 100.
+The RAG numbers of rows 2 and 3 are the same answers; they include those of row 1. Narrow questions, unseen documents: RAG 90 and 100, wiki 95 and 100.
 
 - The gain on the first set was partly fitting: it did not hold on unseen documents. The wiki code was changed while looking at the first set only.
 - On unseen documents the wiki is strong where a page covers the question (a city: 100 in all four answers) and weak where none does (one cause behind many complaints, what stores believe, the most expensive model).
@@ -416,7 +416,7 @@ One practice company with 40 documents and 12 questions, all systems. Because of
 **Check type:** judged. **Needs the user's OK: cost taken from phase 5.**
 
 - [ ] Use only practice companies, and those of the first test. All of them count as practice from now on
-- [ ] At most three builds. Each change is general and gets a normal test first. The strong direct search gets the same three attempts
+- [ ] At most three builds. Each change is general and gets a normal test first. The strong RAG gets the same three attempts
 - [ ] Freeze again, as in phase 5
 
 ### Phase 8. Second test: the wiki with theme pages

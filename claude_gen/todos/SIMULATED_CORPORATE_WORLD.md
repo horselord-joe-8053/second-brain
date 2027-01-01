@@ -2,7 +2,7 @@
 
 **Status: IDEA** · Noted: 2 January 2027 · Distant future, and bigger than a normal to-do item
 
-Written down from a spoken conversation. The idea is not finished; the user wants to settle the test of wiki against direct search first.
+Written down from a spoken conversation. The idea is not finished; the user wants to settle the test of wiki against RAG first.
 
 ## The idea
 
@@ -22,7 +22,7 @@ People can use it to:
 
 ## Why it fits this project
 
-The test of wiki against direct search already creates a small company by code: cities, suppliers, products, repairs, costs, and the documents that staff would write about them (`evals/wiki_vs_search/world.py`). It is a still picture of half a year. A simulated world would let time pass, and let decisions have consequences.
+The test of wiki against RAG already creates a small company by code: cities, suppliers, products, repairs, costs, and the documents that staff would write about them (`evals/wiki_vs_search/world.py`). It is a still picture of half a year. A simulated world would let time pass, and let decisions have consequences.
 
 A Second Brain could then be tested on a company whose true state is always known, and a chief of staff could be judged by what happens after its advice.
 

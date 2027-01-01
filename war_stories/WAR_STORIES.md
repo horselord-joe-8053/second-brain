@@ -1204,13 +1204,13 @@ Ask an LLM judge for **structured observations**, not final policy. Deterministi
 
 <h3 id="war-story-17-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">17.2 The Problem</h3>
 
-The [assistant](#about-project) can answer from an AI-written wiki or from the original documents. An earlier test compared the two on broad questions, but **the wiki side received about three to four times more text than direct search**. The scores were 35 for the wiki and 42 for direct search, out of 100, and **neither number could settle which method was better**.
+The [assistant](#about-project) can answer from an AI-written wiki or from the original documents. An earlier test compared the two on broad questions, but **the wiki side received about three to four times more text than RAG**. The scores were 35 for the wiki and 42 for RAG, out of 100, and **neither number could settle which method was better**.
 
 <h3 id="war-story-17-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">17.3 Context</h3>
 
 It is like an open-book exam in which one student may bring four books and the other only one. Whatever the marks are, they say little about who takes better notes.
 
-The unequal amounts were easy to miss, because the setting looked equal: **both sides returned their five best results**. But a result is not the same size on each side. Direct search returns short pieces of a document, while the wiki returns whole pages.
+The unequal amounts were easy to miss, because the setting looked equal: **both sides returned their five best results**. But a result is not the same size on each side. RAG returns short pieces of a document, while the wiki returns whole pages.
 
 <h3 id="war-story-17-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">17.4 Root Cause</h3>
 
@@ -1842,7 +1842,7 @@ This changes what to improve. A faster computer or shorter documents would hardl
 
 <h3 id="war-story-26-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">26.2 The Problem</h3>
 
-A wiki was built so that broad questions could be answered from a few well-prepared pages. In a small trial **it scored 40 out of 100 on such questions, while direct search in the original documents scored 88**, with the same amount of text allowed for both.
+A wiki was built so that broad questions could be answered from a few well-prepared pages. In a small trial **it scored 40 out of 100 on such questions, while RAG in the original documents scored 88**, with the same amount of text allowed for both.
 
 <h3 id="war-story-26-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">26.3 Context</h3>
 
@@ -1891,7 +1891,7 @@ sum(wiki) / sum(raw)            # above 1: the "summary" is longer than the sour
 </tbody>
 </table>
 
-**Checked:** the lengths were counted on the finished wiki, and the same search was repeated to see which pages reached the answering model. Four broad questions are too few for a verdict on wikis in general, and with so few documents direct search had an easy task. The lesson about length holds regardless.
+**Checked:** the lengths were counted on the finished wiki, and the same search was repeated to see which pages reached the answering model. Four broad questions are too few for a verdict on wikis in general, and with so few documents RAG had an easy task. The lesson about length holds regardless.
 
 A better instruction describes **what to keep, not how much to write**: keep every fact once, and never let the page become longer than the document. The level of detail then decides which facts are worth keeping. The ratio of wiki to sources also belongs in every build report, so that a wiki that grows instead of condensing is noticed at once.
 
@@ -2207,6 +2207,6 @@ return " ".join(w.lower() if w in {"AND", "OR", "NOT", "IN"} else w for w in fou
 **second-brain** is a system for a fridge retailer's after-sales team, with the goal of a Second Brain and an AI chief of staff for the company. It works with **past repair tickets** and **fridge manuals**, and has two kinds of search:
 
 - **Wiki search:** an AI model reads the documents first and writes a linked wiki. This is meant for big-picture questions.
-- **Direct search:** the original documents are searched by meaning and by keyword, and the two lists are merged. This is meant for specific questions.
+- **RAG:** the original documents are searched by meaning and by keyword, and the two lists are merged. This is meant for specific questions.
 
 An AI model writes the answer from what was found. In tests, a second AI model, **the judge**, compares it with an answer key.

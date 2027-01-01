@@ -1,4 +1,4 @@
-# Lab notebook: does an AI-written wiki beat direct search?
+# Lab notebook: does an AI-written wiki beat RAG?
 
 The raw record of every experiment: what we asked, what we did, what came out, what we believed and what turned out to be wrong. War stories are extracted from it later, so **failures and wrong explanations stay in**.
 
@@ -41,11 +41,30 @@ The raw record of every experiment: what we asked, what we did, what came out, w
 | 4 | `wiki_strong` | The same extra steps as system 2, in the wiki |
 | 5 | `paste_all` | Reads all original documents. A check that the questions can be answered at all |
 
+**Systems 1 and 2 are RAG.** Exact setup of system 2, the one we compare with the wiki:
+
+| Step | Setting |
+|---|---|
+| Chunking | 2,000 characters per chunk, 200 overlap |
+| Embeddings | `text-embedding-3-small`, the same as in the wiki app |
+| Retrieval | Hybrid: vector search plus keyword search (BM25), merged by reciprocal rank fusion, top 30 per search |
+| Query splitting | An AI writes up to 6 searches, then up to 3 more for what is still missing |
+| Reranking | An AI reorders the top 20 |
+| Generation | The best chunks go to `gpt-5.6-luna` until the context budget is full |
+
+**A weakness of every test so far:** the documents have about 200 to 300 tokens each, so in the two small tests **every document was exactly one chunk**. Chunking was never tested there, and retrieval had only 8 chunks to choose from. These tests find faults in the wiki; they do not show which approach is better.
+
+| Test | Share of all documents that fits into the context budget |
+|---|---|
+| E04, 40 documents, 8,000 tokens | about 75% |
+| E07 to E10, 8 documents, 1,000 tokens | about 45% |
+| E07 to E10, 8 documents, 2,000 tokens | about 90% |
+
 Terms used below:
 
 - **Ingestion:** the app reads each document and writes wiki pages from it.
 - **Page:** any file that ingestion writes. Every document gets a page about itself; names and ideas can get pages of their own.
-- **Reading space:** how much text the answering AI may read for one question, in tokens (1,000 tokens are about 750 words).
+- **Context budget:** how much retrieved text the answering AI gets for one question, in tokens (1,000 tokens are about 750 words).
 - **Score:** the share of expected facts in the answer, 0 to 100, with points taken off for contradictions. An AI judge decides, without being told the system.
 
 Models: `gpt-5.6-luna` writes the wiki and answers, `gpt-5.6-terra` judges. The company and its documents are made up, so every correct answer is known.
@@ -53,13 +72,13 @@ Models: `gpt-5.6-luna` writes the wiki and answers, `gpt-5.6-terra` judges. The 
 ## 2. E01: the old test
 
 **Did:** 7 long source files and broad questions.
-**Result:** wiki 35, direct search 42.
+**Result:** wiki 35, RAG 42.
 **Learned:** the result could not be used. The wiki side received three to four times more text, and the questions had no provable answer. *Measured.*
 **Story:** 17.
 
 ## 3. E02: building a fair test
 
-**Did (1 January 2027):** a generator for a made-up fridge retailer, with planted facts; questions that need 1, a few, or many documents; the same reading space for both sides; a judge that does not know the system; a spending limit.
+**Did (1 January 2027):** a generator for a made-up fridge retailer, with planted facts; questions that need 1, a few, or many documents; the same context budget for both sides; a judge that does not know the system; a spending limit.
 **Went wrong:** 4 of 40 generated data sets could be answered from half of the evidence. Code now proves each question before use.
 **Learned:** check the exam before grading the students. *Measured.*
 **Stories:** 18, 21, 22.
@@ -74,7 +93,7 @@ Models: `gpt-5.6-luna` writes the wiki and answers, `gpt-5.6-terra` judges. The 
 
 ## 5. E04: 40 documents
 
-12 questions, 5 systems, 8,000 tokens of reading space. Cost: 0.32 USD, without building the wiki.
+12 questions, 5 systems, 8,000 tokens of context budget. Cost: 0.32 USD, without building the wiki.
 
 | System | 1 document | 2 to 5 | about 10 |
 |---|---|---|---|
@@ -88,8 +107,8 @@ Models: `gpt-5.6-luna` writes the wiki and answers, `gpt-5.6-terra` judges. The 
 
 **What was wrong with this test, found during or after it:**
 
-1. The wiki had **11 times as many tokens as its sources**, so only 3 to 5 pages fitted into the reading space.
-2. Direct search could read about 29 of the 40 documents. It hardly had to search.
+1. The wiki had **11 times as many tokens as its sources**, so only 3 to 5 pages fitted into the context budget.
+2. RAG could read about 29 of the 40 documents. It hardly had to search.
 3. Four questions asked for the "usual" reason of a supplier that had given two different reasons once each. The judge agreed with a blind check on only 86% of the facts; without those questions on 93%.
 4. The strong search saw only headers of wiki pages (found later, [E08](#9-e08-the-test-was-unfair-to-the-wiki)). The 40 of `wiki_strong` is therefore probably too low.
 
@@ -133,9 +152,9 @@ From here on, the user's rule applies: **solve everything with about 8 documents
 
 **Result, all questions asked once:**
 
-| Big-picture questions | Reading space 1,000 | Reading space 2,000 |
+| Big-picture questions | Context budget 1,000 | Context budget 2,000 |
 |---|---|---|
-| Direct search (2) | 51 | 94 |
+| RAG (2) | 51 | 94 |
 | Wiki (4) | 39 | 53 |
 
 **Surprise:** the wiki still lost, and the *strong* wiki search did worse than the simple one (39 against 58). The first version of the Milbrook page counted trivia ("four photographs in five reports") and left out the total cost.
@@ -157,25 +176,25 @@ From here on, the user's rule applies: **solve everything with about 8 documents
 ## 10. E09: pages about causes, not trivia
 
 **Changed:** the instructions for shared pages now ask for causes, results and totals, and leave out routine. The AI is told not to add doubts.
-**Result on the same questions:** wiki 78 (1,000) and 83 (2,000); direct search 48 and 88. The Milbrook page had the right total (615 dollars) and the right counts.
+**Result on the same questions:** wiki 78 (1,000) and 83 (2,000); RAG 48 and 88. The Milbrook page had the right total (615 dollars) and the right counts.
 **Warning written down at the time:** the wiki had been improved while looking at these same questions.
 
 ## 11. E10: eight unseen documents
 
 **Did:** eight documents from Port Linden, chosen by a fixed rule and a random draw. Questions fixed before any result. Nothing changed in the wiki app.
 
-| Big-picture questions | Reading space 1,000 | Reading space 2,000 |
+| Big-picture questions | Context budget 1,000 | Context budget 2,000 |
 |---|---|---|
-| Direct search (2) | 61 | **86** |
+| RAG (2) | 61 | **86** |
 | Wiki (4) | 62 | 53 |
 
-Narrow questions: direct search 90 and 100, wiki 95 and 100.
+Narrow questions: RAG 90 and 100, wiki 95 and 100.
 
 **Learned:**
 
 - **Part of the gain in E09 was fitting.** 78 became 62, and 83 became 53. *Likely*; other documents are also simply different.
 - The wiki got 100 on the city question in all four answers. It was weak on questions without a page of their own.
-- 2,000 tokens are nearly all of these 8 documents, so direct search hardly has to choose. 1,000 is closer to real life.
+- 2,000 tokens are nearly all of these 8 documents, so RAG hardly has to choose. 1,000 is closer to real life.
 - The same question can score 0 and then 100. Differences under about 20 points mean little.
 
 Cost of E07 to E10: 1.32 USD, without building the wikis. The first estimate had been "a few cents".
@@ -184,14 +203,14 @@ Cost of E07 to E10: 1.32 USD, without building the wikis. The first estimate had
 
 The user asked to follow a single question: **"Is there one problem that hides behind many different complaints?"** Expected: a faulty temperature sensor, in 3 of 6 repairs, behind ice, soft food and a blinking light.
 
-| Points, two tries | Reading space 1,000 | Reading space 2,000 |
+| Points, two tries | Context budget 1,000 | Context budget 2,000 |
 |---|---|---|
-| Direct search (2) | 67 and 40 | 100 and 67 |
+| RAG (2) | 67 and 40 | 100 and 67 |
 | Wiki (4) | 50 and 100 | 25 and 0 |
 
 **What they said:**
 
-- Direct search named the sensor faults in every answer, but in three of four it gave **missing cooling tests** as the main problem.
+- RAG named the sensor faults in every answer, but in three of four it gave **missing cooling tests** as the main problem.
 - The wiki named temperature control once. Three times it said the common problem was poor testing and repair checks, not one fault.
 
 **What the wiki's pages contained:**
@@ -214,13 +233,13 @@ The user asked to follow a single question: **"Is there one problem that hides b
 
 Worked out by the user while discussing E11:
 
-> The wiki judges twice: first when it summarizes, without knowing the question, and again when it answers. Direct search judges only when the question is asked, on the original text. So a mistake in the first judgment is carried into the second.
+> The wiki judges twice: first when it summarizes, without knowing the question, and again when it answers. RAG judges only when the question is asked, on the original text. So a mistake in the first judgment is carried into the second.
 
 **How well does it hold?**
 
 - It fits E11, and the store names lost in E06.
 - **The first judgment can also help.** The city question scored 100 because counting and adding up had been done beforehand.
-- **Direct search is not free of judgment before answering.** In system 2 an AI also splits the question and orders the results, but it only chooses texts and never rewrites them. System 4 does the same, so this does not explain the difference between them.
+- **RAG is not free of judgment before answering.** In system 2 an AI also splits the question and orders the results, but it only chooses texts and never rewrites them. System 4 does the same, so this does not explain the difference between them.
 - The wiki links every page to its sources, so a mistake could be repaired by looking there. No system does that yet.
 
 *Likely, not tested.* Experiment N1 below would test it.
@@ -233,7 +252,7 @@ Worked out by the user while discussing E11:
 | N2 | Do the repeated doubts mislead the answer? | The same wiki with those sentences removed, the same questions |
 | N3 | Does one page per real problem help? | Bring different words for one fault together, then ask again on unseen documents |
 | N4 | Does looking up the source repair a wrong summary? | A system that reads wiki pages first, then the originals they link to |
-| N5 | When is direct search really short of space? | More documents, the same reading space. Only after N1 to N4 |
+| N5 | When is RAG really short of space? | More documents, the same context budget. Only after N1 to N4 |
 | N6 | How much is chance? | More tries per question |
 
 Also open: splitting long manuals; `doc-018` starts with a stray sentence from the rewording AI; the unclear question of E11.
@@ -247,7 +266,7 @@ Everything is made up, so nothing here is confidential. Each line of an answer f
 | `documents-40.json` | The 40 original documents |
 | `questions-milbrook-8.json`, `questions-port-linden-8.json` | The 11 questions of each small test, with the expected facts |
 | `E04-…-answers.jsonl` | 60 answers, 40 documents |
-| `E07-…` to `E10-…-answers.jsonl` | The answers of the small tests. `limit` is the reading space, `try` the attempt. E08 and E09 repeat the direct search answers they were compared with |
+| `E07-…` to `E10-…-answers.jsonl` | The answers of the small tests. `limit` is the context budget, `try` the attempt. E08 and E09 repeat the RAG answers they were compared with |
 | `wiki-1-…` to `wiki-6-….md` | Every version of the wiki, all pages in one file. Compare `milbrook.md` in versions 4 and 5 |
 
 The code is on the branch `feature/librarian-routing` here (test) and `feature/page-length` in the repository `llm-wiki` (app).
@@ -256,7 +275,7 @@ The code is on the branch `feature/librarian-routing` here (test) and `feature/p
 
 | Lesson | From | Story |
 |---|---|---|
-| Equal reading space before comparing | E01 | 17 |
+| Equal context budget before comparing | E01 | 17 |
 | Prove the questions first | E02 | 18 |
 | Watch the pace, not only for a standstill | E03 | 19 |
 | Count the inputs before judging the output | E03 | 20 |

@@ -72,7 +72,7 @@ An own version should do better here:
 - **Patterns across many documents:** the app writes pages for one document at a time. No step describes what many documents have in common.
 - **A complete table of contents:** the app keeps only the latest 200 lines.
 
-**Decide after the test of wiki against direct search.** If the wiki does not answer big-picture questions better, there is no reason to build one. If it does, the test also shows which parts matter.
+**Decide after the test of wiki against RAG.** If the wiki does not answer big-picture questions better, there is no reason to build one. If it does, the test also shows which parts matter.
 
 ## 2. LLM Wiki takes too long to process a short document
 
