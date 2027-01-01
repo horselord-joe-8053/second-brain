@@ -28,7 +28,7 @@ Hypothesis:         the wiki wins on big-picture questions
 
 **A condition for every fix: it must stay general.** The wiki will take in all kinds of material, not only repair reports. A fix that only helps the questions or documents of a test does not count, even if the scores rise.
 
-**Where it stands (after E20):** supported, not proven. In three exams with frozen software the wiki was ahead on big-picture questions each time, clearly in one of them. On details RAG and the wiki were about equal. Each exam used only one build of the wiki, and builds differ. Details: "Where things stand after E12 to E20", before chapter 15.
+**Where it stands (after E21):** supported, in small tests. In three exams with frozen software and three builds each, the wiki was clearly ahead on big-picture questions when the documents were similar and had to be added up: +30 points over RAG (95% range +13 to +48, 18 questions). With documents of mixed kinds there was no lead. On details the hybrid was the safest (95 of 96), and the wiki missed some in one exam. Not yet shown: that this holds with long or with hundreds of documents.
 
 ## Chapters
 
@@ -734,6 +734,44 @@ The cottages are now used for tuning. **Prediction:** no page says any more that
 
 **Prediction:** single questions change a lot between builds, often by 50 points. The average of an exam changes by 5 to 12 points. Fridges: the wiki stays at least 20 points ahead of RAG in every build. Cottages: ahead on average, but not in every build. Festival: no clear lead. **If the fridge lead falls under 20 in any build, the first result was partly luck.**
 
+#### E21, result: the averages hold, single questions do not always
+
+430 answers from six new wikis. Average score on the big-picture questions, one value per build:
+
+| Exam | RAG | Wiki, builds 1, 2, 3 | Wiki, average | Hybrid, average |
+|---|---|---|---|---|
+| Fridges, similar documents | 35 | 74, 71, 76 | **74** | 73 |
+| Cottages, similar documents | 46 | 62, 64, 71 | **66** | 60 |
+| Festival, mixed documents | 63 | 68, 66, 62 | **65** | 59 (2 builds) |
+
+Lead over RAG in points. The 95% range now contains both kinds of chance, questions **and** builds:
+
+| | Wiki | Hybrid |
+|---|---|---|
+| Fridges | **+39** (+16 to +62) | +38 (+17 to +61) |
+| Cottages | +20 (−6 to +49) | +14 (−13 to +45) |
+| Festival | +2 (−6 to +12) | −5 (−17 to +5) |
+| **Both sets of similar documents, 18 questions** | **+30 (+13 to +48)** | +27 (+10 to +46) |
+| All three, 24 questions | +23 (+10 to +36) | +19 (+5 to +34) |
+
+**The prediction held:** the averages moved by 5 to 9 points, the fridge lead stayed above 20 in every build, and the festival has no lead. Two parts were too pessimistic. The cottages wiki was ahead in all three builds, and only 3 of 24 questions moved by 50 points or more (g1, g4, g7).
+
+**So the fridge result was not luck.** The first build had +39, and the average of three is +39.
+
+**Why g7 and g1 jump: much of this "luck" is one fault.** Roofline got 220 and 180 euros, 400 together. Build 2 wrote "one €220 Roofline charge, one €180 **guest charge**", so Roofline came to 220 and the wrong company won.
+
+| Cottages wiki | Pages that say guests paid or were charged | g1 | g7 |
+|---|---|---|---|
+| Build 1 | 8 | 0 | 100 |
+| Build 2 | 4 | 17 | 8 |
+| Build 3 | 0 | 67 | 100 |
+
+Three builds are too few to prove this, but the wrong answers of build 2 quote the mistake.
+
+**Details, main fact right:** the wiki missed many in the cottages (23 of 36), always the same two: the hedge and the life jacket. In the other two exams it had all 72. The hybrid had 95 of 96 and RAG 34 of 36.
+
+**What is still open:** only two sets with similar documents, and eight documents each. The same agent wrote the cottage and festival documents, most questions and the software, although the questions were fixed before the wikis were built. RAG answered each question three times, and those answers were used for all builds.
+
 ### E22: stop mistakes at the door, and find details deep in a page (written before the test)
 
 **1. Compare new pages with the original**, wiki app `9908260`. Before the pages of a document are written, the AI lists statements that the original does not support. It names only the wrong sentence and its correction, and the code replaces exactly that sentence. One more call per document.
@@ -750,21 +788,21 @@ Tried first on 32 finished source pages, for about 5 cents, with two versions of
 
 **Prediction:** no page says that guests or customers paid something the original does not say. Cottages: details at least 11 of 12 with the new ordering, g1 and g7 both above 50. Fridges and festival change by less than 8 points. The new ordering helps the wiki on details and changes RAG little, because its texts are short.
 
-### Where things stand after E12 to E20
+### Where things stand after E12 to E21
 
-| Exam, software frozen | Documents | RAG | Wiki | Difference (95%, one build) |
+| Exam, software frozen, three builds | Documents | RAG | Wiki | Difference (95%, questions and builds) |
 |---|---|---|---|---|
-| Fridges, unseen | similar | 35 | 74 | +39 (+19 to +59) |
-| Cottages | similar | 46 | 62 | +17 (−10 to +44) |
-| Festival | mixed | 63 | 68 | +4 (−1 to +10) |
+| Fridges, unseen | similar | 35 | 74 | +39 (+16 to +62) |
+| Cottages | similar | 46 | 66 | +20 (−6 to +49) |
+| Festival | mixed | 63 | 65 | +2 (−6 to +12) |
 
 Big-picture questions only. The wiki was ahead in all three, clearly in one.
 
-1. **The hypothesis is supported, not proven:** the wiki tends to win when many similar documents must be added up and do not fit into the budget.
-2. **On details RAG and the wiki are about equal**: main fact right in 34 and 33 of 36 answers over the three exams. Each lost some in one of them. The hybrid had 36 of 36, in two versions. RAG cannot inherit an error from a summary.
-3. **The hybrid is the right goal, but not solved.** At 550 tokens there is no room for both. It was ahead over all questions of the cottages exam, and behind the wiki on the big-picture questions of the other two.
+1. **The hypothesis is supported, and it is about the kind of documents too:** the wiki wins when many similar documents must be added up and do not fit into the budget.
+2. **On details the hybrid is the safest:** main fact right in 95 of 96 answers, RAG in 34 of 36, the wiki in 95 of 108. The wiki lost all 13 in the cottages, on two questions about small things deep in a page.
+3. **The hybrid is close to the wiki on big-picture questions about similar documents** (+27 against +30 over RAG), and keeps the details. With mixed documents it was weaker. At 550 tokens there is little room for both.
 
-**Next, in this order:** (1) three builds per exam, to learn how much luck is in a build; (2) compare each new source page with its original and correct it before other pages use it; (3) the wiki search should order by the best matching passage, not by the first 300 characters; (4) let the question decide how the hybrid shares its space.
+**Next:** E22 above, then a better hybrid, then long documents and larger numbers.
 
 ## 15. Evidence
 
@@ -776,6 +814,7 @@ Everything is made up, so nothing here is confidential. Each line of an answer f
 | `questions-milbrook-8.json`, `questions-port-linden-8.json` | The 11 questions of each small test, with the expected facts |
 | `E04-…-answers.jsonl` | 60 answers, 40 documents |
 | `E07-…` to `E10-…-answers.jsonl` | The answers of the small tests. `limit` is the context budget, `try` the attempt. E08 and E09 repeat the RAG answers they were compared with |
+| `E21-…-build2/3-answers.jsonl` | The second and third build of each exam |
 | `wiki-1-…` to `wiki-6-….md` | Every version of the wiki, all pages in one file. Compare `milbrook.md` in versions 4 and 5 |
 
 The code is on the branch `feature/librarian-routing` here (test) and `feature/page-length` in the repository `llm-wiki` (app).
@@ -803,7 +842,7 @@ The code is on the branch `feature/librarian-routing` here (test) and `feature/p
 | Search finds the best few, a total needs them all | E16 | 34 |
 | To compare things, see them side by side | E15 | 35 |
 | A mistake in a summary is copied, not corrected | E19, E20 | 37 |
-| **Building twice gives two different wikis** | E20 | wait until it is measured |
+| Building twice gives two different wikis, and much of the difference was one fault | E20, E21 | 38 |
 | **Save what was read, not only what was answered** | E11 | not written |
 | **Doubts in a summary can become the answer** | E11 | wait for N2 |
 
