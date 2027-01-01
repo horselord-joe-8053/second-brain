@@ -236,6 +236,9 @@ Details: `claude_gen/experiments/wiki_vs_search/README.md`, E12 and E13.
 | D16 | Candidate rule for the wiki: *if a source reports a claim that someone disputes or disproves, keep who made it.* Kept only if a manual, a contract and an email thread do not get worse | User's idea, worded by the agent | Depends on the situation, not on the kind of document |
 | D17 | The hybrid is tested as a system of its own: half of the same context budget from each side | Agent | It is the golden objective |
 | D18 | Measure before changing the wiki | Agent | Otherwise the effect of a change cannot be seen |
+| D19 | The app writes `overview.md` itself when its queue is empty. An overview that a person wrote is never changed | Agent | The page existed as an empty template, and questions about the whole had no page |
+| D20 | Two names count as one thing only if one contains the other **and** the AI agrees | Agent | A wrong merge does more harm than two pages |
+| D21 | After an exam is used to improve something, it counts as practice, and a new one is written | Agent | Scores on practice questions always rise |
 
 ## 5. Project facts
 
@@ -322,8 +325,12 @@ This order replaces going straight to phase 5. Phases 5 to 9 stay below as the l
 
 - [x] **Step 0.** Repair the judge and check it against answers read by hand
 - [x] **Step 1.** E13: RAG, wiki and hybrid with 550 tokens, 18 questions, 3 tries. Right answers: big picture RAG 11, wiki 14, hybrid 13 of 27; lost facts 6, 0, 6 of 9; details 18 of 18 each. Too close to call. The wiki often had the answer, but the search put pages about single repairs first
-- [ ] **Step 2a.** Proposed: for a broad question, the wiki search prefers pages that combine many documents. Same wiki, same questions, plus new ones that were not used to find this. Needs the user's OK
-- [ ] **Step 2b.** Add the rule of D16, rebuild the wiki from the same 8 documents, repeat. Check it on a manual, a contract and an email thread too. Needs the user's OK
+- [x] **Step 2a.** The wiki search prefers pages that combine many documents (E14), and shows the summaries of several pages before the details of one (E15). Approved by the user as part of the 10 USD allowance
+- [x] **Step 2b.** The rule of D16 is built in (E16), together with causes in the first paragraph and proper names only. Who made a wrong claim is still often lost (question q04). The check on a manual is still open; a contract and an email thread were part of the festival exam
+- [x] **Step 2c.** Exams with the software frozen: unseen fridge documents, wiki 74 and RAG 35; festival with mixed documents, 68 and 63 (E16)
+- [x] **Step 2d.** One page per thing, no dictionary definitions, an overview of everything, which the search knows about (E17, E18)
+- [ ] **Step 2e.** Third subject with similar documents, frozen again (E19)
+- [ ] **Step 2f.** A better hybrid. Two ways of sharing the budget were not better than the wiki alone at 550 tokens. Next idea: decide per question which leg gets the space, which is the router that was set aside. Needs a talk with the user
 - [ ] **Step 3.** 8 long documents of different kinds, about 10% visible. Needs splitting of long files in the wiki, and the user's OK
 - [ ] **Step 4.** Hundreds of documents, then the final proof on unseen ones (phases 5 to 9), only if the small steps support it
 

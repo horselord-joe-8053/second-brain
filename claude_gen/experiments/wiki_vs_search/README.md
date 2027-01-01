@@ -703,10 +703,13 @@ The code is on the branch `feature/librarian-routing` here (test) and `feature/p
 | Count across documents | E07 | 30 |
 | Real punctuation breaks a search | E08 | 31 |
 | **A halfway result can point the wrong way** | E04 | not written |
-| **Improving on the test questions looks like progress** | E09, E10 | not written, strong candidate |
+| **Improving on the test questions looks like progress** | E09, E10, E16 | not written, strong candidate |
 | **Summaries judge before the question is known** | E11, chapter 13 | wait for N1 and N2 |
 | An answer you cannot read is not a zero | E12 | 32 |
-| **A good summary helps only if the search finds it** | E13 | wait for N9 |
+| A good summary helps only if the search knows what it covers | E13, E18 | 36 |
+| A smaller piece can forget what it belongs to | E14 | 33 |
+| Search finds the best few, a total needs them all | E16 | 34 |
+| To compare things, see them side by side | E15 | 35 |
 | **Save what was read, not only what was answered** | E11 | not written |
 | **Doubts in a summary can become the answer** | E11 | wait for N2 |
 
