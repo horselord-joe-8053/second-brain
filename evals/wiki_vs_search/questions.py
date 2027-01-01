@@ -147,6 +147,15 @@ def late_supplier(w: World, rows: Rows, mails: Mails) -> list[Fact]:
     ]
 
 
+def has_usual_reason(mails: Mails) -> bool:
+    """True if every supplier gives one reason clearly more often than any other."""
+    for s in {m.supplier for m in mails}:
+        top = Counter(m.reason for m in mails if m.supplier == s).most_common(2)
+        if len(top) > 1 and top[0][1] < CLEARLY * top[1][1]:
+            return False
+    return True
+
+
 def late_reasons(w: World, rows: Rows, mails: Mails) -> list[Fact]:
     """The usual excuse of each supplier."""
     facts = []
@@ -253,6 +262,8 @@ def one_visit(w: World, rows: Rows, mails: Mails) -> list[Fact]:
     return [f for r in rows for f in (Fact("cause", f"The defect was: {_describe(r.cause)}.", r.cause.name), Fact("cost", f"The visit cost {r.cost} dollars.", r.cost))]
 
 
+CLEARLY = 1.25  # the most frequent one must lead by this factor
+
 WIDE = {
     repeat_cause: "What are the main reasons customers come back with the same problem?",
     many_faces: "Is there one problem that hides behind many different complaints?",
@@ -321,6 +332,8 @@ def make_questions(w: World, per_width: int = 10) -> list[Question]:
         facts = solve(w, kind, set(docs))
         if not docs or not facts or used[width] >= per_width:
             continue
+        if kind in ("late_reasons", "supplier_picture") and not has_usual_reason([m for m in w.emails if m.document in docs]):
+            continue  # asks for the usual reason, but there is none
         used[width] += 1
         out.append(Question(f"q{len(out) + 1:02d}", kind, width, text, tuple(facts), tuple(docs)))
     return out

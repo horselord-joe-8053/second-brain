@@ -109,3 +109,18 @@ def test_questions_do_not_contain_their_answers() -> None:
     for q in make_questions(world):
         if q.width >= 10:
             assert world.main_cause.name not in q.text
+
+
+def test_no_question_asks_for_a_usual_reason_when_there_is_none() -> None:
+    from collections import Counter
+
+    for size in ("trial", "full"):
+        world, questions = sound_company(1, size=size)
+        for q in questions:
+            if q.kind not in ("supplier_picture", "late_reasons"):
+                continue
+            mails = [m for m in world.emails if m.document in q.documents]
+            for supplier in {m.supplier for m in mails}:
+                top = Counter(m.reason for m in mails if m.supplier == supplier).most_common(2)
+                assert len(top) == 1 or top[0][1] >= 1.25 * top[1][1], (size, q.text)
+    assert any(q.kind == "supplier_picture" for q in questions)  # the large company keeps them

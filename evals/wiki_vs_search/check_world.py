@@ -6,7 +6,7 @@ import random
 from collections import Counter
 
 from .phrases import CAUSES
-from .questions import Question, make_questions, solve, width_of
+from .questions import CLEARLY, Question, make_questions, solve, width_of
 from .world import AGGREGATE, Document, World, keeps_facts, make_world
 
 NUMBER_TOLERANCE = 0.25  # the judge accepts numbers that are up to a quarter off
@@ -46,7 +46,7 @@ def check(w: World, questions: list[Question]) -> list[str]:
     if len({r.job for r in w.reports}) != len(w.reports):
         problems.append("two reports share a job number")
     counts = Counter(r.cause.name for r in w.reports).most_common(2)
-    if counts[0][0] != w.main_cause.name or (len(counts) > 1 and counts[0][1] < 1.25 * counts[1][1]):
+    if counts[0][0] != w.main_cause.name or (len(counts) > 1 and counts[0][1] < CLEARLY * counts[1][1]):
         problems.append("the main defect is not clearly the most frequent")
     rng = random.Random(7)
     for q in questions:
