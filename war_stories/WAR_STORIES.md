@@ -37,7 +37,8 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 31. [Story 30 — What matters across documents is invisible in each one](#war-story-30)
 32. [Story 31 — A search box should accept the way people write](#war-story-31)
 33. [Story 32 — An answer you cannot read is not a zero](#war-story-32)
-34. [About the project](#about-project)
+34. [Story 33 — A smaller piece can forget what it belongs to](#war-story-33)
+35. [About the project](#about-project)
 
 ---
 
@@ -80,6 +81,7 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 <tr><td style="background:#e3f2fd;color:#212121">30</td><td><a href="#war-story-30">What matters across documents is invisible in each one</a></td><td>A city appeared in six of eight documents and got no page, because each document was judged alone.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">31</td><td><a href="#war-story-31">A search box should accept the way people write</a></td><td>An apostrophe in an ordinary question crashed the keyword search.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">32</td><td><a href="#war-story-32">An answer you cannot read is not a zero</a></td><td>A judge model sometimes replied in another format. The program ignored the reply and counted a correct answer as wrong.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">33</td><td><a href="#war-story-33">A smaller piece can forget what it belongs to</a></td><td>Splitting short reports into smaller pieces made RAG worse, because the cost stayed and the product name was gone.</td></tr>
 </tbody>
 </table>
 
@@ -2266,6 +2268,63 @@ if isinstance(verdicts, dict) and set(verdicts) == set(data["facts"]) and set(ve
 <h3 id="war-story-32-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">32.6 Takeaway</h3>
 
 **Keep "the grade is zero" and "there is no grade" apart.** And when a grader seems unreliable, print its raw reply before replacing it.
+
+---
+
+<h2 id="war-story-33" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">33. A smaller piece can forget what it belongs to</h2>
+
+**id:** SB-32  
+**creation:** 270102-070500  
+**last_updated:** 270102-070500  
+**concepts:** RAG, Chunking, Retrieval  
+**technologies:** Python, OpenAI embeddings  
+**keywords:** chunk size, chunk context, contextual chunk header, text-embedding-3-small, context budget  
+**difficulty:** 5  
+**significance:** 8  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-33-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">33.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">Before you make chunks smaller, check that each one still says what it is about. A precise fact without its subject often cannot be used.</strong>
+
+<h3 id="war-story-33-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">33.2 The Problem</h3>
+
+An AI could read only about 550 tokens per question, which is two short repair reports. To fit facts from more reports, they were split into smaller pieces. **Right answers on broad questions fell from 11 to 6 of 27**, and questions about details got worse too.
+
+<h3 id="war-story-33-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">33.3 Context</h3>
+
+The plan looked sensible. Embeddings would pick the most fitting piece of each report, so the [assistant](#about-project) would see six costs instead of two. Each piece even carried a label: the first sentence of its report.
+
+It is like cutting a pile of receipts into strips to save space. You keep every amount, and no longer know which shop it came from.
+
+<h3 id="war-story-33-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">33.4 Root Cause</h3>
+
+The pieces did contain the costs. But the label was often only a job number, and **the product name stood in another sentence**:
+
+```text
+Job 6380 service report, completed on 2 April.: ... The total visit cost was 187 dollars.
+Job 6380 service report, completed on 2 April. The appliance was a Tundra Mini purchased from ...
+```
+
+The question was which model costs more to repair. The embedding search chose the first piece, because it is about money, and skipped the second. <strong style="background:#fff3e0;color:#212121;padding:2px 6px">The model then answered: "The documents do not identify the appliance models."</strong> The search had found the right fact and lost its meaning.
+
+<h3 id="war-story-33-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">33.5 Resolution</h3>
+
+For these documents the experiment was reversed: **a whole report stays one piece**, because it is short and about one case.
+
+**second-brain** · `evals/wiki_vs_search/search.py`
+
+```python
+# a report of about 1,200 characters fits into one chunk of 2,000
+for i, piece in enumerate(chunk_text_windows(text))
+```
+
+**Checked:** with whole reports, the same questions gave 11 right answers instead of 6, and 18 of 18 on details instead of 15. The test used eight short documents, so it says nothing about long manuals. There, smaller pieces are needed, and each should carry its subject, such as the product and the chapter.
+
+<h3 id="war-story-33-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">33.6 Takeaway</h3>
+
+**The right chunk is the smallest text that still makes sense alone**, not the smallest text that holds the fact. Read a few chunks without their document. If you have to ask "whose?", they are too small.
 
 ---
 

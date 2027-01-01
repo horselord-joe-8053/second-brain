@@ -545,6 +545,35 @@ After this, the wiki app and the search are **frozen** for two exams:
 
 **Prediction:** Milbrook: q11 and q04 recover, average about 80. Festival: the wiki beats RAG on the questions that need three or more documents (f1, f3, f5, f6), by less than in Milbrook, because there are few names that connect the documents. If the wiki loses there, the changes are not general.
 
+#### E16, results for Milbrook and the festival
+
+Average score on big-picture questions, main fact right in brackets.
+
+| | RAG | Wiki, whole pages | Wiki, summaries first | Hybrid, half each, summaries first |
+|---|---|---|---|---|
+| Milbrook, used for tuning (10 questions) | 42, from E14 | not run | 69 (23/29) | 65 (22/29) |
+| **Festival, unseen subject** (6 questions) | **63** (12/18) | **68** (14/18) | **68** (13/18) | 46 (11/18) |
+
+One Milbrook answer is missing (m3, wiki): the judge's reply could not be read, and it is not counted as zero.
+
+**Milbrook: half of the prediction came true.** q11 recovered (28 to 100), because the causes are now in the first paragraph. q04 rose only from 8 to 30, and m6 fell from 50 to 0. The average stayed at 69 instead of 80.
+
+**Festival: the lead nearly disappears, 5 points with six questions. That is no proof of an advantage.** A large part of the lead in Milbrook was therefore specific to those documents. They all look alike, so RAG cannot tell which reports matter. At the festival every document has its own subject, and RAG finds the right two or three by their words.
+
+| Question | RAG | Wiki, summaries first | Hybrid | Why |
+|---|---|---|---|---|
+| f1 Main reason for late concerts | 50 | 61 | 50 | All find the late truck; few say "3 of 4" |
+| f2 Who gave a wrong explanation? | 100 | 100 | **25** | The wiki half says "unresolved", and the electrician's report no longer fits into the other half |
+| f3 Cost of the generator | 0 | 17 | 0 | RAG misses the fuel. **The wiki has the right total of 1,800 on the page "Garden Stage"**, but the search prefers the page of the generator, which lacks the fuel |
+| f4 What did all suffer from? | 100 | 100 | 83 | Easy to find by words |
+| f5 Money to hold back | 31 | 28 | 50 | Needs the contract and the hours of three days. The hours are split over **two pages for one company**, "Brightwave" and "Brightwave Audio" |
+| f6 Which stage had more delays? | 100 | 100 | 67 | Easy to find by words |
+
+**Three general faults of the wiki, seen here:**
+1. **One thing, two pages**, when documents use a short and a long name. The evidence is divided, and neither page is complete.
+2. **A page is not corrected when a later document settles the matter.** "Unresolved" stayed on several pages, although the electrician's report answers the question.
+3. **Pages of people repeat whatever stood in the same document**, such as the number of missing cups on the page of a finance officer. They cost space and look relevant.
+
 ## 15. Evidence
 
 Everything is made up, so nothing here is confidential. Each line of an answer file is one answer: question, system, score, facts found, and the full text of the answer.
