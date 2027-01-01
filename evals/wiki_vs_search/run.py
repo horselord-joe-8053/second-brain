@@ -2,14 +2,16 @@
 
     .venv/bin/python -m evals.wiki_vs_search.run --pretend --tiny --out <folder>
 
-Only the free pretend mode exists so far. The real AI and the real wiki app come with
-phases 3 and 4 of the plan.
+--real uses the paid AI and the running wiki app. It needs --max-usd, OPENAI_API_KEY,
+LLM_WIKI_API_TOKEN and --wiki-root with one built project per company (practice-1, ...).
+--estimate prints the expected cost and sends nothing.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from dataclasses import asdict
 from pathlib import Path
@@ -22,14 +24,15 @@ for _p in (str(REPO), str(REPO / "scripts" / "retail")):
 
 from retail_brain.answer_manuals import FixtureWikiClient, LlmWikiHttpClient  # noqa: E402
 
-from .ai import Ai, Metered, PretendAi  # noqa: E402
+from .ai import Ai, Metered, PretendAi, tokens  # noqa: E402
 from .answer import answer, fill_text  # noqa: E402
 from .check_world import sound_company  # noqa: E402
 from .questions import Question  # noqa: E402
+from .real_ai import Budget, OpenAi, estimate  # noqa: E402
 from .score import judge_answer, score  # noqa: E402
-from .search import Hit, RawSearch, Searcher, pretend_embed, strong_search  # noqa: E402
+from .search import Embed, Hit, RawSearch, Searcher, pretend_embed, strong_search  # noqa: E402
 from .verdict import Pair, decide  # noqa: E402
-from .wiki_app import WikiSearch, check_running, live_check  # noqa: E402
+from .wiki_app import AppNotReady, WikiSearch, check_running, live_check, unbuilt_documents  # noqa: E402
 from .world import World  # noqa: E402
 
 SYSTEMS = ("raw_simple", "raw_strong", "wiki_simple", "wiki_strong", "paste_all")
@@ -56,12 +59,35 @@ def load_answers(path: Path) -> list[dict]:
     return rows
 
 
-def run_company(name: str, world: World, questions: list[Question], ai: Ai, out: Path, limit: int, rows: list[dict]) -> int:
+def pick_company(seed: int, size: str) -> tuple[World, list[Question]]:
+    """A sound company with fewer questions if it is small."""
+    world, questions = sound_company(seed, size=size)
+    each = {"tiny": {1: 1, 3: 1, 10: 2}, "trial": {1: 4, 3: 4, 10: 4}}.get(size)
+    if each:
+        questions = [q for w, n in each.items() for q in [q for q in questions if q.width == w][:n]]
+    return world, questions
+
+
+def pretend_wiki(world: World) -> Searcher:
+    """Stands in for the app: one page per document."""
+    return WikiSearch(FixtureWikiClient({f"wiki/sources/{d.key}.md": d.text for d in world.documents}))
+
+
+def real_wiki(project: Path, world: World) -> Searcher:
+    """The running app, after checking that it was built from exactly these documents."""
+    sources = {p.stem: p.read_text(encoding="utf-8") for p in (project / "raw" / "sources").glob("*.md")}
+    if sources != {d.key: d.text for d in world.documents}:
+        raise AppNotReady(f"{project} does not hold the documents of this company")
+    if missing := unbuilt_documents(project):
+        raise AppNotReady(f"{project}: no page for {', '.join(missing)}")
+    return WikiSearch(LlmWikiHttpClient(str(project)))
+
+
+def run_company(name: str, world: World, questions: list[Question], ai: Ai, out: Path, limit: int, rows: list[dict], wiki: Searcher, embed: Embed) -> int:
     """Answer and score what is still missing for one company. Returns the number of new answers."""
     done = {(r["company"], r["question"], r["system"]) for r in rows}
     texts = {d.key: d.text for d in world.documents}
-    raw = RawSearch(texts, pretend_embed, out / f"index-{name}")
-    wiki = WikiSearch(FixtureWikiClient({f"wiki/sources/{k}.md": t for k, t in texts.items()}))
+    raw = RawSearch(texts, embed, out / f"index-{name}")
     new = 0
     with (out / "answers.jsonl").open("a", encoding="utf-8") as file:
         for q in questions:
@@ -114,7 +140,12 @@ def main(argv: list[str] | None = None) -> dict:
     """Command line entry."""
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--pretend", action="store_true", help="free stand-in AI; proves only that the parts fit")
-    p.add_argument("--tiny", action="store_true", help="12 documents and 4 questions")
+    p.add_argument("--real", action="store_true", help="the paid AI and the running wiki app")
+    p.add_argument("--estimate", action="store_true", help="print the expected cost; sends nothing")
+    p.add_argument("--max-usd", type=float, help="with --real: stop before this many US dollars")
+    p.add_argument("--wiki-root", type=Path, help="with --real: folder with the built wiki projects")
+    p.add_argument("--size", choices=("tiny", "trial", "full"), default="full", help="12, 40 or 120 documents")
+    p.add_argument("--tiny", action="store_const", const="tiny", dest="size", help="same as --size tiny")
     p.add_argument("--seeds", default="1", help="practice companies, for example 1,2,3")
     p.add_argument("--limit", type=int, default=8000, help="text limit per question, in tokens")
     p.add_argument("--max-tokens", type=int, default=50_000_000, help="stop before this many tokens")
@@ -126,25 +157,36 @@ def main(argv: list[str] | None = None) -> dict:
         check_running()
         project = a.check_app.resolve()
         return live_check(project, LlmWikiHttpClient(str(project)), a.ask or ["problems"])
+    seeds = [int(s) for s in a.seeds.split(",")]
+    companies = {f"practice-{s}": pick_company(s, a.size) for s in seeds}
+    documents = sum(len(w.documents) for w, _ in companies.values())
+    if a.estimate:
+        usd = sum(estimate(len(w.documents), sum(tokens(d.text) for d in w.documents), len(q), a.limit) for w, q in companies.values())
+        return {"documents": documents, "questions": sum(len(q) for _, q in companies.values()), "usd": round(usd, 2)}
     if not a.out:
         p.error("--out is needed")
-    if not a.pretend:
-        p.error("the real AI is not connected yet (phases 3 and 4); use --pretend")
+    if a.pretend == a.real:
+        p.error("choose --pretend (free) or --real (paid)")
+    key = os.environ.get("OPENAI_API_KEY", "")
+    if a.real and not (a.max_usd and a.wiki_root and key):
+        p.error("--real needs --max-usd, --wiki-root and the environment variable OPENAI_API_KEY")
+    if a.real:
+        check_running()
+        wikis = {n: real_wiki((a.wiki_root / n).resolve(), w) for n, (w, _) in companies.items()}
+    else:
+        wikis = {n: pretend_wiki(w) for n, (w, _) in companies.items()}
     a.out.mkdir(parents=True, exist_ok=True)
-    settings = {"tiny": a.tiny, "limit": a.limit, "pretend": a.pretend}
+    settings = {"size": a.size, "limit": a.limit, "pretend": a.pretend}
     saved = a.out / "settings.json"
     if saved.exists() and json.loads(saved.read_text()) != settings:
         p.error(f"{a.out} holds answers made with other settings; use another folder")
     saved.write_text(json.dumps(settings))
-    ai = Metered(PretendAi(), max_tokens=a.max_tokens)
-    rows, new, documents = load_answers(a.out / "answers.jsonl"), 0, 0
-    for seed in [int(s) for s in a.seeds.split(",")]:
-        world, questions = sound_company(seed, size="tiny" if a.tiny else "full")
-        if a.tiny:
-            by_width = {w: [q for q in questions if q.width == w] for w in (1, 3, 10)}
-            questions = by_width[1][:1] + by_width[3][:1] + by_width[10][:2]
-        documents += len(world.documents)
-        new += run_company(f"practice-{seed}", world, questions, ai, a.out, a.limit, rows)
+    paid = OpenAi(Budget(a.max_usd, a.out / "spent.json"), key=key) if a.real else None
+    ai = Metered(paid or PretendAi(), max_tokens=a.max_tokens)
+    embed = paid.embed if paid else pretend_embed
+    rows, new = load_answers(a.out / "answers.jsonl"), 0
+    for name, (world, questions) in companies.items():
+        new += run_company(name, world, questions, ai, a.out, a.limit, rows, wikis[name], embed)
     report = make_report(rows, pretend=a.pretend, documents=documents, new=new, used=ai.used)
     (a.out / "report.json").write_text(json.dumps(report, indent=2))
     return report

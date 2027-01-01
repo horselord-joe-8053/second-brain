@@ -2,7 +2,7 @@
 
 A test that compares a compiled wiki with direct search. The more documents an answer is spread over, the more a wiki should help. Plan and pass rules: `claude_gen/refactor_plans/wip/REFACTOR_WIKI_BIG_PICTURE.md`.
 
-**State:** the test itself works with a free pretend AI. The real AI and the real wiki app are not connected yet, so there is no result.
+**State:** the test itself works with a free pretend AI. The real wiki app was checked with 3 documents. The paid AI is connected but has only been tested with made-up replies, so there is no result.
 
 ## Try it (free)
 
@@ -13,6 +13,15 @@ python3.12 -m venv .venv && .venv/bin/python -m pip install pytest pyyaml tantiv
 ```
 
 Every answer is saved at once. The same command continues a stopped run.
+
+## With the paid AI
+
+```bash
+.venv/bin/python -m evals.wiki_vs_search.run --estimate --size trial
+.venv/bin/python -m evals.wiki_vs_search.run --real --size trial --max-usd 2 --wiki-root <folder> --out <folder>
+```
+
+The first line only prints the expected cost. The second needs the running wiki app, `OPENAI_API_KEY` and `LLM_WIKI_API_TOKEN` in the environment, and one built wiki project per company, named `practice-1` and so on. `--max-usd` covers asking and judging; the app pays for building the wiki itself, outside this limit.
 
 ## How it works
 
@@ -25,6 +34,7 @@ Every answer is saved at once. The same command continues a stopped run.
 | `wiki_app.py` | Asks the wiki app, with its own search and links |
 | `answer.py`, `score.py` | Same text limit and answer limit for all; the judge does not know who answered |
 | `verdict.py` | True, false or too close to call |
+| `real_ai.py` | The paid AI, its prices and the spending limit |
 | `run.py` | Runs everything and stops before the token limit |
 
 ## Patterns hidden in the documents

@@ -271,7 +271,7 @@ Examples of wide questions: "What are the main reasons customers come back with 
 - [x] If the fork is chosen: run `npm run test:mocks` first and record the result. 2027-01-01: 2,056 pass, 1 fails (`i18n-parity.test.ts`: seven labels of the detail-level settings have no translation entry; harmless)
 - [x] Test: the four above. Three pass with a stand-in, the live check with the real app
 - [x] Code: `wiki_app.py`
-- [x] Record the app's version and all settings, without keys. Version 0.6.12, fork commit `ecb5847`; model `gpt-5.6-luna`, context 128K, reasoning auto, for building off; embeddings `text-embedding-3-small`; detail level high, profile default, source page mode summary, one document at a time; template General, language English
+- [x] Record the app's version and all settings, without keys. Version 0.6.12, fork commit `ccf915e`; model `gpt-5.6-luna`, context 128K, reasoning auto, for building off; embeddings `text-embedding-3-small`; detail level high, profile default, source page mode summary, one document at a time; template General, language English
 - [x] The live check builds 3 small documents. It makes paid calls and belongs to the limit of phase 4. Passed 2027-01-01: 3 of 3 documents have a page, all four searches brought in a page through a link
 
 **Seen in the live check, before any result:**
@@ -288,7 +288,10 @@ Examples of wide questions: "What are the main reasons customers come back with 
 
 One practice company with 40 documents and 12 questions, all systems. Because of its size, the widths are 1, 3 and 10.
 
-- [ ] Before the first call: print the expected token count, and the cost at the provider's current prices
+- [x] Preparation, free: `real_ai.py` connects the paid AI with a limit in dollars. Tested with made-up replies only
+- [x] Before the first call: print the expected cost at the provider's current prices. `--estimate`, 2027-01-01: about 2.50 USD for the trial, about 25 USD for the first test at one text limit. It rests on assumed token counts for building the wiki; check them against the real bill of the trial
+- [ ] Decide whether an AI rewords the documents first (D8). `reword` exists, but no command uses it yet
+- [ ] The app builds the wiki with the user's key, outside our limit. Set a limit at the provider too
 - [ ] Run the trial
 - [ ] Judge check: 40 answers are matched by hand, without seeing which system wrote them. The AI judge must agree on at least 90% of the facts; otherwise improve the scoring and repeat
 - [ ] Sanity check: pasting everything scores at least 70. Otherwise the questions or documents are at fault
@@ -391,7 +394,9 @@ One practice company with 40 documents and 12 questions, all systems. Because of
 
 **Phases 1 and 2 are built** (2027-01-01). **Next: phase 3, first checkbox**, after the user has restarted the computer and freed disk space.
 
-**Ready to build the rest: no.** Missing:
+**Phase 3 is done** (2027-01-01), and the free preparation of phase 4. **Next: phase 4, the paid trial.**
 
-1. For phase 3: the choice between the ready-made app and the fork, and an OK for the installation. D14 follows that choice.
-2. For phase 4: an OK for up to 5 US dollars, and the two keys, placed by the user.
+**Ready to build the rest: no.** Missing for phase 4:
+
+1. The user's yes to up to 5 US dollars.
+2. An OpenAI key for the test itself, as `OPENAI_API_KEY`. The judge is `gpt-5.6-terra`, so no Gemini key is needed.
