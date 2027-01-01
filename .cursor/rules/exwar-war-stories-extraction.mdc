@@ -18,6 +18,15 @@ alwaysApply: false
 
 Turn durable technical lessons and design decisions into **numbered, searchable** entries in the repository’s war-story collection—without depending on another repo’s docs.
 
+> **Newer version: the shared skill `exwar`.** Where it is installed (`~/.claude/skills/exwar`, also linked for Cursor), follow it instead of this file. It wins wherever the two differ.
+>
+> **These points apply in both, and override anything below that says to ask or to offer first:**
+>
+> - **Continuous:** add a good story at a natural pause in the work, without being asked, and tell the user afterwards. Only a bare `exwar` shows a list of candidates and waits.
+> - **Skip trivial lessons.** Most work gives no story.
+> - **Technically grounded:** a conceptual insight is welcome when a measurement, log, test, command or code supports it. A code snippet is a strong plus, and expected in every technical story.
+> - **Usable later:** a reader can apply it when designing, building or testing. Otherwise leave it out.
+
 <h2 id="document-outline" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">Document outline</h2>
 
 1. [Purpose and scope](#purpose-and-scope) — portable rule + `war_stories/` convention.
