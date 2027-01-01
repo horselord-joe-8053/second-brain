@@ -1,0 +1,228 @@
+[
+ {
+  "key": "q04",
+  "kind": "big",
+  "question": "What do our stores believe is behind the breakdowns, and are they right?",
+  "facts": [
+   {
+    "key": "belief",
+    "statement": "Stores blame customers overfilling the shelves, and technicians ruled that out."
+   },
+   {
+    "key": "belief_count",
+    "statement": "Stores did so in about 4 of the 6 repairs."
+   }
+  ]
+ },
+ {
+  "key": "q06",
+  "kind": "big",
+  "question": "Which of our own rules exists only on paper, and what happens instead?",
+  "facts": [
+   {
+    "key": "rule",
+    "statement": "The rule that is not followed: a new unit must run a two-hour cooling test before it leaves the store."
+   },
+   {
+    "key": "breach",
+    "statement": "What happens instead: the unit had left the store without its cooling test."
+   },
+   {
+    "key": "breach_count",
+    "statement": "This was so in about 4 of the 6 repairs."
+   }
+  ]
+ },
+ {
+  "key": "q07",
+  "kind": "big",
+  "question": "Which supplier hurts us the most with waiting times, and how badly?",
+  "facts": [
+   {
+    "key": "supplier",
+    "statement": "Delmora Components keeps us waiting far longer than the other suppliers."
+   },
+   {
+    "key": "weeks",
+    "statement": "With Delmora Components it takes about 6 weeks; with the others 1 to 2."
+   },
+   {
+    "key": "cases",
+    "statement": "That happened about 3 times."
+   }
+  ]
+ },
+ {
+  "key": "q10",
+  "kind": "big",
+  "question": "Which model should we think about dropping because of its repair costs?",
+  "facts": [
+   {
+    "key": "model",
+    "statement": "The Tundra Mini is by far the most expensive model to repair."
+   },
+   {
+    "key": "each",
+    "statement": "One visit for it costs about 198 dollars; for other models about 113."
+   },
+   {
+    "key": "sum",
+    "statement": "Together its visits cost about 989 dollars."
+   }
+  ]
+ },
+ {
+  "key": "q14",
+  "kind": "big",
+  "question": "What do owners of the Tundra Mini typically complain about, and what does that cost us?",
+  "facts": [
+   {
+    "key": "symptom",
+    "statement": "The typical complaint is that the milk turned sour after two days."
+   },
+   {
+    "key": "symptom_count",
+    "statement": "That was the complaint in about 3 of 5 visits."
+   },
+   {
+    "key": "sum",
+    "statement": "The visits cost about 989 dollars together."
+   }
+  ]
+ },
+ {
+  "key": "q18",
+  "kind": "detail",
+  "question": "What was wrong with the units repaired for our Mill Lane store in Milbrook?",
+  "facts": [
+   {
+    "key": "job7649",
+    "statement": "One unit, a Tundra Mini, had this defect: blocked drain (in the reports for example: the drain hole at the back was frozen shut; the meltwater channel was plugged with ice; water could not get out through the drain tube)."
+   },
+   {
+    "key": "job8186",
+    "statement": "One unit, a Tundra Mini, had this defect: worn fan motor (in the reports for example: the fan bearing was running dry; the fan motor was stalling; the blower turned at half speed)."
+   }
+  ]
+ },
+ {
+  "key": "q19",
+  "kind": "big",
+  "question": "What was wrong with the units repaired for our Bridge Street store in Port Linden?",
+  "facts": [
+   {
+    "key": "job6665",
+    "statement": "One unit, a Tundra Mini, had this defect: refrigerant leak (in the reports for example: the cooling circuit had lost gas; there was a pinhole in the evaporator pipe; the pressure in the cooling loop was far too low)."
+   },
+   {
+    "key": "job5868",
+    "statement": "One unit, a Tundra Mini, had this defect: refrigerant leak (in the reports for example: the cooling circuit had lost gas; there was a pinhole in the evaporator pipe; the pressure in the cooling loop was far too low)."
+   },
+   {
+    "key": "job2655",
+    "statement": "One unit, a Tundra Mini, had this defect: worn door seal (in the reports for example: the rubber around the door had gone stiff; the door gasket no longer sat flat; warm air was creeping in past the door lining)."
+   }
+  ]
+ },
+ {
+  "key": "q20",
+  "kind": "detail",
+  "question": "What did the technician find on job 7649, and what did the visit cost?",
+  "facts": [
+   {
+    "key": "cause",
+    "statement": "The defect was: blocked drain (in the reports for example: the drain hole at the back was frozen shut; the meltwater channel was plugged with ice; water could not get out through the drain tube)."
+   },
+   {
+    "key": "cost",
+    "statement": "The visit cost 212 dollars."
+   }
+  ]
+ },
+ {
+  "key": "q22",
+  "kind": "detail",
+  "question": "What did the technician find on job 5868, and what did the visit cost?",
+  "facts": [
+   {
+    "key": "cause",
+    "statement": "The defect was: refrigerant leak (in the reports for example: the cooling circuit had lost gas; there was a pinhole in the evaporator pipe; the pressure in the cooling loop was far too low)."
+   },
+   {
+    "key": "cost",
+    "statement": "The visit cost 177 dollars."
+   }
+  ]
+ },
+ {
+  "key": "q23",
+  "kind": "detail",
+  "question": "What did the technician find on job 3719, and what did the visit cost?",
+  "facts": [
+   {
+    "key": "cause",
+    "statement": "The defect was: faulty temperature sensor (in the reports for example: the thermistor read four degrees too low; the temperature probe had drifted; the sensor reported cold air that was not there)."
+   },
+   {
+    "key": "cost",
+    "statement": "The visit cost 113 dollars."
+   }
+  ]
+ },
+ {
+  "key": "e1",
+  "kind": "big",
+  "question": "Does sour milk always point to the same defect?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "No: it had two different causes."
+   },
+   {
+    "key": "f1",
+    "statement": "A pinhole in the evaporator pipe (twice) and a stalling fan motor (once)."
+   }
+  ]
+ },
+ {
+  "key": "e2",
+  "kind": "big",
+  "question": "How often did a repair fail, so that the customer had to contact us again?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "Once, in 1 of 6 repairs (job 3719, the sensor of a Polaro 210)."
+   },
+   {
+    "key": "f1",
+    "statement": "The same complaint came back after about 4 weeks."
+   }
+  ]
+ },
+ {
+  "key": "e3",
+  "kind": "big",
+  "question": "Why do deliveries to our warehouses arrive late, and is it always the fault of the supplier?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "Not always: one delivery was late because of an unpaid invoice on our own side (Delmora Components)."
+   },
+   {
+    "key": "f1",
+    "statement": "The other was late because of a strike at the port (Ostrin Cooling)."
+   }
+  ]
+ },
+ {
+  "key": "e4",
+  "kind": "big",
+  "question": "Which store sold the fridges that cost us the most to repair?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "Bridge Street, about 571 dollars together."
+   }
+  ]
+ }
+]
