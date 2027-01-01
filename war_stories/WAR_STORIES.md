@@ -32,7 +32,8 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 26. [Story 25 — Count the work, not the files](#war-story-25)
 27. [Story 26 — A summary can be longer than what it summarizes](#war-story-26)
 28. [Story 27 — A question about the usual case needs a usual case](#war-story-27)
-29. [About the project](#about-project)
+29. [Story 28 — A guard against losing text can also guard the clutter](#war-story-28)
+30. [About the project](#about-project)
 
 ---
 
@@ -70,6 +71,7 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 <tr><td style="background:#e3f2fd;color:#212121">25</td><td><a href="#war-story-25">Count the work, not the files</a></td><td>Equal documents took 29 or 258 seconds. The time followed the number of wiki pages each one changed: one AI call per page, one after another.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">26</td><td><a href="#war-story-26">A summary can be longer than what it summarizes</a></td><td>A prompt asked for pages "significantly longer than medium" and ignored the length of the source. The wiki became 11 times as long as its documents.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">27</td><td><a href="#war-story-27">A question about the usual case needs a usual case</a></td><td>Two letters gave two different reasons, yet the answer key named one as "usual". Honest answers were marked wrong.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">28</td><td><a href="#war-story-28">A guard against losing text can also guard the clutter</a></td><td>The code that updates wiki pages rejected good short versions along with bad ones.</td></tr>
 </tbody>
 </table>
 
@@ -1951,6 +1953,82 @@ The reasons for late deliveries need the same rule.
 <h3 id="war-story-27-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">27.6 Takeaway</h3>
 
 **When a judge and a person disagree, sort the differences by question before blaming the judge.** And check small test sets by the same rules as large ones.
+
+---
+
+<h2 id="war-story-28" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">28. A guard against losing text can also guard the clutter</h2>
+
+**id:** SB-27  
+**creation:** 270102-030000  
+**last_updated:** 270102-030000  
+**concepts:** LLM Wiki, RAG, Data Integrity  
+**technologies:** TypeScript  
+**keywords:** LLM merge, page length, truncation guard, shrink threshold, prompt constraints, context budget  
+**difficulty:** 5  
+**significance:** 7  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-28-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">28.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">A check that rejects shorter text protects against lost facts, but it can also block every useful summary. Say what must survive, and let the length follow.</strong>
+
+<h3 id="war-story-28-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">28.2 The Problem</h3>
+
+An AI-written wiki had grown to **about eleven times the length of its sources**. Shorter writing instructions would only have helped new pages: **a page that had already grown long was protected by the code that updates it**.
+
+<h3 id="war-story-28-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">28.3 Context</h3>
+
+When a new document mentions something the wiki already covers, the [assistant](#about-project)'s wiki app asks a model to merge the new text into the existing page. Models sometimes answer with a lazy summary, so the app had a sensible guard: **a merged page that is much shorter than the longer input is rejected**.
+
+It is like an editor who returns every manuscript that lost pages, including those where only the repetition was cut.
+
+<h3 id="war-story-28-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">28.4 Root Cause</h3>
+
+Two rules pulled in the same direction. The merge prompt said to preserve every claim ("do not drop content"), and the code enforced the length:
+
+**llm-wiki** · `src/lib/page-merge.ts`, before the change
+
+```typescript
+const BODY_SHRINK_THRESHOLD = 0.7
+
+const minThreshold = Math.max(oldBodyLen, newBodyLen) * BODY_SHRINK_THRESHOLD
+if (llmBodyLen < minThreshold) {
+  // rejected, and the longer text is kept
+}
+```
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">The guard measured length, but what it was meant to protect was facts.</strong> A page of 3,000 words could not be condensed to 700, however good the shorter version was.
+
+<h3 id="war-story-28-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">28.5 Resolution</h3>
+
+Pages now have a maximum length, and **the guard follows that maximum** instead of the longest input:
+
+**llm-wiki** · `src/lib/page-merge.ts`
+
+```typescript
+const minThreshold = Math.min(
+  Math.max(oldBodyLen, newBodyLen) * BODY_SHRINK_THRESHOLD,
+  // About half of the allowed words, at 5 characters each.
+  opts.maxBodyWords ? opts.maxBodyWords * 2.5 : Infinity,
+)
+```
+
+A nearly empty page is still rejected. But a length check cannot see *which* facts are missing, and the first build showed it. **The pages were short, yet two store names and a city were gone, while routine remarks had stayed.** The prompts then named what must survive: names, places, numbers, causes and outcomes.
+
+<table>
+<thead><tr style="background:#1565c0;color:white"><th style="padding:8px">Six repair reports</th><th style="padding:8px">Before</th><th style="padding:8px">Short pages</th><th style="padding:8px">Short pages, with a list of what to keep</th></tr></thead>
+<tbody>
+<tr><td style="background:#e3f2fd;color:#212121;padding:8px"><strong>Words per page</strong></td><td style="background:#fff3e0;color:#212121;padding:8px">about 1,000</td><td style="background:#fff3e0;color:#212121;padding:8px">about 130</td><td style="background:#fff3e0;color:#212121;padding:8px">about 130</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121;padding:8px"><strong>Stores and cities missing</strong></td><td style="background:#fff3e0;color:#212121;padding:8px">0</td><td style="background:#fff3e0;color:#212121;padding:8px">3</td><td style="background:#fff3e0;color:#212121;padding:8px">0</td></tr>
+</tbody>
+</table>
+
+**Checked:** a test condenses a 3,000-word page to 650 words and expects it to be accepted, and expects "Too short." to be rejected. The facts of the six reports were compared with the data they were generated from.
+
+<h3 id="war-story-28-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">28.6 Takeaway</h3>
+
+**When a guard uses length as a stand-in for content, check what it does to a good summary.** Then test the content itself: look for the names and numbers that must still be there.
 
 ---
 

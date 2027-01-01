@@ -161,7 +161,7 @@ Also needed:
 - **The same maximum for pages that grow,** such as cities, suppliers and faults. They get longer with every document.
 - **Keep every fact once.** No second copy in a table, and no list of what the document does not say.
 
-**Built on 2027-01-02** in the wiki app, branch `feature/page-length` (`src/lib/page-length.ts`), for sources whose page stays under 700 words. Longer sources keep the older instructions until splitting is built. Merging had to change too: its prompt said to keep every claim, and the code rejected any version more than 30% shorter, so pages could only grow.
+**Built on 2027-01-02** in the wiki app, branch `feature/page-length` (`src/lib/page-length.ts`), for sources whose page stays under 700 words. Longer sources keep the older instructions until splitting is built. Merging had to change too: its prompt said to keep every claim, and the code rejected any version more than 30% shorter, so a page that had grown long could not be condensed.
 
 **Small check with 8 documents, twice** (six repair reports, one supplier letter, one notice):
 
