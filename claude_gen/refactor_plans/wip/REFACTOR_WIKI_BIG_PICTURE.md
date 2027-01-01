@@ -136,6 +136,8 @@ The Cochran paper was read in part and the 120-document article through a mirror
 - **The trial is too small for a verdict.** All documents together are 10,763 tokens, so 8,000 tokens show direct search about 29 of the 40. It hardly has to search.
 - **The wiki is about 11 times longer than its sources:** 118,000 tokens. An average source page has 1,571 tokens for a document of 269. Only 3 to 5 pages fit in the limit, and `recurring-appliance-faults` alone has 9,288. This is a real weakness of the wiki at detail level "high", not a fault of the test.
 
+- **Cause, suggested by the user and confirmed in the code:** `src/lib/ingest-detail-prompts.yaml` defines each level by being longer than another ("three to five times the depth of low", "significantly longer than medium"). No level looks at the length of the document. Pages about one document have a median of 920 words for 194 in the original. About a fifth of their words say what the document does *not* say.
+
 **Open before phase 5:** make the checker reject ties; let a wider text limit show how much of the gap is length; decide with the user whether the wiki is tested with shorter pages.
 
 ### Pass rules, fixed now

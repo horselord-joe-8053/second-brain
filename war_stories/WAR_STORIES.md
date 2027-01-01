@@ -68,7 +68,7 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 <tr><td style="background:#e3f2fd;color:#212121">23</td><td><a href="#war-story-23">Not every build needs its debugging information</a></td><td>A Rust debug build passed 10 GB before it was finished. One local setting reduced the whole folder to 5.9 GB.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">24</td><td><a href="#war-story-24">A fresh copy shows what the build takes for granted</a></td><td>A Tauri build failed near its end because a helper program, which Git ignores, had never been built.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">25</td><td><a href="#war-story-25">Count the work, not the files</a></td><td>Equal documents took 29 or 258 seconds. The time followed the number of wiki pages each one changed: one AI call per page, one after another.</td></tr>
-<tr><td style="background:#e3f2fd;color:#212121">26</td><td><a href="#war-story-26">A summary can be longer than what it summarizes</a></td><td>An AI-written wiki was 11 times as long as its sources, so only a few pages fitted into the context. Measure the size of compiled knowledge.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">26</td><td><a href="#war-story-26">A summary can be longer than what it summarizes</a></td><td>A prompt asked for pages "significantly longer than medium" and ignored the length of the source. The wiki became 11 times as long as its documents.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">27</td><td><a href="#war-story-27">A question about the usual case needs a usual case</a></td><td>Two letters gave two different reasons, yet the answer key named one as "usual". Honest answers were marked wrong.</td></tr>
 </tbody>
 </table>
@@ -1820,9 +1820,9 @@ This changes what to improve. A faster computer or shorter documents would hardl
 **id:** SB-25  
 **creation:** 270102-022000  
 **last_updated:** 270102-022000  
-**concepts:** LLM Wiki, RAG, Context Window  
+**concepts:** LLM Wiki, Prompt Engineering, Context Window  
 **technologies:** Python  
-**keywords:** design, system design, LLM wiki, context budget, token count, knowledge compilation, compression ratio, page length  
+**keywords:** design, system design, LLM wiki, context budget, token count, prompt design, length instruction, compression ratio, YAML prompt  
 **difficulty:** 6  
 **significance:** 9  
 **project_specific:** false  
@@ -1844,9 +1844,24 @@ It is like packing notes for a trip. Notes help only if they are shorter than th
 
 <h3 id="war-story-26-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">26.4 Root Cause</h3>
 
-The originals were short, about 269 tokens each. The wiki page about one of them had 1,571 on average: it repeated the facts, added definitions, and listed in detail what could *not* be concluded. <strong style="background:#fff3e0;color:#212121;padding:2px 6px">The whole wiki had about 118,000 tokens, 11 times as many as its sources.</strong>
+The originals were short, about 200 words each. The wiki page about one of them had about 920 words. A notice about parking spaces grew from 165 words to 970: each fact was told twice, once in the text and once in a table, followed by a list of everything the notice did *not* say.
 
-One page, about recurring faults, had 9,288 tokens. **It did not fit into the limit even on its own.**
+The app has a setting for the level of detail. Its instructions to the AI describe the length like this:
+
+**llm-wiki** · `src/lib/ingest-detail-prompts.yaml`
+
+```yaml
+medium:
+  generation_instructions: |
+    Expand the source summary page to roughly three to five times the depth of the default (low) summary.
+high:
+  generation_instructions: |
+    Produce a substantially detailed source summary — significantly longer than medium — while staying structured.
+```
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">Each level is defined by being longer than another level. None of them looks at how long the document is.</strong> The levels were made for fridge manuals with many thousands of words, where a longer summary saves facts that would otherwise be lost. For a note of 200 words, **"significantly longer" can only be filled with repetition and guesses about what is missing**.
+
+The pages about suppliers, models and faults grew as well, because every new document adds to them. The whole wiki had about 118,000 tokens, **11 times as many as its sources**. One page, about recurring faults, had 9,288 tokens and did not fit into the limit even on its own.
 
 <h3 id="war-story-26-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">26.5 Resolution</h3>
 
@@ -1870,11 +1885,11 @@ sum(wiki) / sum(raw)            # above 1: the "summary" is longer than the sour
 
 **Checked:** the lengths were counted on the finished wiki, and the same search was repeated to see which pages reached the answering model. Four broad questions are too few for a verdict on wikis in general, and with so few documents direct search had an easy task. The lesson about length holds regardless.
 
-For the next version, three steps follow: a **length limit per page**, a short summary at the top of each page that can be used alone, and the ratio of wiki to sources as a number in every build report.
+A better instruction describes **what to keep, not how much to write**: keep every fact once, and never let the page become longer than the document. The level of detail then decides which facts are worth keeping. The ratio of wiki to sources also belongs in every build report, so that a wiki that grows instead of condensing is noticed at once.
 
 <h3 id="war-story-26-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">26.6 Takeaway</h3>
 
-**Report the compression ratio of every knowledge build.** If it is above 1, the build has added words, and it still has to prove that it added knowledge.
+**Tell an AI what to keep, not how long to write, and tie any length to the source.** Then check the ratio: if it is above 1, the build has added words, and it still has to prove that it added knowledge.
 
 ---
 
