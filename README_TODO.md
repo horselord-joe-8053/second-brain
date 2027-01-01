@@ -8,7 +8,22 @@ Known problems and open work in this repository. Newest first.
 
 The user expects that sooner or later we will need our own LLM Wiki, instead of a changed copy of someone else's app.
 
-What we have learned so far that speaks for it, and that an own version should do better:
+### What it should be
+
+**The heart is the processing in the background, not the app around it.** In this order:
+
+1. **Fast.** The most important point. Adding a short document should take seconds, not minutes.
+2. **Reads documents** and turns them into wiki pages.
+3. **Connects them:** pages are linked nodes, as in a graph, and the links can be followed and searched.
+4. **Searchable**, by people and by other programs such as an AI assistant.
+
+**The screen stays simple.** A plain web page is enough. A desktop app is not needed; Electron is possible, but only for the screen. Today's app is built with Tauri and does more than we need.
+
+**What follows from this:** the processing runs as its own service with an interface for other programs, and the web page is only one user of it. Closing the page never slows the work down.
+
+### What we have learned from the current app
+
+An own version should do better here:
 
 - **Speed:** merge pages at the same time, see number 2.
 - **No window needed:** today the processing runs inside a desktop window. An own version could run as a background service.
