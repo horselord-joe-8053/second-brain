@@ -140,7 +140,7 @@ The Cochran paper was read in part and the 120-document article through a mirror
 
 **Open before phase 5:** make the checker reject ties; let a wider text limit show how much of the gap is length; decide with the user whether the wiki is tested with shorter pages.
 
-### Design: how long a wiki page may be (user, 2027-01-02; not built yet)
+### Design: how long a wiki page may be (user, 2027-01-02)
 
 The user's rule for the detail levels: **a percentage of the document, with a minimum and a maximum.** The percentage fits the page to the document, the minimum protects very short documents, and the maximum protects the space for reading.
 
@@ -160,6 +160,17 @@ Also needed:
 - **The code counts, the AI writes.** It calculates the target and puts it in the prompt as a number of words. After that it measures the page, and asks once for a shorter version if the page is far too long. An AI does not keep to a length reliably by itself.
 - **The same maximum for pages that grow,** such as cities, suppliers and faults. They get longer with every document.
 - **Keep every fact once.** No second copy in a table, and no list of what the document does not say.
+
+**Built on 2027-01-02** in the wiki app, branch `feature/page-length` (`src/lib/page-length.ts`), for sources whose page stays under 700 words. Longer sources keep the older instructions until splitting is built. Merging had to change too: its prompt said to keep every claim, and the code rejected any version more than 30% shorter, so pages could only grow.
+
+**Small check with 8 documents, twice** (six repair reports, one supplier letter, one notice):
+
+| | Old wiki | First try | Second try |
+|---|---|---|---|
+| Words per page about one document | about 1,000 | about 130 | about 130 |
+| Key facts missing in the six reports | 0 | 3 (two stores, one city) | 0 |
+
+The first try kept routine steps and dropped places, so the prompts now say what comes first. They do not mention the test's subject or questions. The whole wiki is still 2.4 times as long as these 8 documents (11 times before, with 40). There is no page for Milbrook, although six documents are about it: the app's AI decides which pages exist.
 
 ### Pass rules, fixed now
 
