@@ -172,6 +172,29 @@ Also needed:
 
 The first try kept routine steps and dropped places, so the prompts now say what comes first. They do not mention the test's subject or questions. The whole wiki is still 2.4 times as long as these 8 documents (11 times before, with 40). There is no page for Milbrook, although six documents are about it: the app's AI decides which pages exist.
 
+### Work with 8 documents (2027-01-02)
+
+The user's rule: solve everything with about 8 documents before a big batch. Six repair reports, one supplier letter and one notice; 6 big-picture and 5 narrow questions. About 1,000 tokens of text is nearly half of these 8 documents, 2,000 is nearly all of them, so 1,000 is the more realistic setting.
+
+Big-picture questions, points out of 100, systems 2 (`raw_strong`) and 4 (`wiki_strong`):
+
+| Step | Times asked (wiki) | Direct search, 1,000 | Wiki, 1,000 | Direct search, 2,000 | Wiki, 2,000 |
+|---|---|---|---|---|---|
+| Short pages and a page per shared name | 1 | 51 | 39 | 94 | 53 |
+| Test corrected: no technical header in wiki hits | 2 | 48 | 63 | 88 | 52 |
+| Shared pages about causes, results and totals | 2 | 48 | 78 | 88 | 83 |
+| **Eight unseen documents, nothing changed** | 2 | **61** | **62** | **86** | **53** |
+
+The direct search numbers of rows 2 and 3 are the same answers; they include those of row 1. Narrow questions, unseen documents: direct search 90 and 100, wiki 95 and 100.
+
+- The gain on the first set was partly fitting: it did not hold on unseen documents. The wiki code was changed while looking at the first set only.
+- On unseen documents the wiki is strong where a page covers the question (a city: 100 in all four answers) and weak where none does (one cause behind many complaints, what stores believe, the most expensive model).
+- So the next step is pages about what recurs or differs across documents, not only about names.
+- The 40-document result of phase 4 had the same header flaw, so its `wiki_strong` score (40 on wide questions) is probably too low.
+- Scores move a lot between two runs of the same question (for example 0 and 100), so differences below about 20 points mean little here.
+- One generated document (`doc-018`) contains the rewording AI's reply to the user instead of a document. To fix before the next data set.
+- Cost of these comparisons: 1.32 USD, without building the wikis.
+
 ### Pass rules, fixed now
 
 Score per answer = 100 × planted facts found ÷ (facts expected + statements that contradict the facts). An answer gives at most 8 findings.

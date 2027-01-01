@@ -33,7 +33,10 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 27. [Story 26 — A summary can be longer than what it summarizes](#war-story-26)
 28. [Story 27 — A question about the usual case needs a usual case](#war-story-27)
 29. [Story 28 — A guard against losing text can also guard the clutter](#war-story-28)
-30. [About the project](#about-project)
+30. [Story 29 — A preview should show the content, not the label](#war-story-29)
+31. [Story 30 — What matters across documents is invisible in each one](#war-story-30)
+32. [Story 31 — A search box should accept the way people write](#war-story-31)
+33. [About the project](#about-project)
 
 ---
 
@@ -72,6 +75,9 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 <tr><td style="background:#e3f2fd;color:#212121">26</td><td><a href="#war-story-26">A summary can be longer than what it summarizes</a></td><td>A prompt asked for pages "significantly longer than medium" and ignored the length of the source. The wiki became 11 times as long as its documents.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">27</td><td><a href="#war-story-27">A question about the usual case needs a usual case</a></td><td>Two letters gave two different reasons, yet the answer key named one as "usual". Honest answers were marked wrong.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">28</td><td><a href="#war-story-28">A guard against losing text can also guard the clutter</a></td><td>The code that updates wiki pages rejected good short versions along with bad ones.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">29</td><td><a href="#war-story-29">A preview should show the content, not the label</a></td><td>A search step chose pages by their first 300 characters, and on wiki pages those were metadata.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">30</td><td><a href="#war-story-30">What matters across documents is invisible in each one</a></td><td>A city appeared in six of eight documents and got no page, because each document was judged alone.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">31</td><td><a href="#war-story-31">A search box should accept the way people write</a></td><td>An apostrophe in an ordinary question crashed the keyword search.</td></tr>
 </tbody>
 </table>
 
@@ -2029,6 +2035,170 @@ A nearly empty page is still rejected. But a length check cannot see *which* fac
 <h3 id="war-story-28-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">28.6 Takeaway</h3>
 
 **When a guard uses length as a stand-in for content, check what it does to a good summary.** Then test the content itself: look for the names and numbers that must still be there.
+
+---
+
+<h2 id="war-story-29" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">29. A preview should show the content, not the label</h2>
+
+**id:** SB-28  
+**creation:** 270102-041500  
+**last_updated:** 270102-041500  
+**concepts:** RAG, Search Evaluation, LLM Wiki  
+**technologies:** Python  
+**keywords:** LLM reranking, YAML frontmatter, snippet truncation, context budget, evaluation bias  
+**difficulty:** 6  
+**significance:** 8  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-29-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">29.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">When an AI ranks texts by a short preview, check what the preview contains. If it shows metadata, the ranking is close to a guess.</strong>
+
+<h3 id="war-story-29-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">29.2 The Problem</h3>
+
+In a comparison of two ways to search, **the "strong" wiki search scored lower than the simple one**, although it did everything the simple one did and more.
+
+<h3 id="war-story-29-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">29.3 Context</h3>
+
+The strong search of the [assistant](#about-project) splits a question, searches again for what is missing, and then lets a model put the results in order. To save tokens, **the model sees only the first 300 characters of each text**.
+
+<h3 id="war-story-29-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">29.4 Root Cause</h3>
+
+**second-brain** · `evals/wiki_vs_search/search.py`
+
+```python
+listing = "\n".join(f"{i}: {r['text'][:300]}" for i, r in enumerate(pool))
+```
+
+Original documents start with their content. Wiki pages start with **YAML frontmatter**: type, tags, dates, related pages. <strong style="background:#fff3e0;color:#212121;padding:2px 6px">The same 300 characters showed the content on one side and the label on the other.</strong> The metadata also used up part of the limited text that the answering model could read.
+
+<h3 id="war-story-29-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">29.5 Resolution</h3>
+
+The header is now removed before a page enters the search, and the app's own lists, `index.md` and `log.md`, are left out:
+
+**second-brain** · `evals/wiki_vs_search/wiki_app.py`
+
+```python
+return [Hit(p, _body(self.client.read(p))) for p in paths if Path(p).name not in LISTS]
+```
+
+**Checked:** with the same wiki, the same big-picture questions and 1,000 tokens of text, the strong wiki search went **from 39 to 63 points out of 100**. This was a small test with 6 such questions, and with 2,000 tokens the score did not change (53 and 52).
+
+<h3 id="war-story-29-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">29.6 Takeaway</h3>
+
+**When a better method scores worse than a simpler one, suspect the plumbing first.** Print what each step really receives, for each side of a comparison.
+
+---
+
+<h2 id="war-story-30" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">30. What matters across documents is invisible in each one</h2>
+
+**id:** SB-29  
+**creation:** 270102-041500  
+**last_updated:** 270102-041500  
+**concepts:** LLM Wiki, Knowledge Compilation, RAG  
+**technologies:** TypeScript  
+**keywords:** entity extraction, document frequency, ingest pipeline, cross-document synthesis, queue drain  
+**difficulty:** 6  
+**significance:** 9  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-30-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">30.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">If documents are processed one at a time, a topic that is small in each of them is never noticed. Count across all of them, and only then decide what deserves a page.</strong>
+
+<h3 id="war-story-30-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">30.2 The Problem</h3>
+
+An AI-written wiki was meant to answer broad questions. **One city appeared in six of eight documents, and the wiki had no page about it.** In an earlier build with 40 documents, another city appeared in 20 and had no page either.
+
+<h3 id="war-story-30-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">30.3 Context</h3>
+
+The wiki app reads each document and asks a model which names are "page-worthy". It is like asking twenty witnesses one by one whether the weather was important: each says no, and nobody notices that all of them mentioned the rain.
+
+<h3 id="war-story-30-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">30.4 Root Cause</h3>
+
+The instructions were reasonable for a single document: do not mark passing mentions as page-worthy. In one repair report, the city *is* a passing mention. <strong style="background:#fff3e0;color:#212121;padding:2px 6px">Every single decision was right, and the result was wrong, because no step looked at all documents together.</strong>
+
+<h3 id="war-story-30-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">30.5 Resolution</h3>
+
+Each document page now lists the names it mentions. When the queue is empty, **code counts the names, and the model writes one page for each name found in at least three documents**:
+
+**llm-wiki** · `src/lib/shared-pages.ts`
+
+```typescript
+.map(([key, name]) => ({
+  name,
+  // listed by the model, or found in the text if the list missed it
+  pages: read.filter((r) => r.listed.has(key) || mentions(r.body, name)).map((r) => r.page),
+}))
+.filter((s) => s.pages.length >= min)
+```
+
+A page stores how many documents it was made from, so it is written again only when that number changes.
+
+**Checked:** both cities got a page built from all eight of their documents, with the correct total cost. On questions about a city, the wiki then scored 100 each time. Questions that no single name answers, such as "is one problem hiding behind many complaints?", stayed weak.
+
+<h3 id="war-story-30-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">30.6 Takeaway</h3>
+
+**Let code count and let the model write.** And ask of every step in a pipeline: what can it not see?
+
+---
+
+<h2 id="war-story-31" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">31. A search box should accept the way people write</h2>
+
+**id:** SB-30  
+**creation:** 270102-041500  
+**last_updated:** 270102-041500  
+**concepts:** Full-Text Search, Input Handling  
+**technologies:** Python, Tantivy  
+**keywords:** Tantivy query parser, query syntax, apostrophe, allowlist, denylist  
+**difficulty:** 3  
+**significance:** 6  
+**project_specific:** false  
+**source project:** second-brain  
+**error_signals:** `ValueError: Syntax Error: body:(Where do stores' beliefs agree or disagree with the evidence?)`
+
+<h3 id="war-story-31-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">31.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">When user text goes into a query language, keep what is allowed instead of removing what is known to be dangerous. The list of dangerous signs is rarely complete.</strong>
+
+<h3 id="war-story-31-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">31.2 The Problem</h3>
+
+The keyword search worked in many tests. Then an AI wrote the search "Where do stores' beliefs agree or disagree with the evidence?", and **the search stopped with a syntax error**. An everyday question such as "the customer's fridge" failed in the same way.
+
+<h3 id="war-story-31-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">31.3 Context</h3>
+
+The [assistant](#about-project) uses **Tantivy** for keyword search. It has its own query language, in which quotes, colons and words such as `AND` are commands.
+
+<h3 id="war-story-31-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">31.4 Root Cause</h3>
+
+The code removed a list of special signs, and <strong style="background:#fff3e0;color:#212121;padding:2px 6px">the single quote was not on the list</strong>:
+
+```python
+cleaned = text.replace(":", " ")
+for ch in '()+[]{}^~"\\':
+    cleaned = cleaned.replace(ch, " ")
+```
+
+The same lines existed twice, for tickets and for manuals, so both searches had the fault.
+
+<h3 id="war-story-31-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">31.5 Resolution</h3>
+
+One shared function now keeps words, and drops everything else:
+
+**second-brain** · `scripts/retail/retail_brain/lexical_search/query_text.py`
+
+```python
+found = re.findall(r"\w+(?:[-./]\w+)*", text)  # SM-A155 stays one word
+return " ".join(w.lower() if w in {"AND", "OR", "NOT", "IN"} else w for w in found)
+```
+
+**Checked:** nine new tests cover both searches with apostrophes, command words, questions made only of signs, and part numbers.
+
+<h3 id="war-story-31-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">31.6 Takeaway</h3>
+
+**Test a search with real sentences, including their punctuation.** Keywords alone never show this fault.
 
 ---
 
