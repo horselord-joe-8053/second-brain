@@ -99,3 +99,13 @@ def test_live_check_reports_what_is_missing(project: Path) -> None:
     (project / "raw/sources/doc-001.md").write_text("text")
     report = live_check(project, App(), ["anything"])
     assert report == {"documents": 1, "without_page": ["doc-001.md"], "through_links": {}, "ok": False}
+
+
+def test_hits_are_pages_as_a_reader_sees_them() -> None:
+    from retail_brain.answer_manuals import FixtureWikiClient
+
+    page = "---\ntype: entity\ntitle: Northtown\ntags: [fridge]\n" + "related: [x]\n" * 40 + "---\n\n# Northtown\n\nThe fridge broke."
+    pages = {"wiki/entities/northtown.md": page, "wiki/index.md": "fridge list", "wiki/log.md": "fridge log"}
+    hits = WikiSearch(FixtureWikiClient(pages)).search("fridge")
+    assert [h.key for h in hits] == ["wiki/entities/northtown.md"]  # lists and logs hold no knowledge
+    assert hits[0].text == "# Northtown\n\nThe fridge broke."  # the strong search orders by the first 300 signs

@@ -26,6 +26,7 @@ if _RETAIL not in sys.path:
 from retail_brain.answer_manuals import WikiUnavailable  # noqa: E402
 
 API = "http://127.0.0.1:19828/api/v1"
+LISTS = {"index.md", "log.md"}  # the app lists every page here; they hold no knowledge of their own
 
 
 class AppNotReady(RuntimeError):
@@ -44,8 +45,14 @@ class WikiClient(Protocol):
         ...
 
 
+def _body(page: str) -> str:
+    """A page without its technical header. The header would fill what the strong search looks at first."""
+    parts = re.split(r"^---[ \t]*$", page, maxsplit=2, flags=re.MULTILINE)
+    return (parts[2] if len(parts) == 3 and not parts[0].strip() else page).strip()
+
+
 class WikiSearch:
-    """Keeps the order of the app and returns whole pages."""
+    """Keeps the order of the app and returns whole pages, without headers and lists."""
 
     def __init__(self, client: WikiClient) -> None:
         self.client = client
@@ -54,7 +61,7 @@ class WikiSearch:
         """Ask the app, then read every page it names."""
         try:
             paths = [str(h["path"]) for h in self.client.search(query, limit=PER_SEARCH)]
-            return [Hit(p, self.client.read(p)) for p in paths]
+            return [Hit(p, _body(self.client.read(p))) for p in paths if Path(p).name not in LISTS]
         except WikiUnavailable as e:
             raise AppNotReady(f"LLM Wiki did not answer a search: {e}") from e
 
