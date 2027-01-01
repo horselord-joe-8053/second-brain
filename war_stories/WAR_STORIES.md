@@ -38,7 +38,9 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 32. [Story 31 — A search box should accept the way people write](#war-story-31)
 33. [Story 32 — An answer you cannot read is not a zero](#war-story-32)
 34. [Story 33 — A smaller piece can forget what it belongs to](#war-story-33)
-35. [About the project](#about-project)
+35. [Story 34 — A search finds the best few, but a total needs them all](#war-story-34)
+36. [Story 35 — To compare things, you have to see them side by side](#war-story-35)
+37. [About the project](#about-project)
 
 ---
 
@@ -82,6 +84,8 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 <tr><td style="background:#e3f2fd;color:#212121">31</td><td><a href="#war-story-31">A search box should accept the way people write</a></td><td>An apostrophe in an ordinary question crashed the keyword search.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">32</td><td><a href="#war-story-32">An answer you cannot read is not a zero</a></td><td>A judge model sometimes replied in another format. The program ignored the reply and counted a correct answer as wrong.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">33</td><td><a href="#war-story-33">A smaller piece can forget what it belongs to</a></td><td>Splitting short reports into smaller pieces made RAG worse, because the cost stayed and the product name was gone.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">34</td><td><a href="#war-story-34">A search finds the best few, but a total needs them all</a></td><td>When every document counts, picking some of them gives a confident wrong total. Adding them up beforehand helped a lot, but only for that kind of question.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">35</td><td><a href="#war-story-35">To compare things, you have to see them side by side</a></td><td>One or two complete pages filled the whole space that the model could read. Showing the first paragraph of several pages made comparisons possible.</td></tr>
 </tbody>
 </table>
 
@@ -2325,6 +2329,132 @@ for i, piece in enumerate(chunk_text_windows(text))
 <h3 id="war-story-33-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">33.6 Takeaway</h3>
 
 **The right chunk is the smallest text that still makes sense alone**, not the smallest text that holds the fact. Read a few chunks without their document. If you have to ask "whose?", they are too small.
+
+---
+
+<h2 id="war-story-34" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">34. A search finds the best few, but a total needs them all</h2>
+
+**id:** SB-33  
+**creation:** 270102-070500  
+**last_updated:** 270102-070500  
+**concepts:** RAG, LLM Wiki, Evaluation  
+**technologies:** Python, OpenAI models, LLM Wiki  
+**keywords:** RAG, top-k retrieval, context budget, aggregation query, entity page, held-out test set, bootstrap confidence interval  
+**difficulty:** 6  
+**significance:** 10  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-34-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">34.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">A search picks the documents that fit best. A question about totals or the usual case often needs every document, so the picking itself can make the answer wrong.</strong>
+
+<h3 id="war-story-34-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">34.2 The Problem</h3>
+
+Asked which store had sold the fridges with the highest repair costs, RAG named the wrong store in every try. It had read two or three repair reports and **compared single visits instead of totals**. Nothing in the answer showed that reports were missing.
+
+<h3 id="war-story-34-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">34.3 Context</h3>
+
+The [assistant](#about-project) can answer in two ways. RAG looks up original documents when the question arrives. An **LLM wiki** is written beforehand: an AI reads all documents and keeps one page per store, model and supplier.
+
+It is like asking which shop you spent the most in. Three receipts from your pocket will not tell you, even if they are the right kind of receipt. A household book will.
+
+<h3 id="war-story-34-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">34.4 Root Cause</h3>
+
+The search worked as designed. All six repair reports fitted the question equally well, and only about two fitted into the 550 tokens that the model could read. **No better ranking can solve this, because no report is less relevant than the others.**
+
+| | Visits it saw | Answer |
+|---|---|---|
+| RAG | 183 and 212 dollars, one per store | Mill Lane, wrong |
+| Wiki page of the store | 177 + 183 + 211 = 571 dollars | Bridge Street, right |
+
+<h3 id="war-story-34-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">34.5 Resolution</h3>
+
+**The adding up moved to the time when documents come in.** Code finds every document that mentions a name, and a model writes one page from all of them. The instruction asks for totals in the first paragraph:
+
+**llm-wiki** · `src/lib/shared-pages.ts`
+
+```typescript
+"- First paragraph, at most 80 words: what it is, the main problems with their causes and in how many documents, " +
+"how things ended, and all totals with their number of cases. " +
+// a search result may be cut off, so the start has to be enough
+"Often only this paragraph is read, so it must answer the main questions alone."
+```
+
+**Checked with two sets of eight documents that had not been used for tuning**, and with software that was not changed in between:
+
+| Broad questions, average score | RAG | Wiki |
+|---|---|---|
+| Similar repair reports that must be added up | 35 | **74** |
+| Mixed documents, each about its own subject | 63 | 68 |
+
+In the first set the lead was 39 points, with a 95% range of 19 to 59 over ten questions. **In the second set the two were practically equal**, because there the words of a question lead straight to the right two documents. Both answered all questions about a single report.
+
+<h3 id="war-story-34-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">34.6 Takeaway</h3>
+
+**Ask first whether a question needs the best documents or all of them.** For the best ones, search is simple and good. For totals, comparisons and "what usually happens", prepare the answer while the documents come in.
+
+---
+
+<h2 id="war-story-35" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">35. To compare things, you have to see them side by side</h2>
+
+**id:** SB-34  
+**creation:** 270102-070500  
+**last_updated:** 270102-070500  
+**concepts:** LLM Wiki, Context Window, Retrieval  
+**technologies:** Python, LLM Wiki  
+**keywords:** context budget, context packing, lead paragraph, entity page, progressive disclosure, top-k retrieval  
+**difficulty:** 5  
+**significance:** 8  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-35-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">35.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">When space is short, the beginnings of several pages can be worth more than one complete page. That only works if each page begins with what matters.</strong>
+
+<h3 id="war-story-35-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">35.2 The Problem</h3>
+
+"Could another supplier deliver the same part faster?" An AI-written wiki had a page about each supplier. **Still, the answer was wrong in every try**, because the model never got to read the pages of both suppliers.
+
+<h3 id="war-story-35-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">35.3 Context</h3>
+
+The [assistant](#about-project) gives the model a fixed **context budget**, in this test 550 tokens. Pages were added in the order of the search until the budget was used up. A page about a supplier has up to 700 words, so **one or two pages took everything**.
+
+It is like choosing between two flats when the agent reads you the full contract of the first one and then has to leave.
+
+<h3 id="war-story-35-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">35.4 Root Cause</h3>
+
+The program filled the space page by page. That is right for a question about one thing, and wrong for a comparison:
+
+**second-brain** · `evals/wiki_vs_search/answer.py`
+
+```python
+piece = f"[{len(parts) + 1}] {hit.text}\n\n"[:room]  # the whole page, or as much of it as fits
+room -= len(piece)
+if room <= 0:
+    break  # the other supplier is never read
+```
+
+Better first paragraphs alone did not help. The average even fell, from 72 to 62, because the complete pages behind them still pushed each other out.
+
+<h3 id="war-story-35-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">35.5 Resolution</h3>
+
+**The space is now filled in two rounds.** Of the first five pages, those that combine several documents show only title and first paragraph. Their details follow if there is room:
+
+```python
+if place < pages and hit.documents > 1 and len(blocks) > 2:
+    first.append(Hit(hit.key, "\n\n".join(blocks[:2])))  # title and first paragraph
+    rest.append(Hit(hit.key, f"{blocks[0]}, details\n\n" + "\n\n".join(blocks[2:])))
+```
+
+**Checked** on the same wiki, three tries per question: the question about the suppliers went **from 0 to 100**, and the main fact of broad questions was right in 25 of 30 answers instead of 19.
+
+It also had a price. One question fell from 100 to 28, because its page began with costs and **did not mention the causes**. After the writing rule asked for causes too, it was back at 100. Packing and writing have to be designed together.
+
+<h3 id="war-story-35-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">35.6 Takeaway</h3>
+
+**Decide what must be seen together before you decide what is shown in full.** Then write every page so that its first paragraph can stand alone.
 
 ---
 
