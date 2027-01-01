@@ -109,3 +109,28 @@ def test_hits_are_pages_as_a_reader_sees_them() -> None:
     hits = WikiSearch(FixtureWikiClient(pages)).search("fridge")
     assert [h.key for h in hits] == ["wiki/entities/northtown.md"]  # lists and logs hold no knowledge
     assert hits[0].text == "# Northtown\n\nThe fridge broke."  # the strong search orders by the first 300 signs
+
+
+class WithOverview(App):
+    """Has an overview page that no search finds."""
+
+    def __init__(self, text: str) -> None:
+        self.text = text
+
+    def read(self, path: str) -> str:
+        return self.text if path == "wiki/overview.md" else super().read(path)
+
+
+def test_the_overview_is_always_offered_last() -> None:
+    """A question that names nothing finds no page by its words, but the overview may answer it."""
+    page = '---\ntype: overview\nsources: ["a.md", "b.md", "c.md"]\n---\n\n# Overview\n\nOne repair failed.'
+    hits = WikiSearch(WithOverview(page)).search("how often did it fail?")
+    assert [h.key for h in hits][-1] == "wiki/overview.md"
+    assert hits[-1].documents == 3
+    assert "One repair failed" in hits[-1].text
+
+
+def test_an_empty_overview_is_not_offered() -> None:
+    """The app creates the page as a template without sources."""
+    hits = WikiSearch(WithOverview("---\ntype: overview\n---\n\n# Overview\n\n<!-- Write here -->")).search("x")
+    assert "wiki/overview.md" not in [h.key for h in hits]

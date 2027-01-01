@@ -27,6 +27,7 @@ from retail_brain.answer_manuals import WikiUnavailable  # noqa: E402
 
 API = "http://127.0.0.1:19828/api/v1"
 LISTS = {"index.md", "log.md"}  # the app lists every page here; they hold no knowledge of their own
+OVERVIEW = "wiki/overview.md"  # made from all documents; the app leaves it out of its similarity search
 
 
 class AppNotReady(RuntimeError):
@@ -62,9 +63,18 @@ class WikiSearch:
         try:
             paths = [str(h["path"]) for h in self.client.search(query, limit=PER_SEARCH)]
             pages = {p: self.client.read(p) for p in paths if Path(p).name not in LISTS}
-            return [Hit(p, _body(text), max(1, len(_sources(text)))) for p, text in pages.items()]
+            pages.setdefault(OVERVIEW, self._overview())
+            hits = [Hit(p, _body(text), max(1, len(_sources(text)))) for p, text in pages.items()]
+            return [h for h in hits if h.key != OVERVIEW or h.documents > 1]
         except WikiUnavailable as e:
             raise AppNotReady(f"LLM Wiki did not answer a search: {e}") from e
+
+    def _overview(self) -> str:
+        """The page about everything. A wiki without one is fine."""
+        try:
+            return self.client.read(OVERVIEW)
+        except (WikiUnavailable, KeyError):
+            return ""
 
 
 def check_running(api: str = API) -> dict[str, Any]:
