@@ -22,8 +22,8 @@ Turn durable technical lessons and design decisions into **numbered, searchable*
 >
 > **These points apply in both, and override anything below that says to ask or to offer first:**
 >
-> - **Continuous:** add a good story at a natural pause in the work, without being asked, and tell the user afterwards. Only a bare `exwar` shows a list of candidates and waits.
-> - **Skip trivial lessons.** Most work gives no story.
+> - **Continuous:** add a good story (8 or higher) at a natural pause in the work, without being asked, and tell the user afterwards. Only a bare `exwar` shows a list of candidates and waits.
+> - **Rate the significance first (1 to 10), objectively.** 8 or higher: write it. Below 8: ask the user whether to record it, with the title, the lesson, the score and the reason. Trivial (1 to 3): skip it.
 > - **Technically grounded:** a conceptual insight is welcome when a measurement, log, test, command or code supports it. A code snippet is a strong plus, and expected in every technical story.
 > - **Usable later:** a reader can apply it when designing, building or testing. Otherwise leave it out.
 
