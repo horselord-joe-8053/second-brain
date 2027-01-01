@@ -25,6 +25,7 @@ Turn durable technical lessons and design decisions into **numbered, searchable*
 > - **Continuous:** add a good story at a natural pause in the work, without being asked, and tell the user afterwards. Only a bare `exwar` shows a list of candidates and waits.
 > - **Record every lesson that is not clearly trivial. If in doubt, record it with a lower significance.** The user filters later. The stories are first of all for learning and for not repeating mistakes, and never chosen to impress.
 > - **Technically grounded:** a conceptual insight is welcome when a measurement, log, test, command or code supports it. A code snippet is a strong plus, and expected in every technical story.
+> - **Keep the technical signals:** copy the key error messages exactly as the tool printed them, into a metadata line `**error_signals:**` (each in backticks, with ` · ` between them) and into a `text` block in the story, so that the story can be found by pasting the message into a search. Messages from widely used tools matter most. Replace keys, tokens, personal paths and names with placeholders such as `<key>`.
 > - **Usable later:** a reader can apply it when designing, building or testing. Otherwise leave it out.
 
 <h2 id="document-outline" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">Document outline</h2>

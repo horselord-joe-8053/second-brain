@@ -28,7 +28,8 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 22. [Story 21 — A spending limit must outlive the program](#war-story-21)
 23. [Story 22 — A missing certificate is no reason to stop checking](#war-story-22)
 24. [Story 23 — Not every build needs its debugging information](#war-story-23)
-25. [About the project](#about-project)
+25. [Story 24 — A fresh copy shows what the build takes for granted](#war-story-24)
+26. [About the project](#about-project)
 
 ---
 
@@ -62,6 +63,7 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 <tr><td style="background:#e3f2fd;color:#212121">21</td><td><a href="#war-story-21">A spending limit must outlive the program</a></td><td>A limit kept in memory starts again at zero after every restart. Keep the amount in a file, and check before the call.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">22</td><td><a href="#war-story-22">A missing certificate is no reason to stop checking</a></td><td>Every request failed, although the network was fine. The Python installation simply had no list of trusted certificates.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">23</td><td><a href="#war-story-23">Not every build needs its debugging information</a></td><td>A Rust debug build passed 10 GB before it was finished. One local setting reduced the whole folder to 5.9 GB.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">24</td><td><a href="#war-story-24">A fresh copy shows what the build takes for granted</a></td><td>A Tauri build failed near its end because a helper program, which Git ignores, had never been built.</td></tr>
 </tbody>
 </table>
 
@@ -1318,6 +1320,7 @@ This happens **before any system runs**, so the choice cannot favor one of them.
 **concepts:** Observability, LLM Wiki  
 **technologies:** Python, Tauri, macOS  
 **keywords:** background job, progress monitoring, throughput, timer throttling, webview, Tauri, caffeinate, macOS sleep  
+**error_signals:** `[Unhandled rejection] Unknown Error: The resource id <n> is invalid.` · `Embedding request failed: error sending request for url`  
 **difficulty:** 7  
 **significance:** 8  
 **project_specific:** false  
@@ -1341,7 +1344,16 @@ A small trial with three documents had taken 3 minutes and 21 seconds, or **67 s
 
 The screen had turned off one minute after the start. Operating systems and browsers save energy by slowing down windows that nobody can see, and **the timers inside them may then fire only about once a minute**.
 
-The times in the log fit this: while the screen was dark, messages appeared almost exactly one minute apart (12:55:49, 12:56:41), and when the screen came on, four documents were finished in four minutes. Later the laptop went to sleep as well, which stopped the work almost completely.
+The times in the log fit this: while the screen was dark, messages appeared almost exactly one minute apart (12:40:44, 12:41:44), and when the screen came on, four documents were finished in four minutes.
+
+```text
+12:40:44 am [vite] (client) [Unhandled rejection] Unknown Error: The resource id 2217474011 is invalid.
+12:41:44 am [vite] (client) [Unhandled rejection] Unknown Error: The resource id 3103716051 is invalid.
+```
+
+What causes this message itself was not confirmed. It helped here because of its rhythm: **while the build was slow, it came in steps of about a whole minute**, and not while it was fast.
+
+Later the laptop went to sleep as well, which stopped the work almost completely.
 
 <strong style="background:#fff3e0;color:#212121;padding:2px 6px">The job was never stuck, only slow. A check for a standstill could not see that.</strong>
 
@@ -1392,6 +1404,7 @@ The pace check also noticed when the speed returned, and when it dropped again w
 **concepts:** LLM Wiki, Search Evaluation  
 **technologies:** Python, Markdown  
 **keywords:** LLM wiki, ingestion, data quality, page images, provenance, front matter, source count  
+**error_signals:** `yaml.scanner.ScannerError: mapping values are not allowed here`  
 **difficulty:** 5  
 **significance:** 8  
 **project_specific:** false  
@@ -1445,7 +1458,16 @@ def unbuilt_documents(project: Path) -> list[str]:
 
 It guards against the opposite mistake as well: **a document that the build silently skipped**.
 
-The first version of this check raised a false alarm. It read the whole header as YAML, and a title such as `Job 1: Mini` has a colon that makes the header invalid, so good pages looked missing. It now reads only the `sources` field, and a test with such a title keeps it that way.
+The first version of this check raised a false alarm. It read the whole header as YAML, and a title such as `Job 1: Mini` has a colon that makes the header invalid, so good pages looked missing.
+
+```text
+yaml.scanner.ScannerError: mapping values are not allowed here
+  in "<unicode string>", line 2, column 24:
+    title: Report for Job 1: a title with a colon
+                           ^
+```
+
+It now reads only the `sources` field, and a test with such a title keeps it that way.
 
 **Checked:** in a small trial, three documents went in and all three had a page. A test run stops if the files in the project are not exactly the files of the test.
 
@@ -1531,6 +1553,7 @@ This version suits calls that are sent one after another. With parallel calls, t
 **concepts:** Fail-Fast Design  
 **technologies:** Python, macOS  
 **keywords:** TLS, certificate authority, CERTIFICATE_VERIFY_FAILED, python.org installer, OpenSSL, urllib, ssl.SSLContext  
+**error_signals:** `[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)` · `URLError`  
 **difficulty:** 4  
 **significance:** 6  
 **project_specific:** false  
@@ -1543,6 +1566,10 @@ This version suits calls that are sent one after another. With parallel calls, t
 <h3 id="war-story-22-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">22.2 The Problem</h3>
 
 The first real request to an AI service failed with **`CERTIFICATE_VERIFY_FAILED`**. The same address worked from other programs on the same Mac, so neither the network nor the service was the problem.
+
+```text
+URLError [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)
+```
 
 <h3 id="war-story-22-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">22.3 Context</h3>
 
@@ -1638,6 +1665,75 @@ Changing this setting compiles everything once more, so it is best done before t
 <h3 id="war-story-23-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">23.6 Takeaway</h3>
 
 **Before a large build on a small disk, ask what the result is for.** A build that is only run does not need what a debugger needs.
+
+---
+
+<h2 id="war-story-24" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">24. A fresh copy shows what the build takes for granted</h2>
+
+**id:** SB-23  
+**creation:** 270102-013700  
+**last_updated:** 270102-013700  
+**concepts:** Native Libraries, Fail-Fast Design  
+**technologies:** Rust, Tauri, Cargo, Node.js  
+**keywords:** Tauri, build.rs, bundled resources, build order, Git-ignored files, fresh clone, npm script  
+**error_signals:** `failed to run custom build command for` · `failed to run tauri build script: resource path <path> doesn't exist` · `exit status: 101`  
+**difficulty:** 3  
+**significance:** 5  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-24-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">24.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">A project can build for months on one computer and fail on the next, because a needed file was made by hand once and never stored in Git.</strong>
+
+<h3 id="war-story-24-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">24.2 The Problem</h3>
+
+A desktop app was compiled for the first time on a new computer. After compiling hundreds of libraries, **the build stopped near its end, because a folder did not exist**:
+
+```text
+error: failed to run custom build command for `llm-wiki v0.6.12 (<project>/src-tauri)`
+
+Caused by:
+  process didn't exit successfully: `.../build_script_build` (exit status: 101)
+  --- stderr
+  thread 'main' panicked at build.rs:5:35:
+  failed to run tauri build script: resource path `../mcp-server/dist` doesn't exist
+```
+
+<h3 id="war-story-24-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">24.3 Context</h3>
+
+The [assistant](#about-project) gets its wiki from an app built with Tauri, which joins a Rust program with a web interface. The app also carries a small helper program written for Node.js, and **Tauri checks at build time that every file it should include is there**.
+
+The first lines of the error speak of a "custom build command", which sounds like a problem with Rust. **The useful line is the last one.**
+
+<h3 id="war-story-24-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">24.4 Root Cause</h3>
+
+The folder `mcp-server/dist` holds the compiled helper. Compiled files do not belong in Git, so the project ignores them:
+
+**llm-wiki** · `.gitignore`
+
+```text
+dist/
+```
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">The folder therefore exists only on computers where someone has already built the helper.</strong> The start scripts did not build it, and nothing said that it was needed.
+
+<h3 id="war-story-24-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">24.5 Resolution</h3>
+
+The helper has its own build command, which must run once before the app is compiled:
+
+```bash
+npm --prefix mcp-server ci   # install what the helper needs
+npm run mcp:build            # creates mcp-server/dist
+```
+
+**Checked:** after these two commands the folder was there, and the missing resource was no longer reported. The steps are now written down with the other instructions for starting the app.
+
+A lasting fix would let the start script build the helper when the folder is missing.
+
+<h3 id="war-story-24-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">24.6 Takeaway</h3>
+
+**When a build fails only on a new computer, compare what it needs with what Git ignores.** A missing generated file is a likely reason, and a build from a fresh copy finds it early.
 
 ---
 
