@@ -1,9 +1,9 @@
-"""Which texts come first, and which parts of them are read."""
+"""Which texts come first, and how the space is shared between them."""
 
 import json
 
-from evals.wiki_vs_search.parts import best_parts, split_parts
-from evals.wiki_vs_search.search import Hit, pretend_embed, strong_search
+from evals.wiki_vs_search.answer import fill_summaries_first, fill_text
+from evals.wiki_vs_search.search import Hit, strong_search
 from evals.wiki_vs_search.wiki_app import WikiSearch
 
 
@@ -61,25 +61,29 @@ def test_without_combined_texts_the_prompt_is_the_same_as_before() -> None:
     assert old.orders == new.orders
 
 
-def test_every_part_says_which_text_it_comes_from() -> None:
-    parts = split_parts("# Town\n\nIt has two shops.\n\n## Costs\n\n- One cost 5.\n- Two cost 7.", most=30)
-    assert all(p.startswith("Town") for p in parts) and any("Two cost 7" in p for p in parts)
+def page(name: str, documents: int = 3) -> Hit:
+    return Hit(name, f"# {name}\n\nSummary of {name}.\n\n## Details\n\n" + f"Detail of {name}. " * 60, documents)
 
 
-def test_nothing_is_lost_when_a_text_is_split() -> None:
-    text = "Report 7, 1 May. " + " ".join(f"Sentence number {i}." for i in range(60)) + "\n\nLast words."
-    joined = " ".join(split_parts(text))
-    assert all(f"Sentence number {i}." in joined for i in range(60)) and "Last words." in joined
+def test_summaries_of_several_pages_come_before_the_details_of_one() -> None:
+    text = fill_summaries_first([page("A"), page("B"), page("C")], 200)
+    assert all(f"Summary of {n}." in text for n in "ABC")
+    assert text.index("Summary of C.") < text.index("Detail of A.")
+    assert len(text) <= 200 * 4
 
 
-def test_the_useful_part_of_a_long_text_is_read() -> None:
-    filler = "\n\n".join(f"The garden party number {i} was pleasant and had music and cake." for i in range(40))
-    long = Hit("a", f"# Town\n\n{filler}\n\nRepair costs were 420 dollars.")
-    found = best_parts([long], "What were the repair costs in dollars?", 150, pretend_embed)
-    assert "420" in found and len(found) <= 150 * 4
+def test_a_text_about_one_case_is_read_whole_and_in_its_place() -> None:
+    """Only pages that combine documents start with a summary of their own."""
+    one = Hit("doc", "Report 7.\n\nThe pipe leaked.\n\nIt cost 5 dollars.")
+    text = fill_summaries_first([one, page("A")], 200)
+    assert text.index("It cost 5 dollars.") < text.index("Summary of A.")
 
 
-def test_only_texts_near_the_top_are_considered() -> None:
-    """Otherwise a small collection would be searched completely, which a large one never is."""
-    hits = [Hit(str(i), f"Report {i}. " + "word " * 100) for i in range(9)] + [Hit("z", "repair costs 420 dollars")]
-    assert "420" not in best_parts(hits, "repair costs dollars", 150, pretend_embed)
+def test_details_follow_in_search_order_without_repeating_the_summary() -> None:
+    text = fill_summaries_first([page("A"), page("B")], 2000)
+    assert text.count("Summary of A.") == 1 and text.index("Detail of A.") < text.index("Detail of B.")
+
+
+def test_without_combined_pages_nothing_changes() -> None:
+    hits = [Hit("a", "Text A\n\nmore"), Hit("b", "Text B\n\nmore")]
+    assert fill_summaries_first(hits, 50) == fill_text(hits, 50)

@@ -7,8 +7,9 @@ from .search import Hit
 
 ANSWER_WORDS = 200
 MAX_FINDINGS = 8
+SUMMARIES = 5  # pages whose summary is read before any details
 
-__all__ = ["ANSWER_WORDS", "MAX_FINDINGS", "answer", "fill_text", "tokens"]
+__all__ = ["ANSWER_WORDS", "MAX_FINDINGS", "answer", "fill_summaries_first", "fill_text", "tokens"]
 
 
 def fill_text(hits: list[Hit], limit: int) -> str:
@@ -27,6 +28,24 @@ def fill_text(hits: list[Hit], limit: int) -> str:
         if room <= 0:
             break
     return "".join(parts)
+
+
+def fill_summaries_first(hits: list[Hit], limit: int, pages: int = SUMMARIES) -> str:
+    """Like ``fill_text``, but pages that combine documents first show only their summary.
+
+    Such a page starts with a title and one paragraph that sums it up. Details of the same pages
+    follow if there is room. This way a comparison can use several pages instead of one.
+    """
+    first: list[Hit] = []
+    rest: list[Hit] = []
+    for place, hit in enumerate(hits):
+        blocks = hit.text.split("\n\n")
+        if place < pages and hit.documents > 1 and len(blocks) > 2:
+            first.append(Hit(hit.key, "\n\n".join(blocks[:2])))
+            rest.append(Hit(hit.key, f"{blocks[0]}, details\n\n" + "\n\n".join(blocks[2:])))
+        else:
+            (first if place < pages else rest).append(hit)
+    return fill_text(first + rest, limit)
 
 
 def answer(question: str, text: str, ai: Ai) -> list[str]:
