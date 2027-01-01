@@ -1,0 +1,132 @@
+[
+ {
+  "key": "f1",
+  "kind": "big",
+  "question": "What was the main reason why concerts started late?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "The truck of Brightwave Audio (the sound supplier) arrived late."
+   },
+   {
+    "key": "f1",
+    "statement": "That was the cause of 3 of the 4 late starts, once on each day."
+   }
+  ]
+ },
+ {
+  "key": "f2",
+  "kind": "big",
+  "question": "Who gave us a wrong explanation for a delay, and how do we know it was wrong?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "Brightwave Audio (Tom Reiss) claimed there was no power at the River Stage."
+   },
+   {
+    "key": "f1",
+    "statement": "The electrician Corda Electric recorded power without interruption, or: the truck had arrived two hours late."
+   }
+  ]
+ },
+ {
+  "key": "f3",
+  "kind": "big",
+  "question": "What did the generator cost us altogether?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "1,800 euros altogether."
+   },
+   {
+    "key": "f1",
+    "statement": "It consists of 1,200 rent, 340 repair and 260 fuel."
+   }
+  ]
+ },
+ {
+  "key": "f4",
+  "kind": "big",
+  "question": "What did both visitors and volunteers suffer from?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "Too little drinking water: one tap and long queues."
+   },
+   {
+    "key": "f1",
+    "statement": "41 volunteers complained about it, or visitors waited up to half an hour or fainted."
+   }
+  ]
+ },
+ {
+  "key": "f5",
+  "kind": "big",
+  "question": "How much money can we hold back from a supplier, and until when must we say so?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "3,500 euros from Brightwave Audio (7 hours late at 500 euros each)."
+   },
+   {
+    "key": "f1",
+    "statement": "It must be announced in writing within 21 days after the festival."
+   }
+  ]
+ },
+ {
+  "key": "f6",
+  "kind": "big",
+  "question": "Which stage had delays more often?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "The River Stage: three of the four late starts."
+   }
+  ]
+ },
+ {
+  "key": "f7",
+  "kind": "detail",
+  "question": "Why did the generator stop on Saturday?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "The air filter was blocked with dust."
+   }
+  ]
+ },
+ {
+  "key": "f8",
+  "kind": "detail",
+  "question": "How many visitors came to the harbour museum at night?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "640."
+   }
+  ]
+ },
+ {
+  "key": "f9",
+  "kind": "detail",
+  "question": "Which invoice had been sent twice?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "The one of Posta Print."
+   }
+  ]
+ },
+ {
+  "key": "f10",
+  "kind": "detail",
+  "question": "What fee was agreed with Brightwave Audio?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "18,400 euros."
+   }
+  ]
+ }
+]
