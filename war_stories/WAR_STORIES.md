@@ -36,7 +36,8 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 30. [Story 29 — A preview should show the content, not the label](#war-story-29)
 31. [Story 30 — What matters across documents is invisible in each one](#war-story-30)
 32. [Story 31 — A search box should accept the way people write](#war-story-31)
-33. [About the project](#about-project)
+33. [Story 32 — An answer you cannot read is not a zero](#war-story-32)
+34. [About the project](#about-project)
 
 ---
 
@@ -78,6 +79,7 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 <tr><td style="background:#e3f2fd;color:#212121">29</td><td><a href="#war-story-29">A preview should show the content, not the label</a></td><td>A search step chose pages by their first 300 characters, and on wiki pages those were metadata.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">30</td><td><a href="#war-story-30">What matters across documents is invisible in each one</a></td><td>A city appeared in six of eight documents and got no page, because each document was judged alone.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">31</td><td><a href="#war-story-31">A search box should accept the way people write</a></td><td>An apostrophe in an ordinary question crashed the keyword search.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">32</td><td><a href="#war-story-32">An answer you cannot read is not a zero</a></td><td>A judge model sometimes replied in another format. The program ignored the reply and counted a correct answer as wrong.</td></tr>
 </tbody>
 </table>
 
@@ -2199,6 +2201,71 @@ return " ".join(w.lower() if w in {"AND", "OR", "NOT", "IN"} else w for w in fou
 <h3 id="war-story-31-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">31.6 Takeaway</h3>
 
 **Test a search with real sentences, including their punctuation.** Keywords alone never show this fault.
+
+---
+
+<h2 id="war-story-32" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">32. An answer you cannot read is not a zero</h2>
+
+**id:** SB-31  
+**creation:** 270102-060300  
+**last_updated:** 270102-060300  
+**concepts:** LLM as Judge, Evaluation, Error Handling  
+**technologies:** Python  
+**keywords:** LLM judge, structured output, JSON validation, silent failure, retry, answer key  
+**difficulty:** 5  
+**significance:** 8  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-32-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">32.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">When an AI grades answers, check that each reply has the expected shape. A reply that is ignored without an error can look exactly like a bad grade.</strong>
+
+<h3 id="war-story-32-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">32.2 The Problem</h3>
+
+A test gave an AI the question "What did the repairs cost in total?" The answer was "$796 in total", the expected fact was "796 dollars in total", and **the score was zero**. Reading all 96 answers by hand showed **10 correct answers that had been marked wrong**.
+
+<h3 id="war-story-32-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">32.3 Context</h3>
+
+The answers of the [assistant](#about-project) are graded by a second model, the **judge**. It receives the expected facts, each with a name such as `core`, and the numbered statements of the answer. It replies with the names of the facts it found.
+
+The first suspicion was that **the judge was unreliable**. Asking it again about the same ten answers, and printing its raw replies, told another story.
+
+<h3 id="war-story-32-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">32.4 Root Cause</h3>
+
+The judge had understood most of the answers. But in some replies, **it listed the numbers of the statements instead of the names of the facts**:
+
+```text
+{"facts_found": [1, 4], "contradicting_findings": []}
+```
+
+The program kept only the names it knew:
+
+```python
+return Judgement({str(k) for k in out.get("facts_found", [])} & known, len(wrong))
+```
+
+`1` and `4` are not names of facts, so nothing was left. <strong style="background:#fff3e0;color:#212121;padding:2px 6px">The judge said "correct", and the program recorded "nothing found".</strong> A test even required that unknown names are ignored, so **the fault was protected by a passing test**.
+
+<h3 id="war-story-32-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">32.5 Resolution</h3>
+
+The judge must now give **every fact a 1 or a 0, by its name**. A reply in any other shape is asked again, and after three attempts it is an error:
+
+**second-brain** · `evals/wiki_vs_search/score.py`
+
+```python
+verdicts = out.get("facts")
+# every fact needs a verdict, so a reply in another shape cannot pass as "nothing found"
+if isinstance(verdicts, dict) and set(verdicts) == set(data["facts"]) and set(verdicts.values()) <= {0, 1}:
+    ...
+    return Judgement({k for k, v in verdicts.items() if v}, len(wrong))
+```
+
+**Checked:** new tests cover the reply above and two other wrong shapes. On the same 96 answers, the judge now agrees with the reading by hand in **93 cases instead of 86**. The other three came from a fact that was worded too strictly.
+
+<h3 id="war-story-32-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">32.6 Takeaway</h3>
+
+**Keep "the grade is zero" and "there is no grade" apart.** And when a grader seems unreliable, print its raw reply before replacing it.
 
 ---
 

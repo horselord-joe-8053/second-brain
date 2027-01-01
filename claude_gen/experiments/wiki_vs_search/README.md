@@ -404,6 +404,46 @@ An answer counts as **right** if it has the core fact. The other facts only chan
 
 **What this cannot show:** finding the right text among thousands of files, or long documents with many chunks. The agent knows the documents and wrote the questions, and questions 1 to 9 were written after reading the wiki. So the result is a signal, not proof.
 
+#### E13, the result
+
+162 answers. Cost 0.70 USD in total: finding and checking the judge fault 0.24, a failed start without the app's token 0.06, the answers 0.41.
+
+| Questions | RAG, expected | **RAG** | Wiki, expected | **Wiki** | Hybrid, expected | **Hybrid** |
+|---|---|---|---|---|---|---|
+| Big picture, 1 to 9 (27) | 10 | **11** | 19 | **14** | 16 | **13** |
+| Lost in the wiki, 10 to 12 (9) | 4 | **6** | 0 | **0** | 3 | **6** |
+| Details, 13 to 18 (18) | 18 | **18** | 14 | **18** | 17 | **18** |
+| **All (54)** | 32 | **35** | 33 | **32** | 36 | **37** |
+
+Right answers out of 3, big-picture questions:
+
+| | Question, in short | RAG | Wiki | Hybrid |
+|---|---|---|---|---|
+| 1 | Repair that does not last | 0 | **3** | **3** |
+| 2 | Tested before leaving the store | 0 | 0 | 0 |
+| 3 | Total cost | 0 | 1 | 1 |
+| 4 | Technical fault behind many complaints | 3 | 3 | 3 |
+| 5 | Model that costs more | **3** | 0 | 0 |
+| 6 | Store with the highest costs | 0 | 0 | 0 |
+| 7 | Same complaint, same cause | 3 | 3 | 3 |
+| 8 | Loss of refrigerant | 0 | 1 | 0 |
+| 9 | Waiting for parts | 2 | 3 | 3 |
+
+**What was learned**
+
+1. **The hypothesis is not supported by this test, and not refuted.** 14 against 11 of 27 is far too close, and 3 points come from one question. The prediction of 19 against 10 was wrong.
+2. **The wiki often had the answer, and the search put the wrong page first.** *Measured* for questions 2 and 3: the page `port-linden` says "$796" in its first paragraph and "Five reports" right after it. In the five wrong tries, pages about single repairs filled the space instead. The one try in which `port-linden` came first was right. In E12, with all pages in view, both questions were right every time.
+3. **Long pages are cut.** The page `polaro-210` has 918 tokens, more than the whole budget. In two tries of question 5 it was read, but its costs come after the cut. *Measured* from the texts that were read.
+4. **RAG's points on question 5 are partly luck.** It compared one repair of each model. The costs of a model hardly vary in these documents, so a sample of one was enough.
+5. **The hybrid kept the strengths of both:** 3 of 3 on question 1, where RAG failed, and on 10 and 11, where the wiki failed. 37 against 35 overall is still within chance.
+6. **The wiki was as good as RAG on details,** better than predicted. Six questions, all about facts that it had kept.
+
+**Now believed:** the three stages must all work: writing the page, **finding the right page**, answering. E12 showed that answering works, and where writing loses facts. E13 shows that finding is the next weak point for big-picture questions.
+
+**Limits:** three tries, eight documents, questions written by the agent. Only the first 300 characters of a page are seen when the order is decided. One hybrid answer to question 4 was accepted although it also says that there is no single fault.
+
+**Next, proposed (N9):** teach the search that a broad question needs pages that combine many documents. Shared pages already store how many documents they are based on. This is independent of the subject, and needs no new wiki.
+
 ## 15. Evidence
 
 Everything is made up, so nothing here is confidential. Each line of an answer file is one answer: question, system, score, facts found, and the full text of the answer.
@@ -435,6 +475,8 @@ The code is on the branch `feature/librarian-routing` here (test) and `feature/p
 | **A halfway result can point the wrong way** | E04 | not written |
 | **Improving on the test questions looks like progress** | E09, E10 | not written, strong candidate |
 | **Summaries judge before the question is known** | E11, chapter 13 | wait for N1 and N2 |
+| An answer you cannot read is not a zero | E12 | 32 |
+| **A good summary helps only if the search finds it** | E13 | wait for N9 |
 | **Save what was read, not only what was answered** | E11 | not written |
 | **Doubts in a summary can become the answer** | E11 | wait for N2 |
 

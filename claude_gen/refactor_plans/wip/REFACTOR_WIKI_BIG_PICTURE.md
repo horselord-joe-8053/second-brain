@@ -45,6 +45,14 @@ The user also explained that the original app took too little from each document
 
 ## 1. Goal
 
+**Golden objective (user, 2027-01-02).** A hybrid second brain with two legs, an LLM Wiki and RAG including RRF, that acts as a chief of staff: it answers high-level questions well, and detailed questions well too.
+
+**Sub-objective.** Find out when each leg works better, and prove that the wiki beats RAG in at least some situations. Otherwise one of them would be enough.
+
+**Hypothesis.** The wiki works better for big-picture questions.
+
+**Condition for every change to the wiki: it stays general.** It must work for all kinds of material. A change that only helps the documents or questions of a test does not count.
+
 **The claim we test:** the more documents an answer is spread over, the more a compiled wiki beats RAG.
 
 We ask two questions, one after the other, and report them separately:
@@ -54,7 +62,7 @@ We ask two questions, one after the other, and report them separately:
 
 Each question gets one of three answers by rules fixed beforehand: **true**, **false**, or **too close to call**.
 
-Out of scope: the smart router, mixed questions, Hermes, the README and the website page.
+Out of scope: the smart router, Hermes, the README and the website page.
 
 ## 2. What exists now
 
@@ -209,6 +217,26 @@ The same rules apply to each of the two questions. The verdict uses the wide que
 
 The strict interval allows for this second look. If the wiki beats only the simple search, the verdict on the claim is not "true", and the report says exactly that.
 
+### Twelve questions with the whole text, and what follows (2027-01-02)
+
+Details: `claude_gen/experiments/wiki_vs_search/README.md`, E12 and E13.
+
+| Learned | How sure | What we do with it |
+|---|---|---|
+| What the wiki kept, the AI can connect and calculate: 32 of 32 on easy and medium questions, without the one unclear question | Measured, 8 documents | Connecting pages is not the weak point |
+| What the wiki dropped cannot be answered: 0 of 12, against 12 of 12 from the originals. These questions were chosen for that | Measured | The loss happens while pages are written. In a hybrid, RAG can go back to the originals |
+| Our program counted correct verdicts as zero when the judge replied in another shape | Measured, repaired, 93 of 96 agree | Scores of E04 to E10 are probably too low on both sides. Small differences there mean nothing |
+| "Leave out routine steps and courtesies" probably removed remarks that repeat across documents | Likely | The price of short pages. Not changed yet |
+| "Report what the source says, and who says it" was in the prompt and was not followed | Measured for one fact | Replace it with a rule for a clear situation (D16) |
+| "One problem behind many complaints" had two defensible answers | Measured | A question needs one provable answer. Earlier low scores of that question say little |
+
+| # | New decision | By | Why |
+|---|---|---|---|
+| D15 | **Results from small to large.** Every step gives a result about the hypothesis. Scarcity comes from a smaller context budget first, and from more documents later | User | Do not wait for the last phase to learn something |
+| D16 | Candidate rule for the wiki: *if a source reports a claim that someone disputes or disproves, keep who made it.* Kept only if a manual, a contract and an email thread do not get worse | User's idea, worded by the agent | Depends on the situation, not on the kind of document |
+| D17 | The hybrid is tested as a system of its own: half of the same context budget from each side | Agent | It is the golden objective |
+| D18 | Measure before changing the wiki | Agent | Otherwise the effect of a change cannot be seen |
+
 ## 5. Project facts
 
 | What | Command or fact | Source |
@@ -287,6 +315,19 @@ Reused from `tests/retail_multi_profiles/lib/`: `raw_chunking.chunk_text_windows
 On a theme page, **code counts and the AI explains**. The page says what happens, how often, where, since when, what contradicts it, and which documents show it.
 
 ## 7. Phases
+
+### The way forward (2027-01-02)
+
+This order replaces going straight to phase 5. Phases 5 to 9 stay below as the later proof with a large collection.
+
+- [x] **Step 0.** Repair the judge and check it against answers read by hand
+- [x] **Step 1.** E13: RAG, wiki and hybrid with 550 tokens, 18 questions, 3 tries. Right answers: big picture RAG 11, wiki 14, hybrid 13 of 27; lost facts 6, 0, 6 of 9; details 18 of 18 each. Too close to call. The wiki often had the answer, but the search put pages about single repairs first
+- [ ] **Step 2a.** Proposed: for a broad question, the wiki search prefers pages that combine many documents. Same wiki, same questions, plus new ones that were not used to find this. Needs the user's OK
+- [ ] **Step 2b.** Add the rule of D16, rebuild the wiki from the same 8 documents, repeat. Check it on a manual, a contract and an email thread too. Needs the user's OK
+- [ ] **Step 3.** 8 long documents of different kinds, about 10% visible. Needs splitting of long files in the wiki, and the user's OK
+- [ ] **Step 4.** Hundreds of documents, then the final proof on unseen ones (phases 5 to 9), only if the small steps support it
+
+After each step: result into the notebook, then decide with the user.
 
 ### Phase 1. The smallest complete test
 
@@ -372,7 +413,7 @@ One practice company with 40 documents and 12 questions, all systems. Because of
 - [ ] Decide whether an AI rewords the documents first (D8). `reword` exists, but no command uses it yet
 - [ ] The app builds the wiki with the user's key, outside our limit. Set a limit at the provider too
 - [ ] Run the trial
-- [ ] Judge check: 40 answers are matched by hand, without seeing which system wrote them. The AI judge must agree on at least 90% of the facts; otherwise improve the scoring and repeat
+- [x] Judge check, passed on 2027-01-02 after the repair: 93 of 96 answers, main fact only, read by the agent who knew the system. The blind check with all facts is still to be repeated before phase 5. Original item: 40 answers are matched by hand, without seeing which system wrote them. The AI judge must agree on at least 90% of the facts; otherwise improve the scoring and repeat
 - [ ] Sanity check: pasting everything scores at least 70. Otherwise the questions or documents are at fault
 - [ ] Sanity check: no system scores above 95 on the 10-document questions, or they are too easy
 - [ ] Report the result and the expected cost of the first test to the user
@@ -475,7 +516,6 @@ One practice company with 40 documents and 12 questions, all systems. Because of
 
 **Phase 3 is done** (2027-01-01), and the free preparation of phase 4. **Next: phase 4, the paid trial.**
 
-**Ready to build the rest: no.** Missing for phase 4:
+**Changed on 2027-01-02.** Phase 4 ran; its gate was not passed. The next steps are in "The way forward" in section 7.
 
-1. The user's yes to up to 5 US dollars.
-2. An OpenAI key for the test itself, as `OPENAI_API_KEY`. The judge is `gpt-5.6-terra`, so no Gemini key is needed.
+**Ready to build: step 1 yes, the later steps no.** Each of them needs a short plan and the user's OK first.
