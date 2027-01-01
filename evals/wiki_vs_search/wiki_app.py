@@ -7,6 +7,7 @@ into the project, checks that each one got a page, and reads the app's hits.
 from __future__ import annotations
 
 import json
+import re
 import sys
 import urllib.request
 from collections.abc import Iterable
@@ -83,10 +84,10 @@ def _sources_of(page: Path) -> set[str]:
     parts = page.read_text(encoding="utf-8").split("---", 2)
     if len(parts) < 3 or not parts[2].strip():
         return set()
-    try:
-        listed = (yaml.safe_load(parts[1]) or {}).get("sources") or []
-    except yaml.YAMLError:
-        return set()
+    # Only this field is read: the app writes titles such as "Job 1: Mini" without quotes,
+    # which is not valid YAML, so reading the whole header would lose good pages.
+    field = re.search(r"^sources:[^\n]*(?:\n[ \t]*-[^\n]*)*", parts[1], re.MULTILINE)
+    listed = (yaml.safe_load(field.group()) or {}).get("sources") or [] if field else []
     return {Path(str(s)).name for s in ([listed] if isinstance(listed, str) else listed)}
 
 
@@ -96,3 +97,27 @@ def unbuilt_documents(project: Path) -> list[str]:
     for page in (project / "wiki" / "sources").rglob("*.md"):
         built |= _sources_of(page)
     return sorted(p.name for p in (project / "raw" / "sources").rglob("*.md") if p.name not in built)
+
+
+def pages_through_links(client: WikiClient, query: str, limit: int = 3) -> dict[str, list[str]]:
+    """Hits that the app added because another hit links to them, with the titles of those hits.
+
+    The limit is small, so that a page is not found by its words anyway.
+    """
+    try:
+        hits = client.search(query, limit=limit)
+    except WikiUnavailable as e:
+        raise AppNotReady(f"LLM Wiki did not answer a search: {e}") from e
+    return {str(h["path"]): list(h["graphRelatedTo"]) for h in hits if h.get("graphRelatedTo")}
+
+
+def live_check(project: Path, client: WikiClient, queries: list[str]) -> dict[str, Any]:
+    """Check a small built project: every document has a page, and links bring in further pages."""
+    missing = unbuilt_documents(project)
+    linked = {q: found for q in queries if (found := pages_through_links(client, q))}
+    return {
+        "documents": len(list((project / "raw" / "sources").rglob("*.md"))),
+        "without_page": missing,
+        "through_links": linked,
+        "ok": not missing and bool(linked),
+    }

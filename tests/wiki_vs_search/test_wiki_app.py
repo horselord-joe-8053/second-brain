@@ -7,7 +7,15 @@ from pathlib import Path
 import pytest
 
 from evals.wiki_vs_search.answer import fill_text
-from evals.wiki_vs_search.wiki_app import AppNotReady, WikiSearch, add_documents, check_running, unbuilt_documents
+from evals.wiki_vs_search.wiki_app import (
+    AppNotReady,
+    WikiSearch,
+    add_documents,
+    check_running,
+    live_check,
+    pages_through_links,
+    unbuilt_documents,
+)
 from evals.wiki_vs_search.world import make_world
 
 from retail_brain.answer_manuals import LlmWikiHttpClient
@@ -71,8 +79,23 @@ def test_every_document_needs_its_own_source_page(project: Path, sources: str) -
     for key in ("doc-001", "doc-002"):
         (project / f"raw/sources/{key}.md").write_text("text")
     assert unbuilt_documents(project) == ["doc-001.md", "doc-002.md"]
-    (project / "wiki/sources/any-name.md").write_text(f"---\ntype: source\nsources: {sources}\n---\nA page.\n")
+    (project / "wiki/sources/any-name.md").write_text(f"---\ntype: source\ntitle: Report for Job 1: a title with a colon\nsources: {sources}\ntags: [x]\n---\nA page.\n")
     # A concept page does not count, and neither does an empty source page.
     (project / "wiki/concepts/x.md").write_text('---\nsources: ["doc-002.md"]\n---\nA page.\n')
     (project / "wiki/sources/empty.md").write_text('---\nsources: ["doc-002.md"]\n---\n')
     assert unbuilt_documents(project) == ["doc-002.md"]
+
+
+def test_a_page_found_only_through_a_link_is_recognized() -> None:
+    class Linked(App):
+        def search(self, query: str, *, limit: int) -> list[dict]:
+            return [{"path": "wiki/b.md"}, {"path": "wiki/a.md", "graphRelatedTo": ["Page B"]}]
+
+    assert pages_through_links(Linked(), "anything") == {"wiki/a.md": ["Page B"]}
+    assert pages_through_links(App(), "anything") == {}
+
+
+def test_live_check_reports_what_is_missing(project: Path) -> None:
+    (project / "raw/sources/doc-001.md").write_text("text")
+    report = live_check(project, App(), ["anything"])
+    assert report == {"documents": 1, "without_page": ["doc-001.md"], "through_links": {}, "ok": False}

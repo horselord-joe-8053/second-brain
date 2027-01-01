@@ -269,10 +269,17 @@ Examples of wide questions: "What are the main reasons customers come back with 
 
 - [x] First of all: start the app as described in section 5, stop it, and start it a second time. Record both times. If the second start takes more than 2 minutes, solve that before going on. 2027-01-01, the fork: first start with a full compile 243 s, second start 86 s (the app itself was compiled once more), third start 12 s. Compiled files 5.9 GB
 - [x] If the fork is chosen: run `npm run test:mocks` first and record the result. 2027-01-01: 2,056 pass, 1 fails (`i18n-parity.test.ts`: seven labels of the detail-level settings have no translation entry; harmless)
-- [ ] Test: the four above. Three are written and pass with a stand-in; the live check is open
+- [x] Test: the four above. Three pass with a stand-in, the live check with the real app
 - [x] Code: `wiki_app.py`
-- [ ] Record the app's version and all settings, without keys
-- [ ] The live check builds 3 small documents. It makes paid calls and belongs to the limit of phase 4
+- [x] Record the app's version and all settings, without keys. Version 0.6.12, fork commit `ecb5847`; model `gpt-5.6-luna`, context 128K, reasoning auto, for building off; embeddings `text-embedding-3-small`; detail level high, profile default, source page mode summary, one document at a time; template General, language English
+- [x] The live check builds 3 small documents. It makes paid calls and belongs to the limit of phase 4. Passed 2027-01-01: 3 of 3 documents have a page, all four searches brought in a page through a link
+
+**Seen in the live check, before any result:**
+
+- 3 documents took 3 min 21 s, so about 67 s each. At that speed 40 documents take about 45 minutes and 120 about 2 hours 15 minutes.
+- The wiki joins documents by itself: one page for the model, the supplier and the fault, each naming several jobs.
+- All three units had water on the control board. The report that says "water marks on the circuit board" was not linked to the fault page; the other two were. This is the kind of miss to watch in phase 5. Nothing is changed for it now.
+- The app's search also returns `wiki/index.md` and `wiki/log.md`. That stays, because the wiki is tested as it is.
 
 ### Phase 4. Small paid trial
 

@@ -20,7 +20,7 @@ for _p in (str(REPO), str(REPO / "scripts" / "retail")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from retail_brain.answer_manuals import FixtureWikiClient  # noqa: E402
+from retail_brain.answer_manuals import FixtureWikiClient, LlmWikiHttpClient  # noqa: E402
 
 from .ai import Ai, Metered, PretendAi  # noqa: E402
 from .answer import answer, fill_text  # noqa: E402
@@ -29,7 +29,7 @@ from .questions import Question  # noqa: E402
 from .score import judge_answer, score  # noqa: E402
 from .search import Hit, RawSearch, Searcher, pretend_embed, strong_search  # noqa: E402
 from .verdict import Pair, decide  # noqa: E402
-from .wiki_app import WikiSearch  # noqa: E402
+from .wiki_app import WikiSearch, check_running, live_check  # noqa: E402
 from .world import World  # noqa: E402
 
 SYSTEMS = ("raw_simple", "raw_strong", "wiki_simple", "wiki_strong", "paste_all")
@@ -118,8 +118,16 @@ def main(argv: list[str] | None = None) -> dict:
     p.add_argument("--seeds", default="1", help="practice companies, for example 1,2,3")
     p.add_argument("--limit", type=int, default=8000, help="text limit per question, in tokens")
     p.add_argument("--max-tokens", type=int, default=50_000_000, help="stop before this many tokens")
-    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--check-app", type=Path, metavar="PROJECT", help="check a small project built by the real app; the token comes from LLM_WIKI_API_TOKEN")
+    p.add_argument("--ask", action="append", default=[], help="a search for --check-app; can be repeated")
+    p.add_argument("--out", type=Path)
     a = p.parse_args(argv)
+    if a.check_app:
+        check_running()
+        project = a.check_app.resolve()
+        return live_check(project, LlmWikiHttpClient(str(project)), a.ask or ["problems"])
+    if not a.out:
+        p.error("--out is needed")
     if not a.pretend:
         p.error("the real AI is not connected yet (phases 3 and 4); use --pretend")
     a.out.mkdir(parents=True, exist_ok=True)
