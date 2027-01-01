@@ -192,7 +192,7 @@ The direct search numbers of rows 2 and 3 are the same answers; they include tho
 - So the next step is pages about what recurs or differs across documents, not only about names.
 - The 40-document result of phase 4 had the same header flaw, so its `wiki_strong` score (40 on wide questions) is probably too low.
 - Scores move a lot between two runs of the same question (for example 0 and 100), so differences below about 20 points mean little here.
-- One generated document (`doc-018`) contains the rewording AI's reply to the user instead of a document. To fix before the next data set.
+- One generated document (`doc-018`) starts with a stray sentence from the rewording AI, before the document itself. To fix before the next data set.
 - Cost of these comparisons: 1.32 USD, without building the wikis.
 
 ### Pass rules, fixed now
