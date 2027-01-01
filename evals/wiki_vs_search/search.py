@@ -121,7 +121,7 @@ WHOLE = (
 )
 
 
-def strong_search(side: Searcher, question: str, ai: Ai, *, combined: bool = False, passages: bool = False) -> list[Hit]:
+def strong_search(side: Searcher, question: str, ai: Ai, *, combined: bool = False, passages: bool = True) -> list[Hit]:
     """Split the question, look, search again for what is missing, then reorder.
 
     With ``combined``, the ordering step also learns how many documents each text was made from.

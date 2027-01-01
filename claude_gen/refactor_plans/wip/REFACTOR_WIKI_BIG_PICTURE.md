@@ -331,8 +331,9 @@ This order replaces going straight to phase 5. Phases 5 to 9 stay below as the l
 - [x] **Step 2d.** One page per thing, no dictionary definitions, an overview of everything, which the search knows about (E17, E18)
 - [x] **Step 2e.** Third subject with similar documents, frozen again (E19): wiki 62, RAG 46, less than predicted. The wiki invented who paid; a rule reduced that but did not cure it (E20)
 - [x] **Step 2g.** Three builds per exam (E21). The averages move by 5 to 9 points. Similar documents: wiki +30 over RAG (+13 to +48, questions and builds). Mixed documents: no lead
-- [ ] **Step 2h.** Compare every new source page with its original before other pages are made from it. Built in the wiki app (`9908260`), measured in E22
-- [ ] **Step 2i.** Order wiki pages by their best matching passage, not by their first 300 characters. Built in `search.py`, off by default, measured in E22
+- [x] **Step 2h.** Compare new pages with their original before they are written (wiki app `9908260`). No invented payers left in E22
+- [x] **Step 2i.** Order by the best matching passage, for both sides. Wiki +7 (0 to +16), RAG +6, details of the cottages 6 to 10 of 12 (E22)
+- [ ] **Step 2j.** A new exam with unseen documents for the improved software, frozen, three builds
 - [ ] **Step 2f.** A better hybrid. Two ways of sharing the budget were not better than the wiki alone at 550 tokens. Next idea: decide per question which leg gets the space, which is the router that was set aside. Needs a talk with the user
 - [ ] **Step 3.** 8 long documents of different kinds, about 10% visible. Needs splitting of long files in the wiki, and the user's OK
 - [ ] **Step 4.** Hundreds of documents, then the final proof on unseen ones (phases 5 to 9), only if the small steps support it

@@ -766,7 +766,7 @@ Lead over RAG in points. The 95% range now contains both kinds of chance, questi
 | Build 2 | 4 | 17 | 8 |
 | Build 3 | 0 | 67 | 100 |
 
-Three builds are too few to prove this, but the wrong answers of build 2 quote the mistake.
+Three builds are too few to prove this, but all three wrong answers of build 2 give Roofline 220 euros instead of 400.
 
 **Details, main fact right:** the wiki missed many in the cottages (23 of 36), always the same two: the hedge and the life jacket. In the other two exams it had all 72. The hybrid had 95 of 96 and RAG 34 of 36.
 
@@ -788,6 +788,33 @@ Tried first on 32 finished source pages, for about 5 cents, with two versions of
 
 **Prediction:** no page says that guests or customers paid something the original does not say. Cottages: details at least 11 of 12 with the new ordering, g1 and g7 both above 50. Fridges and festival change by less than 8 points. The new ordering helps the wiki on details and changes RAG little, because its texts are short.
 
+#### E22, result: both help, and the wiki reaches 90
+
+538 answers from three new wikis. Practice documents, one build each, so this is **not an exam**.
+
+Average score on the big-picture questions, main fact right for details in brackets:
+
+| | RAG, old ordering | RAG, with passage | Wiki, three frozen builds | Wiki, page check, old ordering | **Wiki, both** | Hybrid, both |
+|---|---|---|---|---|---|---|
+| Fridges | 35 | 36 | 71 to 76 | 88 (11/12) | **88** (12/12) | 79 (12/12) |
+| Cottages | 46 | 59 | 62 to 71 | 88 (6/12) | **90** (10/12) | 85 (12/12) |
+| Festival | 63 | 69 | 62 to 68 | 69 (12/12) | **94** (10/11) | 72 (11/11) |
+| All 24 questions | 46 | 52 | 69 | 83 (29/36) | **90** (32/35) | 79 (35/35) |
+
+The wiki is 38 points ahead of RAG here (95% +24 to +52, questions only). Two answers are missing because one reply of the judge could not be read.
+
+**What caused what, as far as it can be separated:**
+- **Page check:** no page names guests or customers as payers any more. Cottages: g1 (most expensive house) 83, before 0, 17 and 67. g7 (which tradespeople) 100, before 100, 8 and 100.
+- **The fridges rose mostly for another reason:** these are the first fridge pages with today's app, which writes the overview. E18 had already shown 84 with the overview alone. The festival is also the first build with it.
+- **Ordering by passage**, measured on the same wikis: +7 points for the wiki (0 to +16), +7 for the hybrid (−3 to +17). RAG gained 6, compared with its older answers. Details of the cottages wiki: 6 to 10 of 12.
+- The clearest case is f3, the cost of the generator: **0 to 100**. The right total had stood on the page "Garden Stage" since E16, but the first 300 characters of that page mention only the outage and no money, so the ordering step passed it over.
+
+**The prediction was partly wrong.** Right: no invented payers, g1 and g7 above 50, the ordering helps the wiki on details. Wrong: the cottage details reached 10 and not 11, fridges and festival changed by far more than 8 points, and RAG gained as much from the ordering as the wiki.
+
+**Why the hybrid stays behind on big-picture questions:** e4 (which store cost the most) fell from 100 to 33. The hybrid gives the summaries half the space. The third store did not fit, and the answer compared only those it saw. So the space should depend on the question: a comparison needs all summaries, a detail needs the originals.
+
+**Still weak:** g8 (how often were no tradespeople needed?) 33, because nobody counted it in advance. d3 and d4 each failed once, when the overview was put first.
+
 ### Where things stand after E12 to E21
 
 | Exam, software frozen, three builds | Documents | RAG | Wiki | Difference (95%, questions and builds) |
@@ -802,7 +829,7 @@ Big-picture questions only. The wiki was ahead in all three, clearly in one.
 2. **On details the hybrid is the safest:** main fact right in 95 of 96 answers, RAG in 34 of 36, the wiki in 95 of 108. The wiki lost all 13 in the cottages, on two questions about small things deep in a page.
 3. **The hybrid is close to the wiki on big-picture questions about similar documents** (+27 against +30 over RAG), and keeps the details. With mixed documents it was weaker. At 550 tokens there is little room for both.
 
-**Next:** E22 above, then a better hybrid, then long documents and larger numbers.
+**Next:** a new exam with unseen documents for the improved software, because E22 only used practice documents. Then a hybrid that shares its space by question, then long documents and larger numbers.
 
 ## 15. Evidence
 
@@ -815,6 +842,7 @@ Everything is made up, so nothing here is confidential. Each line of an answer f
 | `E04-…-answers.jsonl` | 60 answers, 40 documents |
 | `E07-…` to `E10-…-answers.jsonl` | The answers of the small tests. `limit` is the context budget, `try` the attempt. E08 and E09 repeat the RAG answers they were compared with |
 | `E21-…-build2/3-answers.jsonl` | The second and third build of each exam |
+| `E22-…-start-only/with-passage-answers.jsonl` | The same wiki asked with the old and the new ordering |
 | `wiki-1-…` to `wiki-6-….md` | Every version of the wiki, all pages in one file. Compare `milbrook.md` in versions 4 and 5 |
 
 The code is on the branch `feature/librarian-routing` here (test) and `feature/page-length` in the repository `llm-wiki` (app).
@@ -843,6 +871,7 @@ The code is on the branch `feature/librarian-routing` here (test) and `feature/p
 | To compare things, see them side by side | E15 | 35 |
 | A mistake in a summary is copied, not corrected | E19, E20 | 37 |
 | Building twice gives two different wikis, and much of the difference was one fault | E20, E21 | 38 |
+| A long text is passed over because its start does not show what it holds | E16, E22 | 39 |
 | **Save what was read, not only what was answered** | E11 | not written |
 | **Doubts in a summary can become the answer** | E11 | wait for N2 |
 

@@ -32,7 +32,7 @@ def test_preview_ignores_words_that_every_question_has() -> None:
     assert preview("What was the and of in it?", LONG) == LONG[:PREVIEW]
 
 
-def test_ordering_sees_the_fitting_passage_when_asked() -> None:
+def test_ordering_sees_the_fitting_passage_unless_switched_off() -> None:
     asked: list[str] = []
 
     class Ai:
@@ -44,13 +44,14 @@ def test_ordering_sees_the_fitting_passage_when_asked() -> None:
         def search(self, query: str) -> list[Hit]:
             return [Hit("heron", LONG), Hit("other", "Something else.")]
 
-    strong_search(Side(), "Who reported the missing life jacket?", Ai())
+    strong_search(Side(), "Who reported the missing life jacket?", Ai(), passages=False)
     assert "life jacket was missing" not in asked[-1]
-    strong_search(Side(), "Who reported the missing life jacket?", Ai(), passages=True)
+    strong_search(Side(), "Who reported the missing life jacket?", Ai())
     assert "life jacket was missing" in asked[-1]
 
 
 def test_a_bracket_too_many_at_the_end_is_ignored() -> None:
+    assert json_from('["sent twice"]]', list) == ["sent twice"]
     assert json_from('{"facts": {"a": 1}, "contradicting_findings": []}}', dict) == {
         "facts": {"a": 1},
         "contradicting_findings": [],

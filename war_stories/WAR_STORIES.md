@@ -42,6 +42,8 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 36. [Story 35 — To compare things, you have to see them side by side](#war-story-35)
 37. [Story 36 — A part that looks complete is easily taken for the whole](#war-story-36)
 38. [Story 37 — A mistake in a summary is copied, not corrected](#war-story-37)
+39. [Story 38 — Before you call it chance, compare the good run with the bad one](#war-story-38)
+40. [Story 39 — A good answer on page two is worthless if only page one is judged](#war-story-39)
 39. [About the project](#about-project)
 
 ---
@@ -90,6 +92,8 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 <tr><td style="background:#e3f2fd;color:#212121">35</td><td><a href="#war-story-35">To compare things, you have to see them side by side</a></td><td>One or two complete pages filled the whole space that the model could read. Showing the first paragraph of several pages made comparisons possible.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">36</td><td><a href="#war-story-36">A part that looks complete is easily taken for the whole</a></td><td>A perfect overview page changed nothing, until the search was told what it covers. Before that, a true answer about one model was passed off as true for the company.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">37</td><td><a href="#war-story-37">A mistake in a summary is copied, not corrected</a></td><td>An AI filled in who had paid a bill. The guess then appeared on seven pages and looked like a fact with many sources.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">38</td><td><a href="#war-story-38">Before you call it chance, compare the good run with the bad one</a></td><td>Three wikis from the same reports scored 100, 8 and 100 on one question. Much of the "chance" was one wrong guess that could be fixed.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">39</td><td><a href="#war-story-39">A good answer on page two is worthless if only page one is judged</a></td><td>The ranking step saw only the first 300 characters of each page, so the page with the right total was passed over.</td></tr>
 </tbody>
 </table>
 
@@ -2283,7 +2287,7 @@ if isinstance(verdicts, dict) and set(verdicts) == set(data["facts"]) and set(ve
 
 **id:** SB-32  
 **creation:** 270102-070500  
-**last_updated:** 270102-070500  
+**last_updated:** 270102-104433  
 **concepts:** RAG, Chunking, Retrieval  
 **technologies:** Python, OpenAI embeddings  
 **keywords:** chunk size, chunk context, contextual chunk header, text-embedding-3-small, context budget  
@@ -2340,7 +2344,7 @@ for i, piece in enumerate(chunk_text_windows(text))
 
 **id:** SB-33  
 **creation:** 270102-070500  
-**last_updated:** 270102-070500  
+**last_updated:** 270102-104433  
 **concepts:** RAG, LLM Wiki, Evaluation  
 **technologies:** Python, OpenAI models, LLM Wiki  
 **keywords:** RAG, top-k retrieval, context budget, aggregation query, entity page, held-out test set, bootstrap confidence interval  
@@ -2404,7 +2408,7 @@ In the first set the lead was 39 points, with a 95% range of 19 to 59 over ten q
 
 **id:** SB-34  
 **creation:** 270102-070500  
-**last_updated:** 270102-070500  
+**last_updated:** 270102-104433  
 **concepts:** LLM Wiki, Context Window, Retrieval  
 **technologies:** Python, LLM Wiki  
 **keywords:** context budget, context packing, lead paragraph, entity page, progressive disclosure, top-k retrieval  
@@ -2466,7 +2470,7 @@ It also had a price. One question fell from 100 to 28, because its page began wi
 
 **id:** SB-35  
 **creation:** 270102-070500  
-**last_updated:** 270102-070500  
+**last_updated:** 270102-104433  
 **concepts:** LLM Wiki, Retrieval, Reranking  
 **technologies:** Python, TypeScript, LLM Wiki  
 **keywords:** listwise LLM reranking, candidate preview, corpus overview page, document coverage, aggregation query, context budget  
@@ -2534,7 +2538,7 @@ The overview also takes space: three of the other questions lost 6 to 20 points.
 
 **id:** SB-36  
 **creation:** 270102-070500  
-**last_updated:** 270102-070500  
+**last_updated:** 270102-104433  
 **concepts:** LLM Wiki, Knowledge Compilation, Data Quality  
 **technologies:** TypeScript, LLM Wiki  
 **keywords:** pronoun resolution, hallucination, error propagation, derived data, provenance, ingest prompt  
@@ -2578,11 +2582,146 @@ The instruction that every writing step shares now forbids filling such gaps:
 
 **Checked** by building the wiki again from the same eight documents: pages that name the guests as payer fell **from seven to one**, and the sentence about the 95 euros was gone.
 
-It is not a complete cure. Several pages still said "refunded €120 of the €180 charge", which mixes up two payments, and the scores did not improve. **An instruction makes such errors rarer, but only a comparison with the original can find the rest.** That is also a reason to keep the original documents searchable beside the wiki.
+It was not a complete cure. Several pages still said "refunded €120 of the €180 charge", which mixes up two payments, and the scores did not improve. **An instruction makes such errors rarer. Only a comparison with the original can find the rest.**
+
+So a second step now compares the new pages with their document before anything is built on them. The model may only name a wrong sentence and its correction. The code replaces exactly that sentence, so a doubtful reply cannot damage the rest of the page:
+
+**llm-wiki** · `src/lib/source-check.ts`
+
+```typescript
+fixes = readFixes(await ask(PROMPT, `## Original\n\n${source}\n\n${listing}`))
+// only sentences that really stand on the page are replaced
+const fixed = fixes.reduce((text, { wrong, right }) => text.split(wrong).join(right), body)
+```
+
+**Checked** again with the same documents: no page named the guests as payer, and the question about the most expensive house scored 83, where the version with only the instruction had scored 17. The check also found the same kind of mistake in a wiki about quite different documents.
 
 <h3 id="war-story-37-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">37.6 Takeaway</h3>
 
 **Several pages that agree are not several sources.** Ask where each of them got the statement. If they all go back to one summary, it has been confirmed exactly once, or not at all.
+
+---
+
+<h2 id="war-story-38" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">38. Before you call it chance, compare the good run with the bad one</h2>
+
+**id:** SB-37  
+**creation:** 270102-104433  
+**last_updated:** 270102-104433  
+**concepts:** LLM Wiki, Evaluation, Reproducibility  
+**technologies:** Python, LLM Wiki  
+**keywords:** run-to-run variance, bootstrap confidence interval, non-deterministic LLM output, root cause analysis, repeated builds  
+**difficulty:** 6  
+**significance:** 9  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-38-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">38.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">When an AI system gives different results from run to run, averaging hides the difference. Reading one good run beside one bad run often shows that part of the "chance" is a fault that can be fixed.</strong>
+
+<h3 id="war-story-38-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">38.2 The Problem</h3>
+
+The same AI built a wiki three times from the same eight reports. Asked **"Which tradespeople did we pay the most?"**, the first wiki scored **100**, the second **8** and the third **100**. Nothing had changed between the builds.
+
+<h3 id="war-story-38-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">38.3 Context</h3>
+
+The [assistant](#about-project) answers broad questions from a wiki that an AI writes. Language models do not produce the same text twice, so some variation was expected. Until then every test had used **a single build**, and the confidence range covered only the choice of questions.
+
+It is like judging a recipe by one cake. If the next one fails, the easy answer is "baking is unpredictable". The useful question is what was different in the bowl.
+
+<h3 id="war-story-38-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">38.4 Root Cause</h3>
+
+The reports say that one roofing company charged 220 euros in May and 180 euros in June. The good build added them up to 400. The bad build wrote: **"one €220 Roofline charge, one €180 guest charge"**. The model had guessed who the 180 euros belonged to, the company's total shrank to 220, and **a different company came first**.
+
+Counting the pages with this guess made the pattern visible:
+
+<table><tr><th style="background:#1565c0;color:#ffffff">Build</th><th style="background:#1565c0;color:#ffffff">Pages that say guests paid or were charged</th><th style="background:#1565c0;color:#ffffff">Most expensive house</th><th style="background:#1565c0;color:#ffffff">Best-paid company</th></tr><tr><td style="background:#e3f2fd;color:#212121">1</td><td style="background:#ffebee;color:#212121">8</td><td style="background:#ffebee;color:#212121">0</td><td style="background:#e8f5e9;color:#212121">100</td></tr><tr><td style="background:#e3f2fd;color:#212121">2</td><td style="background:#fff3e0;color:#212121">4</td><td style="background:#ffebee;color:#212121">17</td><td style="background:#ffebee;color:#212121">8</td></tr><tr><td style="background:#e3f2fd;color:#212121">3</td><td style="background:#e8f5e9;color:#212121">0</td><td style="background:#e8f5e9;color:#212121">67</td><td style="background:#e8f5e9;color:#212121">100</td></tr></table>
+
+The first build had the guess too and still got the company right, so the fault did not explain everything. But it explained the wrong answers: **all three gave the company 220 euros** instead of 400.
+
+<h3 id="war-story-38-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">38.5 Resolution</h3>
+
+Two things changed. First, the confidence range now draws **builds as well as questions** at random, so that it contains both kinds of chance:
+
+**second-brain** · test script for repeated builds, shortened
+
+```python
+for _ in range(5000):
+    builds = [random.choice(all_builds) for _ in all_builds]  # the second kind of chance
+    chosen = [random.choice(questions) for _ in questions]
+    leads.append(mean(mean(b[q] for b in builds) - rag[q] for q in chosen))
+```
+
+Second, the fault itself was treated as a fault: new pages are now compared with their original before they are written (see [story 37](#war-story-37)).
+
+**Checked** with nine builds, three for each of three document sets: the averages moved by only 5 to 9 points, and 3 of 24 questions moved by 50 or more. After the fix, a new wiki from the same reports had no such guess on any page, and the two questions scored 83 and 100.
+
+<h3 id="war-story-38-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">38.6 Takeaway</h3>
+
+**Repeat a run to learn how large the variation is, then read two runs to learn what it is made of.** An average of many runs makes the number steadier. It does not make the system better.
+
+---
+
+<h2 id="war-story-39" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">39. A good answer on page two is worthless if only page one is judged</h2>
+
+**id:** SB-38  
+**creation:** 270102-104433  
+**last_updated:** 270102-104433  
+**concepts:** Retrieval, Reranking, LLM Wiki  
+**technologies:** Python, OpenAI API  
+**keywords:** listwise reranking, truncated preview, passage retrieval, context budget, recall  
+**difficulty:** 5  
+**significance:** 9  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-39-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">39.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">When an AI ranks long texts by their opening lines, it cannot see what stands further down. Show it the passage that fits the question, and it can often pick a text that it would otherwise pass over.</strong>
+
+<h3 id="war-story-39-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">39.2 The Problem</h3>
+
+**"What did the generator cost us altogether?"** The right total, 1,800 euros, stood in the AI-written wiki, on the page about the stage that the generator had supplied. The assistant answered **1,540 euros** twice, which left out the fuel, and **1,200 euros** once, which was only the rent. It never read the page with the right total.
+
+<h3 id="war-story-39-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">39.3 Context</h3>
+
+The [assistant](#about-project) searches in two steps. A fast search collects about 20 candidates, and then an AI model puts them in order. Only the first few fit into the **context budget**, the amount of text the answering model may read.
+
+To keep the second step cheap, the model saw only **the first 300 characters** of each candidate. That is like choosing a book by its first paragraph: fine for what the book is about, useless for what stands in chapter seven.
+
+<h3 id="war-story-39-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">39.4 Root Cause</h3>
+
+The opening lines of the page about the stage mention that a generator stopped. **The money comes only after that, just beyond the 300 characters.** Invoices and the page about the generator look like better matches from their first lines, so they were ranked higher, but they lacked the fuel.
+
+So **the ranking step passed over the answer**, because its preview did not contain it. Details suffer most: a life jacket or a hedge is rarely in the opening lines of a page about a house.
+
+<h3 id="war-story-39-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">39.5 Resolution</h3>
+
+The preview now has two parts: the start, which says what the text is about, and the passage further down that shares most words with the question:
+
+**second-brain** · `evals/wiki_vs_search/search.py`
+
+```python
+def preview(question: str, text: str) -> str:
+    start, rest = text[:PREVIEW], text[PREVIEW:]
+    wanted = _words(question) - _words(start)   # what the start does not answer yet
+    pieces = [p.strip() for p in re.split(r"(?<=[.!?|])\s+|\n+", rest) if p.strip()]
+    windows = [" ".join(pieces[i : i + 2])[:PASSAGE] for i in range(len(pieces))]
+    best = max(windows, key=lambda w: len(wanted & _words(w)), default="")
+    return f"{start} [...] {best}" if wanted & _words(best) else start
+```
+
+No extra AI call is needed, because counting shared words is enough to choose the passage.
+
+**Checked** by asking the same three wikis with both previews:
+
+<table><tr><th style="background:#1565c0;color:#ffffff"></th><th style="background:#1565c0;color:#ffffff">Start only</th><th style="background:#1565c0;color:#ffffff">Start and passage</th></tr><tr><td style="background:#e3f2fd;color:#212121">Cost of the generator</td><td style="background:#ffebee;color:#212121">0</td><td style="background:#e8f5e9;color:#212121">100</td></tr><tr><td style="background:#e3f2fd;color:#212121">Average of 24 broad questions</td><td style="background:#fff3e0;color:#212121">83</td><td style="background:#e8f5e9;color:#212121"><strong>90</strong></td></tr><tr><td style="background:#e3f2fd;color:#212121">Details about the holiday houses, of 12</td><td style="background:#ffebee;color:#212121">6</td><td style="background:#e8f5e9;color:#212121"><strong>10</strong></td></tr></table>
+
+The average alone could still be partly chance, but the generator question failed in all three tries before and succeeded in all three after.
+
+<h3 id="war-story-39-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">39.6 Takeaway</h3>
+
+**When a search misses something you know is there, check every step that shortens the text.** A preview, a summary or a cut-off is a decision about what the next step can never find.
 
 ---
 
