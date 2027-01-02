@@ -334,11 +334,32 @@ This order replaces going straight to phase 5. Phases 5 to 9 stay below as the l
 - [x] **Step 2h.** Compare new pages with their original before they are written (wiki app `9908260`). No invented payers left in E22
 - [x] **Step 2i.** Order by the best matching passage, for both sides. Wiki +7 (0 to +16), RAG +6, details of the cottages 6 to 10 of 12 (E22)
 - [ ] **Step 2j.** A new exam with unseen documents for the improved software, frozen, three builds
-- [ ] **Step 2f.** A better hybrid. Two ways of sharing the budget were not better than the wiki alone at 550 tokens. Next idea: decide per question which leg gets the space, which is the router that was set aside. Needs a talk with the user
+- [ ] **Step 2f.** The question decides how the hybrid shares its space. Design and reasons: "How the hybrid chooses" below
+  - [ ] 2f-1. Test the score alone: is it stable, and does it point to the side that answered better? (E23, a few cents)
+  - [ ] 2f-2. Build it for whole questions, test-first, and compare it with the fixed half-and-half hybrid and with each side alone
+  - [ ] 2f-3. Write questions with several parts, and see whether the simple version fails on them
+  - [ ] 2f-4. Only if it does: split the question, score each part, answer dependent parts in order
 - [ ] **Step 3.** 8 long documents of different kinds, about 10% visible. Needs splitting of long files in the wiki, and the user's OK
 - [ ] **Step 4.** Hundreds of documents, then the final proof on unseen ones (phases 5 to 9), only if the small steps support it
 
 After each step: result into the notebook, then decide with the user.
+
+### How the hybrid chooses (agreed with the user on 2 January 2027)
+
+**The idea, from the user:** an AI gives every question a number from 1 (pure detail) to 10 (pure big picture). Low numbers go to RAG, high numbers to the wiki, and the middle uses both. A question with several parts is split, each part gets its own number, and the whole question gets one too, so that the connection between the parts is not lost.
+
+| Decision | Reason | Who |
+|---|---|---|
+| **The question decides, not a fixed half** | With half the space each, one store no longer fitted into the summaries, and "which store cost the most?" was answered wrongly in 2 of 3 tries (E22, e4). Details need the reports that RAG finds: the hybrid had 35 of 35, the wiki 32 of 35 | user and agent |
+| **A scale, not two classes** | Many questions are a bit of both. Two classes would force a wrong choice in the middle | user |
+| **The number sets the share of the space; no fixed ranges** | It was hard to say where the middle begins and ends. With a sliding share, 5 and 6 are treated almost alike, so an error of one point does little harm | agent, for the user's doubt about the limits |
+| **Each side always keeps a little** | If the number is wrong, the better side is still there. How little is to be tested | agent |
+| **Start with the whole question only** | The user found the full design more complicated than wanted. Almost no test question so far has several parts, so splitting could not be measured yet | user and agent |
+| **Score the whole question, even when it is split later** | Parts asked together explain each other. Scored alone, they lose that | user |
+| **Dependent parts are answered in order, and the last step sees the full question** | "Which store cost us the most, and what broke in its last repair?" The second part cannot be searched before the store is known. A number for the whole question alone does not solve this | agent |
+| **Test the number before building on it** | An AI may say 4 once and 7 the next time. That costs cents to find out and would spoil everything built on it | agent |
+
+**Not decided:** what happens with a question that needs neither side, and whether the number may look at the first search results.
 
 ### Phase 1. The smallest complete test
 

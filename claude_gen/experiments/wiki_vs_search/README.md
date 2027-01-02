@@ -815,6 +815,14 @@ The wiki is 38 points ahead of RAG here (95% +24 to +52, questions only). Two an
 
 **Still weak:** g8 (how often were no tradespeople needed?) 33, because nobody counted it in advance. d3 and d4 each failed once, when the overview was put first.
 
+### E23: can an AI say how "big" a question is? (written before the test)
+
+**Why:** the hybrid should share its space by question, with a number from 1 (pure detail) to 10 (pure big picture). The reasons are in the plan, "How the hybrid chooses". The number is only useful if it is stable and points to the right side.
+
+**The test:** the 36 questions of the three sets, each scored five times, without seeing any document. Measured: how far the five numbers of one question lie apart, whether big-picture questions and details are separated, and whether the number agrees with the side that answered better in E22.
+
+**Prediction:** most questions stay within 2 points. Big picture averages above 7, details below 3. **Difficult will be questions that sound like a detail and need several reports**, such as "What did the generator cost us altogether?". If such questions get a low number, the number alone would send them to the wrong side.
+
 ### Where things stand after E12 to E21
 
 | Exam, software frozen, three builds | Documents | RAG | Wiki | Difference (95%, questions and builds) |
