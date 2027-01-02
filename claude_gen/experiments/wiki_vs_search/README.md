@@ -860,6 +860,20 @@ In the middle, two tails reads twice as much as the others. So RAG alone and the
 
 **Question mark, asked for by the user:** few questions fall into the middle, perhaps six. Whatever comes out there is a hint and not a result.
 
+### E26: was our RAG handicapped? (written before the test)
+
+**How it came up:** the user asked why RAG fails on one detail, "Why did the generator stop on Saturday?" (f7), and insisted on the root cause. RAG had been wrong in 8 of 9 tries.
+
+**What happens:** the search by meaning and words puts the electrician's report **first**. The AI ranking then moves it down: in 5 of 6 repeats another document came first, once the newspaper article, which does not mention the generator. Only about two reports fit into 550 tokens, so the right one is often cut off.
+
+**Why:** the ranking step sees a preview. It ends with "On Saturday at 13:10 the generator stopped." The next sentence, "Cause: the air filter was blocked with dust", is not shown. Before E22 the preview was only the start of the report, which does not mention the generator at all.
+
+**This is a fault of our RAG, not of RAG in general.** A usual RAG ranks whole chunks. So all results so far may show RAG worse than it is.
+
+**The test:** RAG alone on all 36 questions, 3 tries, with the same searches and three ways of ranking: preview as now, whole chunks, and no AI ranking.
+
+**Prediction:** whole chunks bring all details to 36 of 36. On big-picture questions RAG gains little, under 5 points, because there the problem is that too few reports fit, and not their order. **If RAG gains 15 points or more there, the lead of the wiki in E16 to E22 was partly our own doing.**
+
 ### Where things stand after E12 to E21
 
 | Exam, software frozen, three builds | Documents | RAG | Wiki | Difference (95%, questions and builds) |

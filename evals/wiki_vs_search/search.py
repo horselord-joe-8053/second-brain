@@ -121,11 +121,12 @@ WHOLE = (
 )
 
 
-def strong_search(side: Searcher, question: str, ai: Ai, *, combined: bool = False, passages: bool = True) -> list[Hit]:
+def strong_search(side: Searcher, question: str, ai: Ai, *, combined: bool = False, passages: bool = True, whole_texts: bool = False) -> list[Hit]:
     """Split the question, look, search again for what is missing, then reorder.
 
     With ``combined``, the ordering step also learns how many documents each text was made from.
-    With ``passages``, it also sees the passage of each text that fits the question.
+    With ``passages``, it also sees the passage of each text that fits the question,
+    and with ``whole_texts`` all of it, as is usual for the chunks of RAG.
     """
     lists = [side.search(question)]
     for q in _queries(
@@ -158,9 +159,14 @@ def strong_search(side: Searcher, question: str, ai: Ai, *, combined: bool = Fal
             return ""
         return f"(covers ALL {many[key]} documents) " if key in whole else f"(combines {many[key]} documents) "
 
+    def shown(query: str, text: str) -> str:
+        if whole_texts:
+            return text
+        return preview(query, text) if passages else text[:PREVIEW]
+
     def order(query: str, pool: list[dict]) -> str:
         listing = "\n".join(
-            f"{i}: " + note(r["id"]) + (preview(query, r["text"]) if passages else r["text"][:PREVIEW])
+            f"{i}: " + note(r["id"]) + shown(query, r["text"])
             for i, r in enumerate(pool)
         )
         reply = ai.ask(

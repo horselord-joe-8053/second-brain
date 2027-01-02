@@ -62,3 +62,19 @@ def test_a_bracket_too_many_at_the_end_is_ignored() -> None:
 def test_a_reply_that_is_cut_off_or_says_more_is_still_an_error(reply: str) -> None:
     with pytest.raises(ValueError):
         json_from(reply, dict)
+
+
+def test_ordering_can_see_whole_texts() -> None:
+    asked: list[str] = []
+
+    class Ai:
+        def ask(self, role: str, prompt: str) -> str:
+            asked.append(prompt if role == "order" else "")
+            return "[0]" if role == "order" else "[]"
+
+    class Side:
+        def search(self, query: str) -> list[Hit]:
+            return [Hit("heron", LONG)]
+
+    strong_search(Side(), "Who reported the missing life jacket?", Ai(), whole_texts=True)
+    assert LONG in asked[-1]
