@@ -1,0 +1,432 @@
+{"set": "festival", "rule": "count", "n": 1, "question": "f1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 1, "question": "q04", "score": 100.0, "found": ["belief", "belief_count"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 1, "question": "g1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 0, "question": "f1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 0, "question": "g1", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "festival", "rule": "both", "n": 1, "question": "f1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 1, "question": "g1", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "count", "n": 0, "question": "q04", "score": 100.0, "found": ["belief", "belief_count"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 0, "question": "q04", "score": 100.0, "found": ["belief", "belief_count"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 0, "question": "g1", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "cottages", "rule": "both", "n": 1, "question": "g2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 1, "question": "q04", "score": 100.0, "found": ["belief", "belief_count"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 0, "question": "g2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 1, "question": "g1", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "cottages", "rule": "count", "n": 1, "question": "g2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 0, "question": "g1", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 0, "question": "f1", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 0, "question": "q04", "score": 100.0, "found": ["belief", "belief_count"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 1, "question": "f1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 0, "question": "f2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 0, "question": "g2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 1, "question": "f2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 1, "question": "g2", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 0, "question": "f1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 1, "question": "q04", "score": 100.0, "found": ["belief", "belief_count"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 1, "question": "f2", "score": 50.0, "found": ["f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 0, "question": "q06", "score": 100.0, "found": ["breach", "breach_count", "rule"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 0, "question": "g2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 1, "question": "g3", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 0, "question": "g3", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 1, "question": "g3", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 1, "question": "q06", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "festival", "rule": "both", "n": 0, "question": "f2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 0, "question": "f3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 0, "question": "q06", "score": 66.66666666666667, "found": ["breach", "rule"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 1, "question": "f2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 1, "question": "f3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "festival", "rule": "apply", "n": 0, "question": "f2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 0, "question": "g3", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 1, "question": "f3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "both", "n": 0, "question": "g3", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 1, "question": "q06", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 0, "question": "q06", "score": 100.0, "found": ["breach", "breach_count", "rule"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 0, "question": "g4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 0, "question": "f3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 1, "question": "q07", "score": 66.66666666666667, "found": ["supplier", "weeks"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 0, "question": "q07", "score": 66.66666666666667, "found": ["supplier", "weeks"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 0, "question": "f3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "both", "n": 1, "question": "g4", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 1, "question": "g3", "score": 33.333333333333336, "found": ["f0"], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 0, "question": "q07", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "cottages", "rule": "count", "n": 1, "question": "g4", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 0, "question": "f4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 1, "question": "q06", "score": 66.66666666666667, "found": ["breach", "rule"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 1, "question": "f4", "score": 50.0, "found": ["f1"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 0, "question": "g4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 1, "question": "f3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "festival", "rule": "both", "n": 1, "question": "f4", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 1, "question": "q10", "score": 100.0, "found": ["each", "model", "sum"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 0, "question": "g5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 0, "question": "g4", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 1, "question": "q07", "score": 0.0, "found": [], "contradictions": 3}
+{"set": "festival", "rule": "both", "n": 0, "question": "f4", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 1, "question": "g5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 1, "question": "f5", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "both", "n": 1, "question": "g5", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 0, "question": "g5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 0, "question": "f4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 0, "question": "q07", "score": 0.0, "found": [], "contradictions": 3}
+{"set": "festival", "rule": "count", "n": 0, "question": "f5", "score": 66.66666666666667, "found": ["f0", "f1"], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 0, "question": "q10", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "festival", "rule": "apply", "n": 1, "question": "f4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 1, "question": "g4", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 0, "question": "g5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 1, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 1, "question": "f5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 1, "question": "g6", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 0, "question": "g6", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 1, "question": "q07", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "count", "n": 0, "question": "g6", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 1, "question": "g6", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 0, "question": "f5", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "festival", "rule": "both", "n": 0, "question": "f5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 0, "question": "q10", "score": 100.0, "found": ["each", "model", "sum"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 1, "question": "g5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 1, "question": "q10", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "fridge-exam", "rule": "count", "n": 0, "question": "q10", "score": 25.0, "found": ["model"], "contradictions": 1}
+{"set": "festival", "rule": "both", "n": 1, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 1, "question": "q14", "score": 66.66666666666667, "found": ["sum", "symptom"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 0, "question": "g6", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 1, "question": "g7", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "apply", "n": 0, "question": "g7", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "festival", "rule": "count", "n": 0, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 1, "question": "g7", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 0, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 1, "question": "q10", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 0, "question": "q14", "score": 66.66666666666667, "found": ["symptom", "symptom_count"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 0, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 1, "question": "f5", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 1, "question": "g6", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 0, "question": "q14", "score": 33.333333333333336, "found": ["sum"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 0, "question": "g7", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "count", "n": 0, "question": "g7", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "apply", "n": 0, "question": "g8", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 1, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 1, "question": "g8", "score": 50.0, "found": ["f0"], "contradictions": 1}
+{"set": "cottages", "rule": "both", "n": 1, "question": "g8", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "apply", "n": 0, "question": "q19", "score": 100.0, "found": ["job2655", "job5868", "job6665"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 0, "question": "q19", "score": 100.0, "found": ["job2655", "job5868", "job6665"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 1, "question": "g7", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "count", "n": 0, "question": "q14", "score": 33.333333333333336, "found": ["symptom"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 0, "question": "g8", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 0, "question": "g8", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 1, "question": "q19", "score": 100.0, "found": ["job2655", "job5868", "job6665"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 2, "question": "f1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 0, "question": "e1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 1, "question": "q14", "score": 66.66666666666667, "found": ["sum", "symptom"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 1, "question": "q14", "score": 25.0, "found": ["symptom"], "contradictions": 1}
+{"set": "fridge-exam", "rule": "apply", "n": 0, "question": "e1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 2, "question": "f2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 0, "question": "q19", "score": 100.0, "found": ["job2655", "job5868", "job6665"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 2, "question": "f1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 1, "question": "e1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 1, "question": "q19", "score": 100.0, "found": ["job2655", "job5868", "job6665"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 1, "question": "g8", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "fridge-exam", "rule": "both", "n": 0, "question": "e2", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 1, "question": "q19", "score": 100.0, "found": ["job2655", "job5868", "job6665"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 2, "question": "f3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 1, "question": "e2", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 2, "question": "f1", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 0, "question": "e2", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 2, "question": "f2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 2, "question": "g1", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 2, "question": "g1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 2, "question": "q04", "score": 100.0, "found": ["belief", "belief_count"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 2, "question": "f4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 2, "question": "f3", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 2, "question": "g2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 2, "question": "q04", "score": 100.0, "found": ["belief", "belief_count"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 0, "question": "e3", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 2, "question": "g2", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 0, "question": "e1", "score": 33.333333333333336, "found": ["f0"], "contradictions": 1}
+{"set": "cottages", "rule": "both", "n": 2, "question": "g1", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "festival", "rule": "count", "n": 3, "question": "f1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 1, "question": "e1", "score": 0.0, "found": [], "contradictions": 3}
+{"set": "festival", "rule": "both", "n": 2, "question": "f2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 2, "question": "q04", "score": 100.0, "found": ["belief", "belief_count"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 1, "question": "e1", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 1, "question": "e3", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 0, "question": "e3", "score": 66.66666666666667, "found": ["f0", "f1"], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 2, "question": "q06", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "both", "n": 2, "question": "g2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 3, "question": "f1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 2, "question": "f5", "score": 66.66666666666667, "found": ["f0", "f1"], "contradictions": 1}
+{"set": "fridge-exam", "rule": "count", "n": 0, "question": "e2", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 2, "question": "f4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 1, "question": "e2", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 2, "question": "f3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 0, "question": "e4", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "count", "n": 1, "question": "e2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 1, "question": "e4", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "apply", "n": 2, "question": "g3", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 2, "question": "g3", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 2, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 2, "question": "g3", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 0, "question": "e4", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "apply", "n": 2, "question": "q06", "score": 66.66666666666667, "found": ["breach", "rule"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 3, "question": "f1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 2, "question": "q06", "score": 66.66666666666667, "found": ["breach", "rule"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 3, "question": "f2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 1, "question": "e3", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 2, "question": "q07", "score": 50.0, "found": ["supplier", "weeks"], "contradictions": 1}
+{"set": "festival", "rule": "both", "n": 2, "question": "f4", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 3, "question": "f2", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "count", "n": 2, "question": "g4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 1, "question": "e3", "score": 0.0, "found": [], "contradictions": 3}
+{"set": "cottages", "rule": "apply", "n": 2, "question": "g4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 2, "question": "g4", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 3, "question": "f3", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 2, "question": "f5", "score": 33.333333333333336, "found": ["f1"], "contradictions": 1}
+{"set": "fridge-exam", "rule": "apply", "n": 2, "question": "q07", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 2, "question": "q07", "score": 66.66666666666667, "found": ["supplier", "weeks"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 1, "question": "e4", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "festival", "rule": "both", "n": 3, "question": "f2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 2, "question": "f5", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "count", "n": 2, "question": "g5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 0, "question": "e3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 2, "question": "q10", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "festival", "rule": "count", "n": 3, "question": "f3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "apply", "n": 2, "question": "g5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 2, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 3, "question": "f4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 1, "question": "e4", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "count", "n": 2, "question": "g6", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 2, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 3, "question": "f3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "apply", "n": 2, "question": "q10", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "fridge-exam", "rule": "count", "n": 2, "question": "q10", "score": 33.333333333333336, "found": ["model"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 2, "question": "g5", "score": 66.66666666666667, "found": ["f0", "f1"], "contradictions": 1}
+{"set": "cottages", "rule": "apply", "n": 2, "question": "g6", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 0, "question": "e4", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "festival", "rule": "count", "n": 3, "question": "f4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 3, "question": "g1", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 2, "question": "q14", "score": 100.0, "found": ["sum", "symptom", "symptom_count"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 3, "question": "f5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 2, "question": "g7", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "both", "n": 2, "question": "g6", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 3, "question": "g2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 3, "question": "g1", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "apply", "n": 2, "question": "g7", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "count", "n": 3, "question": "q04", "score": 100.0, "found": ["belief", "belief_count"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 3, "question": "g1", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "festival", "rule": "apply", "n": 3, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 3, "question": "f4", "score": 50.0, "found": ["f1"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 3, "question": "f5", "score": 33.333333333333336, "found": ["f0"], "contradictions": 1}
+{"set": "cottages", "rule": "count", "n": 3, "question": "g2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 2, "question": "q14", "score": 33.333333333333336, "found": ["sum"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 3, "question": "g2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 2, "question": "q19", "score": 100.0, "found": ["job2655", "job5868", "job6665"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 2, "question": "g8", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 2, "question": "q14", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "apply", "n": 3, "question": "g3", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 2, "question": "g7", "score": 33.333333333333336, "found": ["f0"], "contradictions": 1}
+{"set": "cottages", "rule": "apply", "n": 2, "question": "g8", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "festival", "rule": "both", "n": 3, "question": "f5", "score": 0.0, "found": [], "contradictions": 3}
+{"set": "festival", "rule": "count", "n": 3, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 3, "question": "q04", "score": 100.0, "found": ["belief", "belief_count"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 4, "question": "f1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 2, "question": "e1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 3, "question": "q06", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 3, "question": "g4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 3, "question": "g3", "score": 33.333333333333336, "found": ["f0"], "contradictions": 1}
+{"set": "cottages", "rule": "both", "n": 2, "question": "g8", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "festival", "rule": "both", "n": 3, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 2, "question": "q19", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 3, "question": "q04", "score": 66.66666666666667, "found": ["belief", "belief_count"], "contradictions": 1}
+{"set": "cottages", "rule": "count", "n": 3, "question": "g3", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 2, "question": "e2", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 4, "question": "f1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 3, "question": "g5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 4, "question": "f1", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 3, "question": "q07", "score": 66.66666666666667, "found": ["supplier", "weeks"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 3, "question": "q06", "score": 33.333333333333336, "found": ["breach_count"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 2, "question": "e1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 4, "question": "f2", "score": 66.66666666666667, "found": ["f0", "f1"], "contradictions": 1}
+{"set": "cottages", "rule": "count", "n": 4, "question": "g1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 3, "question": "g4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 3, "question": "g6", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 3, "question": "g4", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 2, "question": "q19", "score": 100.0, "found": ["job2655", "job5868", "job6665"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 4, "question": "f2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 4, "question": "f2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 2, "question": "e2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 3, "question": "q06", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "count", "n": 4, "question": "g2", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 3, "question": "g5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 2, "question": "e3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "festival", "rule": "count", "n": 4, "question": "f3", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "fridge-exam", "rule": "count", "n": 4, "question": "q04", "score": 100.0, "found": ["belief", "belief_count"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 4, "question": "g1", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 3, "question": "g7", "score": 33.333333333333336, "found": ["f0"], "contradictions": 1}
+{"set": "cottages", "rule": "count", "n": 3, "question": "g5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 3, "question": "q07", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "fridge-exam", "rule": "count", "n": 3, "question": "q10", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "apply", "n": 2, "question": "e1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 4, "question": "f3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "both", "n": 4, "question": "g1", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "fridge-exam", "rule": "both", "n": 2, "question": "e4", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 3, "question": "q07", "score": 100.0, "found": ["cases", "supplier", "weeks"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 4, "question": "f3", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 4, "question": "g3", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 3, "question": "g6", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 4, "question": "g2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 2, "question": "e2", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 3, "question": "g6", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 4, "question": "g2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 2, "question": "e3", "score": 0.0, "found": [], "contradictions": 3}
+{"set": "festival", "rule": "count", "n": 4, "question": "f4", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 3, "question": "g8", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 4, "question": "q06", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 4, "question": "q04", "score": 100.0, "found": ["belief", "belief_count"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 4, "question": "f4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 4, "question": "q04", "score": 50.0, "found": ["belief"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 3, "question": "g7", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "count", "n": 4, "question": "g4", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 4, "question": "f4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 2, "question": "e4", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "count", "n": 4, "question": "q07", "score": 66.66666666666667, "found": ["supplier", "weeks"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 4, "question": "g3", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 4, "question": "f5", "score": 25.0, "found": ["f1"], "contradictions": 2}
+{"set": "festival", "rule": "count", "n": 4, "question": "f5", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 2, "question": "e3", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "cottages", "rule": "count", "n": 4, "question": "g5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 3, "question": "q14", "score": 25.0, "found": ["symptom"], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 3, "question": "q10", "score": 25.0, "found": ["sum"], "contradictions": 1}
+{"set": "cottages", "rule": "count", "n": 3, "question": "g7", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "fridge-exam", "rule": "apply", "n": 3, "question": "q10", "score": 50.0, "found": ["each", "sum"], "contradictions": 1}
+{"set": "cottages", "rule": "both", "n": 4, "question": "g3", "score": 33.333333333333336, "found": ["f0"], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 4, "question": "q06", "score": 100.0, "found": ["breach", "breach_count", "rule"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 4, "question": "f5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 4, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 4, "question": "q06", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 4, "question": "g4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 3, "question": "g8", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "count", "n": 3, "question": "g8", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 4, "question": "g6", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 3, "question": "q19", "score": 100.0, "found": ["job2655", "job5868", "job6665"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 4, "question": "q10", "score": 25.0, "found": ["model"], "contradictions": 1}
+{"set": "fridge-exam", "rule": "apply", "n": 2, "question": "e4", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 4, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 5, "question": "f1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 4, "question": "g5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 3, "question": "q14", "score": 33.333333333333336, "found": ["sum"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 4, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 4, "question": "g7", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 4, "question": "g4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 3, "question": "e1", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 4, "question": "q07", "score": 66.66666666666667, "found": ["supplier", "weeks"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 5, "question": "f2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 5, "question": "f1", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 4, "question": "g6", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 3, "question": "q14", "score": 50.0, "found": ["sum", "symptom"], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 4, "question": "q07", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "cottages", "rule": "count", "n": 4, "question": "g8", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 5, "question": "f1", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 4, "question": "g5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 3, "question": "q19", "score": 100.0, "found": ["job2655", "job5868", "job6665"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 4, "question": "q10", "score": 100.0, "found": ["each", "model", "sum"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 5, "question": "f2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 4, "question": "g7", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "count", "n": 3, "question": "e2", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 5, "question": "f2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 5, "question": "g1", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "count", "n": 4, "question": "q14", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 4, "question": "g6", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 5, "question": "f3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "apply", "n": 5, "question": "g1", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 3, "question": "e1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 4, "question": "q10", "score": 66.66666666666667, "found": ["model", "sum"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 5, "question": "g2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 3, "question": "q19", "score": 100.0, "found": ["job2655", "job5868", "job6665"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 5, "question": "f3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "apply", "n": 4, "question": "q14", "score": 100.0, "found": ["sum", "symptom", "symptom_count"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 5, "question": "q04", "score": 100.0, "found": ["belief", "belief_count"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 5, "question": "g2", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 3, "question": "e3", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 4, "question": "q19", "score": 66.66666666666667, "found": ["job5868", "job6665"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 5, "question": "f3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 3, "question": "e2", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 4, "question": "g8", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 5, "question": "g1", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "fridge-exam", "rule": "both", "n": 5, "question": "q04", "score": 100.0, "found": ["belief", "belief_count"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 4, "question": "g7", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "festival", "rule": "count", "n": 5, "question": "f4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 5, "question": "q04", "score": 100.0, "found": ["belief", "belief_count"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 5, "question": "g2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 5, "question": "g3", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 5, "question": "f4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 4, "question": "q19", "score": 100.0, "found": ["job2655", "job5868", "job6665"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 3, "question": "e4", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "count", "n": 4, "question": "e1", "score": 66.66666666666667, "found": ["f0", "f1"], "contradictions": 1}
+{"set": "festival", "rule": "apply", "n": 5, "question": "f4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 4, "question": "g8", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 3, "question": "e3", "score": 33.333333333333336, "found": ["f1"], "contradictions": 1}
+{"set": "cottages", "rule": "apply", "n": 5, "question": "g3", "score": 33.333333333333336, "found": ["f0"], "contradictions": 1}
+{"set": "fridge-exam", "rule": "count", "n": 5, "question": "q06", "score": 100.0, "found": ["breach", "breach_count", "rule"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 3, "question": "e1", "score": 50.0, "found": ["f0", "f1"], "contradictions": 2}
+{"set": "fridge-exam", "rule": "count", "n": 4, "question": "e2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 4, "question": "e1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 5, "question": "f5", "score": 33.333333333333336, "found": ["f0"], "contradictions": 1}
+{"set": "festival", "rule": "both", "n": 5, "question": "f5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 5, "question": "q06", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 4, "question": "q14", "score": 50.0, "found": ["sum", "symptom"], "contradictions": 1}
+{"set": "cottages", "rule": "count", "n": 5, "question": "g4", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 5, "question": "q06", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "fridge-exam", "rule": "apply", "n": 3, "question": "e2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 3, "question": "e4", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "apply", "n": 4, "question": "e2", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 5, "question": "g3", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "count", "n": 5, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "festival", "rule": "both", "n": 5, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 5, "question": "g4", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 5, "question": "q07", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "festival", "rule": "apply", "n": 5, "question": "f5", "score": 33.333333333333336, "found": ["f1"], "contradictions": 1}
+{"set": "fridge-exam", "rule": "count", "n": 5, "question": "q07", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "cottages", "rule": "count", "n": 5, "question": "g5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 5, "question": "g5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 5, "question": "q07", "score": 66.66666666666667, "found": ["supplier", "weeks"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 4, "question": "e3", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "festival", "rule": "apply", "n": 5, "question": "f6", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 5, "question": "g4", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 5, "question": "q10", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 4, "question": "q19", "score": 100.0, "found": ["job2655", "job5868", "job6665"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 4, "question": "e3", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 5, "question": "g6", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 5, "question": "q10", "score": 0.0, "found": [], "contradictions": 2}
+{"set": "cottages", "rule": "count", "n": 5, "question": "g6", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 5, "question": "g5", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 4, "question": "e4", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "apply", "n": 3, "question": "e3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 5, "question": "q10", "score": 20.0, "found": ["model"], "contradictions": 2}
+{"set": "cottages", "rule": "both", "n": 5, "question": "g6", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 4, "question": "e4", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "cottages", "rule": "apply", "n": 5, "question": "g7", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 5, "question": "q14", "score": 100.0, "found": ["sum", "symptom", "symptom_count"], "contradictions": 0}
+{"set": "cottages", "rule": "count", "n": 5, "question": "g7", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 4, "question": "e1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 3, "question": "e4", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "apply", "n": 5, "question": "q14", "score": 33.333333333333336, "found": ["sum"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 5, "question": "q19", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 5, "question": "g7", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "cottages", "rule": "apply", "n": 5, "question": "g8", "score": 100.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 4, "question": "e2", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 5, "question": "q14", "score": 50.0, "found": ["symptom", "symptom_count"], "contradictions": 1}
+{"set": "cottages", "rule": "count", "n": 5, "question": "g8", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 5, "question": "e1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 5, "question": "q19", "score": 100.0, "found": ["job2655", "job5868", "job6665"], "contradictions": 0}
+{"set": "cottages", "rule": "both", "n": 5, "question": "g8", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "count", "n": 5, "question": "e2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 5, "question": "q19", "score": 100.0, "found": ["job2655", "job5868", "job6665"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 4, "question": "e3", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 5, "question": "e1", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "both", "n": 4, "question": "e4", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "count", "n": 5, "question": "e3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "apply", "n": 5, "question": "e1", "score": 66.66666666666667, "found": ["f0", "f1"], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 5, "question": "e2", "score": 50.0, "found": ["f0"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 5, "question": "e2", "score": 100.0, "found": ["f0", "f1"], "contradictions": 0}
+{"set": "fridge-exam", "rule": "count", "n": 5, "question": "e4", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 5, "question": "e3", "score": 0.0, "found": [], "contradictions": 0}
+{"set": "fridge-exam", "rule": "apply", "n": 5, "question": "e3", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "both", "n": 5, "question": "e4", "score": 0.0, "found": [], "contradictions": 1}
+{"set": "fridge-exam", "rule": "apply", "n": 5, "question": "e4", "score": 0.0, "found": [], "contradictions": 1}

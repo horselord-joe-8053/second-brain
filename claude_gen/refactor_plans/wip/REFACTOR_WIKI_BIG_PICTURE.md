@@ -333,17 +333,17 @@ This order replaces going straight to phase 5. Phases 5 to 9 stay below as the l
 - [x] **Step 2g.** Three builds per exam (E21). The averages move by 5 to 9 points. Similar documents: wiki +30 over RAG (+13 to +48, questions and builds). Mixed documents: no lead
 - [x] **Step 2h.** Compare new pages with their original before they are written (wiki app `9908260`). No invented payers left in E22
 - [x] **Step 2i.** Order by the best matching passage, for both sides. Wiki +7 (0 to +16), RAG +6, details of the cottages 6 to 10 of 12 (E22)
-- [ ] **Step 2k.** One page per thing: pages for a short and a long name of one company are still both there and contradict each other
-- [ ] **Step 2l.** Apply rules: if one document gives a rule, rate or deadline and others give cases, the page says the result and shows the calculation
-- [ ] **Step 2m.** No overview for questions scored as details
-- [ ] **Step 2n.** RAG ranks whole chunks in every comparison (E26)
+- [x] **Step 2k.** Done (E27). One page per thing: pages for a short and a long name of one company are still both there and contradict each other
+- [x] **Step 2l.** Tried in E27 and taken out again: no clear gain. Apply rules: if one document gives a rule, rate or deadline and others give cases, the page says the result and shows the calculation
+- [x] **Step 2m.** Done (E27: details 31 to 36 of 36). No overview for questions scored as details
+- [x] **Step 2n.** Done. RAG ranks whole chunks in every comparison (E26)
 - [ ] **Step 2j.** A new exam with unseen documents for the improved software, frozen, three builds
 - [ ] **Step 2f.** The question decides how the hybrid shares its space. Design and reasons: "How the hybrid chooses" below
   - [x] 2f-1. Test the score alone: is it stable, and does it point to the side that answered better? (E23, a few cents)
   - [x] 2f-2. Built in two designs (`share.py`), compared in E24 and E25. Differences are within the noise; to be repeated with the corrected RAG
   - [ ] 2f-3. Write questions with several parts, and see whether the simple version fails on them
   - [ ] 2f-4. Only if it does: split the question, score each part, answer dependent parts in order
-- [ ] **Step 3.** 8 long documents of different kinds, about 10% visible. Needs splitting of long files in the wiki, and the user's OK
+- [ ] **Step 3.** The 7 long files of `brain/retail-md/raw` (4 manuals, 3 news articles, about 64,000 words) in a new vault under `runs/`. Chosen by the user on 2 January 2027: the short sets are too short, and their mixed documents do not resemble one specialized company. No new documents, no PDFs. First the repair guide alone, to measure the time
 - [ ] **Step 4.** Hundreds of documents, then the final proof on unseen ones (phases 5 to 9), only if the small steps support it
 
 After each step: result into the notebook, then decide with the user.

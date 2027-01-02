@@ -925,6 +925,36 @@ The prediction held: all details right, and about 5 points on the big picture. F
 
 **Prediction:** one page per company in the festival. f5 (money to hold back) from 62 to above 85, f1 above 80. Wiki details at least 34 of 36. Nothing else falls by more than the noise of about 5 points on average. **Risk:** the wiki applies a rule where it does not fit. Every calculation in the new pages will be read.
 
+#### E27, results
+
+One new build per set, three tries, RAG with whole chunks.
+
+| | RAG | Wiki | Two tails | Dial |
+|---|---|---|---|---|
+| Big picture: festival | 75 | 81 | 85 | 67 |
+| Big picture: cottages | 64 | 83 | 92 | 92 |
+| Big picture: fridges | 44 | 75 | 67 | 74 |
+| Details, main fact right | 36 of 36 | **36 of 36** | 36 of 36 | 36 of 36 |
+
+- **Repair 3 works:** the wiki's details rose from 31 to 36 of 36. The hedge, the life jacket, the museum visitors and job 7649 were right in every try.
+- **Repair 1 works** in the festival: one page for the sound company. The other two sets have no such pair of names.
+- **The prediction for the big picture failed.** The wiki averaged about 79, after 87 to 90 on the builds of E22. f5 fell from 62 to 36, and f1 from 69 to 50.
+- **Root cause of f1 and f5:** the summary of the minutes had lost the word "Sunday", so the third late arrival could not be counted. Five of the six festival builds checked had lost it. In ten older builds of all three sets, 59 of 68 weekdays and 85 of 90 dates were kept.
+
+**Was repair 2 to blame?** Same summaries, only the rule changed, six overviews per rule and set, answers from the overview alone:
+
+| Rule | Festival | Cottages | Fridges |
+|---|---|---|---|
+| As before ("count carefully") | 62 | 62 | 48 |
+| Repair 2 ("apply rules to cases") | 62 | 53 | 50 |
+| Both | 69 | 59 | 51 |
+
+No clear difference, and the prediction (repair 2 worse by 5 or more) is not confirmed. Two overviews written with the **same** rule differ far more, from 38 to 94 in the cottages. So the fall may be luck of the build; that is not proven. **Decision:** repair 2 is taken out, because only nearly certain changes were wanted. Instead, the existing rule "keep dates" now says "when each thing happened (date or day of the week)". No rule was added.
+
+### E28: does the festival keep its Sunday? (written before the test)
+
+One new festival build. **Prediction:** the summary of the minutes names Sunday, the page of the sound company has three late arrivals, and f1 rises above 80. f5 rises too, but less surely, because nobody asks for the sum any more.
+
 ### Where things stand after E12 to E21
 
 | Exam, software frozen, three builds | Documents | RAG | Wiki | Difference (95%, questions and builds) |
