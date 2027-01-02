@@ -44,6 +44,7 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 38. [Story 37 — A mistake in a summary is copied, not corrected](#war-story-37)
 39. [Story 38 — Before you call it chance, compare the good run with the bad one](#war-story-38)
 40. [Story 39 — A good answer on page two is worthless if only page one is judged](#war-story-39)
+41. [Story 40 — A long summary needs a search of its own](#war-story-40)
 39. [About the project](#about-project)
 
 ---
@@ -94,6 +95,7 @@ Lessons that travel across projects (RAG, eval, agent UX). Project-specific Sams
 <tr><td style="background:#e3f2fd;color:#212121">37</td><td><a href="#war-story-37">A mistake in a summary is copied, not corrected</a></td><td>An AI filled in who had paid a bill. The guess then appeared on seven pages and looked like a fact with many sources.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">38</td><td><a href="#war-story-38">Before you call it chance, compare the good run with the bad one</a></td><td>Three wikis from the same reports scored 100, 8 and 100 on one question. Much of the "chance" was one wrong guess that could be fixed.</td></tr>
 <tr><td style="background:#e3f2fd;color:#212121">39</td><td><a href="#war-story-39">A good answer on page two is worthless if only page one is judged</a></td><td>The ranking step saw only the first 300 characters of each page, so the page with the right total was passed over.</td></tr>
+<tr><td style="background:#e3f2fd;color:#212121">40</td><td><a href="#war-story-40">A long summary needs a search of its own</a></td><td>An AI-written wiki held nearly all the answers about three long manuals, but its pages had grown so long that the assistant ran out of room before reaching them.</td></tr>
 </tbody>
 </table>
 
@@ -2722,6 +2724,66 @@ The average alone could still be partly chance, but the generator question faile
 <h3 id="war-story-39-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">39.6 Takeaway</h3>
 
 **When a search misses something you know is there, check every step that shortens the text.** A preview, a summary or a cut-off is a decision about what the next step can never find.
+
+---
+
+<h2 id="war-story-40" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">40. A long summary needs a search of its own</h2>
+
+**id:** SB-39  
+**creation:** 270102-132756  
+**last_updated:** 270102-132756  
+**concepts:** Retrieval, RAG, LLM Wiki  
+**technologies:** Python, OpenAI API  
+**keywords:** chunking, passage retrieval, context budget, long documents, hybrid search  
+**difficulty:** 5  
+**significance:** 9  
+**project_specific:** false  
+**source project:** second-brain
+
+<h3 id="war-story-40-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">40.1 Key Insight</h3>
+
+<strong style="background:#fff3e0;color:#212121;padding:2px 6px">A summary of a long document can itself become too long to read in one go. Then it should be searched in chunks, just like the document it came from, or facts that it holds may never reach the answer.</strong>
+
+<h3 id="war-story-40-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">40.2 The Problem</h3>
+
+The assistant was asked about the manuals of three refrigerators, for example **which one needs the strongest water pressure**. With plain RAG over the manuals, it scored **81**. With the AI-written wiki about the same manuals, it scored **49**, and sometimes said that a value was "not documented".
+
+<h3 id="war-story-40-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">40.3 Context</h3>
+
+On short reports, the wiki had been ahead. So the first suspicion was that **summarizing 20,000 words had thrown the details away**.
+
+But most of the missing values were there. The water pressure of all three refrigerators stood in the wiki, and so did KitchenAid's ten years of warranty on the cooling system, in line 506 of a page. It is like a good book without an index: the answer is inside, and the reader gives up in the second chapter.
+
+<h3 id="war-story-40-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">40.4 Root Cause</h3>
+
+The two sides of the [assistant](#about-project) were read differently. The manuals were cut into **chunks of about 2,000 characters**, and only the best ones were used. **The wiki was read as whole pages, from the top, until the context budget was full.**
+
+With reports of one page, that had never mattered. The wiki page about one manual, however, had grown to **4,694 words**, more than the whole budget. **Everything in its lower half was invisible**, however well it fitted the question.
+
+<h3 id="war-story-40-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">40.5 Resolution</h3>
+
+The wiki pages now go through the same steps as the documents. Each chunk also starts with the name of its page, because a passage about water pressure often does not say whose it is:
+
+**second-brain** · `evals/wiki_vs_search/search.py`
+
+```python
+self.rows = [
+    # without the name, a chunk of one manual looks like a chunk of any other
+    {"chunk_id": f"{key}#{i}", "text": f"From: {key.replace('-', ' ')}\n\n{piece}" if named else piece}
+    for key, text in documents.items()   # manuals or wiki pages, treated alike
+    for i, piece in enumerate(chunk_text_windows(text))
+]
+```
+
+**Checked** with the same wiki, the same ten questions and the same budget, three times each:
+
+<table><tr><th style="background:#1565c0;color:#ffffff"></th><th style="background:#1565c0;color:#ffffff">RAG on the manuals</th><th style="background:#1565c0;color:#ffffff">Wiki, whole pages</th><th style="background:#1565c0;color:#ffffff">Wiki in chunks</th></tr><tr><td style="background:#e3f2fd;color:#212121">Questions across several documents</td><td style="background:#fff3e0;color:#212121">83</td><td style="background:#ffebee;color:#212121">60</td><td style="background:#e8f5e9;color:#212121"><strong>92</strong></td></tr><tr><td style="background:#e3f2fd;color:#212121">Details, right of 12</td><td style="background:#fff3e0;color:#212121">11</td><td style="background:#ffebee;color:#212121">9</td><td style="background:#e8f5e9;color:#212121"><strong>12</strong></td></tr><tr><td style="background:#e3f2fd;color:#212121">Wrong statements</td><td style="background:#fff3e0;color:#212121">0</td><td style="background:#ffebee;color:#212121">12</td><td style="background:#e8f5e9;color:#212121">0</td></tr></table>
+
+Nothing in the wiki was rewritten. Ten questions are too few to call the wiki better than RAG, but enough to show that **the wiki had not been the weak part; the way it was read was**.
+
+<h3 id="war-story-40-sec-6" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">40.6 Takeaway</h3>
+
+**When a knowledge base gives a poor answer, first look whether the fact is in it.** If it is, improving the content will not help: the fault lies between the page and the reader.
 
 ---
 

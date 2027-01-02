@@ -981,6 +981,44 @@ One new festival build. **Prediction:** the summary of the minutes names Sunday,
 
 **Two changes for long documents, decided before the test:** (1) the reading budget is 2,500 tokens instead of 550, for all systems. 550 tokens hold a single chunk of a manual; 2,500 hold about five, and are still only 2 to 3% of all the text. (2) Every chunk starts with the name of its document, because a part of a manual often does not say which fridge it is about. Both are usual in RAG, and without them RAG would be handicapped.
 
+#### E29, results
+
+**Building:** all 7 files in about 33 minutes, 97 pages, at most 0.57 US dollars. Two to three minutes for a short file, 6.5 to 9 minutes for a user guide.
+
+| 10 questions, 2 tries, 2,500 tokens | RAG | Wiki | Two tails | Dial |
+|---|---|---|---|---|
+| Needs several documents | **81** | 49 | 58 | 57 |
+| Details, main fact right | **8 of 8** | 7 of 8 | 8 of 8 | 7 of 8 |
+
+**RAG wins clearly.** That was predicted for details, but not for the comparisons of the three models.
+
+**Root cause: the facts are in the wiki, but they are not read.** The water pressure of all three fridges, the ten years of KitchenAid, its Showroom mode and its first three batches of ice all stand in the wiki. But the page about a manual now has 3,300 to 4,700 words, and the test reads a page from the top until the budget is full. The KitchenAid warranty stands in line 506 of its page. RAG searches chunks; the wiki side searches whole pages. With short documents this never mattered.
+
+**An error in the questions:** the expected answer said that GE's cooling system has five years of warranty. In the manual, that holds only for GE Profile and GE Cafe models; ours has one year. The wiki had it right, and RAG was rewarded for the wrong answer. Corrected before E30, and for GE's first ice both wordings of the manual now count. So the table above is slightly unfair to the wiki.
+
+### E30: the wiki in chunks, and one index for both (written before the test)
+
+- **Wiki in chunks:** the same pages, cut and searched exactly like the documents, each chunk with the name of its page.
+- **One index:** chunks of the documents and of the wiki together. The search and the AI ranking choose. No score, no share and no condition: the simplest hybrid possible.
+
+Same wiki, corrected questions, 3 tries. **Prediction:** the wiki in chunks rises from about 50 to above 70 on the comparisons. One index does at least as well as RAG alone.
+
+#### E30, results
+
+| 10 questions, 3 tries, 2,500 tokens | RAG | Wiki, whole pages | **Wiki in chunks** | One index for both |
+|---|---|---|---|---|
+| Needs several documents | 83 | 60 | **92** | 87 |
+| The same, per try | 86, 78, 85 | 64, 52, 65 | 90, 96, 90 | 85, 85, 90 |
+| Details, main fact right | 11 of 12 | 9 of 12 | **12 of 12** | **12 of 12** |
+| Wrong statements | 0 | 12 | 0 | 0 |
+
+- **The wiki in chunks rose from 60 to 92**, more than predicted, and made no wrong statements. So the building was good, and the reading was the fault.
+- **Wiki in chunks against RAG: 92 and 83.** It was ahead in every try, but this is one wiki, six questions and one author. A lead, not a proof.
+- **One index for both: 87 and all details right**, at least as good as RAG, as predicted. It needs no score, no share and no condition. About two thirds of the chunks that it read came from the wiki.
+- **Question m1** stays hard for all: nobody reliably says that our GE has only one year on the cooling system.
+
+**Limits:** the chunked wiki was searched by the test's own search, the one RAG uses, and not by the app's search. So two things changed at once: the chunks and the search. Two expected answers were corrected after E29, for reasons that stand in the manual. The same agent wrote the questions and the software.
+
 ### Where things stand after E12 to E21
 
 | Exam, software frozen, three builds | Documents | RAG | Wiki | Difference (95%, questions and builds) |
