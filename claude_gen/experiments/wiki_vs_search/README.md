@@ -1055,6 +1055,47 @@ The columns E29, E30 and E31 show the big-picture score. In E29, two expected an
 
 **What follows:** read the wiki in chunks, always. Whether a router is worth it can only be seen with questions that are harder than these: at 90 of 100 there is little room left.
 
+### E32: one clean round with every system (written before the test)
+
+**Asked for by the user:** the table in E31 is hard to compare, because it puts together rounds with 2 and 3 tries. So now every system runs in the same round: same wiki, same 10 questions, **5 tries each**, 2,500 tokens to read. Within one try, all systems share the searches that they have in common.
+
+**All nine systems:** RAG alone; wiki, whole pages; wiki, app's top 20 pages in chunks; wiki in chunks; one index for both; two tails and the dial, each once with whole wiki pages and once with the wiki in chunks.
+
+**One simple measure:** the facts found, out of the facts expected, over all tries. Next to it: wrong statements, and answers that are complete (every fact, nothing wrong).
+
+**One question is graded more fairly than before:** n1 now has two facts, 63 ohm and 230 ohm, so half an answer counts as half. This was decided before the run.
+
+**Prediction:** whole pages are clearly last on the big picture. The five ways with the wiki in chunks stay within about 6 points of each other. RAG alone is a few points behind them on the big picture, and equal on details.
+
+#### E32, results
+
+**How to read it:** 9 systems, the same 10 questions, 5 tries each, so 50 answers per system. Big-picture questions: 6 questions with 19 facts, times 5 tries = 95 facts. Detail questions: 4 questions with 5 facts, times 5 tries = 25 facts. An answer is complete when it has every fact and nothing wrong.
+
+| System | What it searches | Big-picture questions: facts found | Detail questions: facts found | Complete answers | Wrong statements |
+|---|---|---|---|---|---|
+| **Wiki, app's top 20 pages in chunks** | wiki | **87 of 95 (92%)** | 25 of 25 (100%) | 42 of 50 | 0 |
+| Wiki in chunks | wiki | 84 of 95 (88%) | 24 of 25 (96%) | 37 of 50 | 2 |
+| Dial, wiki in chunks | files and wiki, by size of the question | 84 of 95 (88%) | 24 of 25 (96%) | 39 of 50 | 0 |
+| Two tails, wiki in chunks | files, wiki or both, by size of the question | 84 of 95 (88%) | 23 of 25 (92%) | 36 of 50 | 2 |
+| One index for both | files and wiki together | 83 of 95 (87%) | 25 of 25 (100%) | 39 of 50 | 1 |
+| RAG alone | original files | 76 of 95 (80%) | 23 of 25 (92%) | 35 of 50 | 0 |
+| Two tails, whole wiki pages | files, wiki or both, by size of the question | 53 of 95 (56%) | 22 of 25 (88%) | 30 of 50 | 30 |
+| Wiki, whole pages | wiki | 45 of 95 (47%) | 19 of 25 (76%) | 24 of 50 | 23 |
+| Dial, whole wiki pages | files and wiki, by size of the question | 40 of 95 (42%) | 22 of 25 (88%) | 23 of 50 | 31 |
+
+Raw answers: `evidence/E32-manuals-answers.jsonl`.
+
+**What it says:**
+
+1. **Whole pages are clearly the wrong way to read a wiki:** 42 to 56% against 87 to 92%, and almost all wrong statements (84 of 89).
+2. **The five ways with chunks are too close to rank:** 83 to 87 facts of 95. The app's own search is among the best, so nothing speaks for replacing it.
+3. **RAG alone is behind all five on the big picture**, by 7 to 11 facts of 95. It is the third run with the same wiki that points this way. But it is one wiki and six questions, the difference comes from four of them (m1, m3, m4, m6), and two of RAG's misses were graded strictly (it named each brand's rule, but not the sentence "all three").
+4. **The routers add nothing here.** With a good way of reading, the wiki alone answers the details as well as RAG does.
+
+**What every system missed, every time:** how to switch off the showroom mode on the GE (m3). It stands in one row of a table in the GE guide. RAG never found that row, and the wiki page only says "check showroom mode", without how. So the wiki lost the fact when it was written, and no way of reading can bring it back.
+
+**The prediction held:** whole pages last, chunks within 6 points, RAG a few points behind, no clear difference in details.
+
 ### Where things stand after E12 to E21
 
 | Exam, software frozen, three builds | Documents | RAG | Wiki | Difference (95%, questions and builds) |
