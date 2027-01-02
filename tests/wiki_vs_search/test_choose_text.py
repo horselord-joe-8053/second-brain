@@ -139,7 +139,6 @@ def test_the_page_about_everything_is_named_as_such_and_always_considered() -> N
     strong_search(Many(), "How often did it fail?", ai, combined=True)
     assert "(covers ALL 8 documents)" in ai.ordering
     assert "names nothing in particular" in ai.ordering
-    assert "one event, object or detail" in ai.ordering  # there the page about everything comes last
 
 
 def test_without_an_overview_the_rule_about_it_is_left_out() -> None:
@@ -152,3 +151,17 @@ def test_without_an_overview_the_rule_about_it_is_left_out() -> None:
 
     strong_search(Few(), "x", ai, combined=True)
     assert "names nothing in particular" not in ai.ordering
+
+
+def test_the_page_about_everything_is_left_out_for_a_detail() -> None:
+    ai = Asks()
+    hits = strong_search(Many(), "What was wrong with the life jacket?", ai, combined=True, detail=True)
+    assert not any(h.whole for h in hits)
+    assert "covers ALL" not in ai.ordering
+
+
+def test_the_prompt_has_no_rule_about_details_and_the_overview() -> None:
+    ai = Asks()
+    strong_search(Many(), "How often did a repair fail?", ai, combined=True)
+    assert "comes first" in ai.ordering
+    assert "comes last" not in ai.ordering

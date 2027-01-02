@@ -891,7 +891,7 @@ In the middle, two tails reads twice as much as the others. So RAG alone and the
 |---|---|---|---|---|---|
 | 81 | 85 | 85 | **90** | **96** | **97** |
 
-Two tails is ahead there, as the user expected. But RAG alone or the wiki alone with the same double space did as well or better. **So reading more may be what helps, and not the combination.** Question mark, as agreed: 19 tries are very few.
+Two tails is ahead there, as the user expected. But RAG alone or the wiki alone with the same double space did as well or better. **So reading more may be what helps, and not the combination.** Question mark, as agreed: 19 tries are very few. **The user also pointed out that the double space is not a fair match:** 1,100 tokens hold about half of all the text in a set of eight short documents, and more than that in the cottages. So 96 and 97 show what happens when nearly everything is read, and say little about searching.
 
 **RAG was handicapped, a little** (E26, same searches, three ways of ranking):
 
@@ -908,6 +908,22 @@ The prediction held: all details right, and about 5 points on the big picture. F
 1. **Two pages for one thing, and they contradict each other.** "Brightwave" says three late arrivals and seven hours. "Brightwave Audio" says two late arrivals. It is the same company. This costs f1 (70) and f5 (62).
 2. **A rule and the cases it applies to stand side by side, and nobody applies the rule.** One page has "€500 per started late hour" and "seven hours", but not 3,500 euros (f5). The fridges: the rule about the cooling test is there, but not in how many repairs it was broken (q06, 52).
 3. **The overview takes the first place for details.** In the worst try of all four weak details (f8, d3, d4, q20) it stood first and filled the space.
+
+### E27: three repairs, with as few conditions as possible (written before the test)
+
+**Rule from the user:** a repair must help in general. If it only helps in some situations, it needs an explicit condition, and many conditions are a sign of a wrong design.
+
+| Repair | General because | Rules in prompts |
+|---|---|---|
+| **1. One page per thing.** The AI that compares a short and a long name saw one line per name. In one festival wiki it joined "Brightwave" and "Brightwave Audio" in only 4 of 10 tries. Now it sees what up to five documents say around each name, and the majority of three requests decides. An older page under the short name becomes a pointer | It concerns the evidence for a decision, and no subject | none added |
+| **2. Apply rules to cases.** "500 euros per late hour" and "seven hours" stood on one page without the result | Contracts, tariffs, deadlines and internal rules exist in every company | one replaces the older rule about adding up |
+| **3. No overview for details.** The score of the question decides, before the ordering | The score already exists | one condition **removed** from the prompt, one in the code |
+
+**Checked before building:** with more evidence the names were joined in 49 of 50 tries on five wikis, before the vote of three.
+
+**The test:** one new build per document set, RAG with whole chunks, two tails and the dial, 3 tries. Practice documents.
+
+**Prediction:** one page per company in the festival. f5 (money to hold back) from 62 to above 85, f1 above 80. Wiki details at least 34 of 36. Nothing else falls by more than the noise of about 5 points on average. **Risk:** the wiki applies a rule where it does not fit. Every calculation in the new pages will be read.
 
 ### Where things stand after E12 to E21
 

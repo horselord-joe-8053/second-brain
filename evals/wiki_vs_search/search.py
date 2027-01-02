@@ -117,16 +117,26 @@ COMBINED = (
 )
 WHOLE = (
     "One text covers all documents. If the question names nothing in particular, it comes first, because a text "
-    "about one thing would pass off a part as the whole. If it asks about one event, object or detail, it comes last.\n"
+    "about one thing would pass off a part as the whole.\n"
 )
 
 
-def strong_search(side: Searcher, question: str, ai: Ai, *, combined: bool = False, passages: bool = True, whole_texts: bool = False) -> list[Hit]:
+def strong_search(
+    side: Searcher,
+    question: str,
+    ai: Ai,
+    *,
+    combined: bool = False,
+    passages: bool = True,
+    whole_texts: bool = False,
+    detail: bool = False,
+) -> list[Hit]:
     """Split the question, look, search again for what is missing, then reorder.
 
     With ``combined``, the ordering step also learns how many documents each text was made from.
     With ``passages``, it also sees the passage of each text that fits the question,
     and with ``whole_texts`` all of it, as is usual for the chunks of RAG.
+    For a ``detail`` the page about everything is left out: it only takes space there.
     """
     lists = [side.search(question)]
     for q in _queries(
@@ -147,6 +157,8 @@ def strong_search(side: Searcher, question: str, ai: Ai, *, combined: bool = Fal
         MORE_SEARCHES,
     ):
         lists.append(side.search(q))
+    if detail:
+        lists = [[h for h in hits if not h.whole] for hits in lists]
     found = {h.key: h for hits in lists for h in hits}
     merged = reciprocal_rank_fusion([[h.key for h in hits] for hits in lists])
     rows = [{"id": key, "text": found[key].text} for key, _ in merged]

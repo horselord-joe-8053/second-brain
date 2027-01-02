@@ -34,6 +34,11 @@ def how_big(question: str, ai: Ai) -> float:
     return median(numbers) if numbers else MIDDLE
 
 
+def is_detail(score: float) -> bool:
+    """A question that one or two documents can answer."""
+    return score <= ONLY_REPORTS
+
+
 def wiki_share(score: float) -> float:
     """Part of the space for the wiki. It slides, so a number that is off by one does little harm."""
     return LEAST + (1 - 2 * LEAST) * (score - 1) / 9
@@ -57,7 +62,7 @@ def fill_by_score(wiki: list[Hit], reports: list[Hit], limit: int, score: float)
 
 def fill_by_range(wiki: list[Hit], reports: list[Hit], limit: int, score: float) -> str:
     """Only the reports for a detail, only the wiki for the big picture, half each between."""
-    if score <= ONLY_REPORTS:
+    if is_detail(score):
         return fill_text(reports, limit)
     if score >= ONLY_WIKI:
         return fill_summaries_first(wiki, limit)
@@ -66,7 +71,7 @@ def fill_by_range(wiki: list[Hit], reports: list[Hit], limit: int, score: float)
 
 def fill_two_tails(wiki: list[Hit], reports: list[Hit], limit: int, score: float) -> str:
     """One side alone at both ends. Between them both sides in full, which is twice the text."""
-    if score <= ONLY_REPORTS:
+    if is_detail(score):
         return fill_text(reports, limit)
     if score >= ONLY_WIKI:
         return fill_summaries_first(wiki, limit)
