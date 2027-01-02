@@ -1017,6 +1017,8 @@ Same wiki, corrected questions, 3 tries. **Prediction:** the wiki in chunks rise
 - **One index for both: 87 and all details right**, at least as good as RAG, as predicted. It needs no score, no share and no condition. About two thirds of the chunks that it read came from the wiki.
 - **Question m1** stays hard for all: nobody reliably says that our GE has only one year on the cooling system.
 
+**Who did what:** which steps the app did, and which our test code did, is in [HOW_THE_APP_WAS_USED.md](HOW_THE_APP_WAS_USED.md).
+
 **Limits:** the chunked wiki was searched by the test's own search, the one RAG uses, and not by the app's search. So two things changed at once: the chunks and the search. Two expected answers were corrected after E29, for reasons that stand in the manual. The same agent wrote the questions and the software.
 
 ### Where things stand after E12 to E21
