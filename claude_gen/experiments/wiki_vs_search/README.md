@@ -823,6 +823,28 @@ The wiki is 38 points ahead of RAG here (95% +24 to +52, questions only). Two an
 
 **Prediction:** most questions stay within 2 points. Big picture averages above 7, details below 3. **Difficult will be questions that sound like a detail and need several reports**, such as "What did the generator cost us altogether?". If such questions get a low number, the number alone would send them to the wrong side.
 
+#### E23, result: yes, and steadier than feared
+
+180 numbers for 2 cents. Details got 1.8 on average and big-picture questions 7.9. In 31 of 36 questions the five numbers lie within 2 points, in 4 within 3.
+
+- **The expected difficulty did not appear:** "What did the generator cost us altogether?" got 8.6. The instruction says to judge by what the answer needs, and not by how the question sounds.
+- **One question is unstable:** "Does sour milk always point to the same defect?" got 5, 1, 8, 4, 7. So the hybrid asks three times and takes the middle.
+- Three big-picture questions got low numbers (f4 2.4, f5 3.6, q19 3.8). That is not clearly wrong: each needs only two or three documents.
+- **Limit:** the labels "big" and "detail" and the instruction come from the same agent, so they may agree too easily.
+
+### E24: the question shares the space (written before the test)
+
+Two versions, both with the number from E23:
+
+| Version | 1 to 3 | 4 to 7 | 8 to 10 |
+|---|---|---|---|
+| **By range**, the user's idea | only reports found by RAG | half each | only wiki |
+| **By score**, the agent's change | the wiki's share slides from 20% to 80%, and each side always keeps 20% | | |
+
+**The test:** the three wikis of E22, same questions, 550 tokens, 3 tries. RAG and the wiki alone are asked again in the same run, so that all four use the same search results. Practice documents, not an exam.
+
+**Prediction:** both reach 85 or more on big-picture questions (the fixed half: 79) and all details. By range is slightly better on the big picture, because 20% for reports costs the wiki one or two summaries. By score is safer where the number is wrong, such as f4 and f5.
+
 ### Where things stand after E12 to E21
 
 | Exam, software frozen, three builds | Documents | RAG | Wiki | Difference (95%, questions and builds) |
