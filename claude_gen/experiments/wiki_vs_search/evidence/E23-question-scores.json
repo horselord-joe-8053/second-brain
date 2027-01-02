@@ -1,0 +1,578 @@
+[
+ {
+  "set": "fridge-exam",
+  "key": "q04",
+  "kind": "big",
+  "question": "What do our stores believe is behind the breakdowns, and are they right?",
+  "scores": [
+   10.0,
+   9.0,
+   10.0,
+   9.0,
+   10.0
+  ],
+  "rag": 50.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "fridge-exam",
+  "key": "q06",
+  "kind": "big",
+  "question": "Which of our own rules exists only on paper, and what happens instead?",
+  "scores": [
+   8.0,
+   10.0,
+   9.0,
+   8.0,
+   10.0
+  ],
+  "rag": 66.66666666666667,
+  "wiki_c_s": 55.55555555555556,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "fridge-exam",
+  "key": "q07",
+  "kind": "big",
+  "question": "Which supplier hurts us the most with waiting times, and how badly?",
+  "scores": [
+   10.0,
+   10.0,
+   8.0,
+   10.0,
+   10.0
+  ],
+  "rag": 44.44444444444445,
+  "wiki_c_s": 88.88888888888889,
+  "hybrid_t": 77.77777777777777
+ },
+ {
+  "set": "fridge-exam",
+  "key": "q10",
+  "kind": "big",
+  "question": "Which model should we think about dropping because of its repair costs?",
+  "scores": [
+   8.0,
+   8.0,
+   8.0,
+   7.0,
+   9.0
+  ],
+  "rag": 55.55555555555556,
+  "wiki_c_s": 77.77777777777777,
+  "hybrid_t": 66.66666666666667
+ },
+ {
+  "set": "fridge-exam",
+  "key": "q14",
+  "kind": "big",
+  "question": "What do owners of the Tundra Mini typically complain about, and what does that cost us?",
+  "scores": [
+   9.0,
+   10.0,
+   8.0,
+   10.0,
+   9.0
+  ],
+  "rag": 30.555555555555557,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "fridge-exam",
+  "key": "q18",
+  "kind": "detail",
+  "question": "What was wrong with the units repaired for our Mill Lane store in Milbrook?",
+  "scores": [
+   3.0,
+   2.0,
+   3.0,
+   4.0,
+   4.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "fridge-exam",
+  "key": "q19",
+  "kind": "big",
+  "question": "What was wrong with the units repaired for our Bridge Street store in Port Linden?",
+  "scores": [
+   4.0,
+   4.0,
+   3.0,
+   5.0,
+   3.0
+  ],
+  "rag": 66.66666666666667,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "fridge-exam",
+  "key": "q20",
+  "kind": "detail",
+  "question": "What did the technician find on job 7649, and what did the visit cost?",
+  "scores": [
+   2.0,
+   4.0,
+   1.0,
+   3.0,
+   1.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "fridge-exam",
+  "key": "q22",
+  "kind": "detail",
+  "question": "What did the technician find on job 5868, and what did the visit cost?",
+  "scores": [
+   2.0,
+   4.0,
+   2.0,
+   2.0,
+   2.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "fridge-exam",
+  "key": "q23",
+  "kind": "detail",
+  "question": "What did the technician find on job 3719, and what did the visit cost?",
+  "scores": [
+   1.0,
+   4.0,
+   2.0,
+   2.0,
+   2.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "fridge-exam",
+  "key": "e1",
+  "kind": "big",
+  "question": "Does sour milk always point to the same defect?",
+  "scores": [
+   5.0,
+   1.0,
+   8.0,
+   4.0,
+   7.0
+  ],
+  "rag": 0.0,
+  "wiki_c_s": 88.88888888888889,
+  "hybrid_t": 83.33333333333333
+ },
+ {
+  "set": "fridge-exam",
+  "key": "e2",
+  "kind": "big",
+  "question": "How often did a repair fail, so that the customer had to contact us again?",
+  "scores": [
+   9.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "rag": 0.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 66.66666666666667
+ },
+ {
+  "set": "fridge-exam",
+  "key": "e3",
+  "kind": "big",
+  "question": "Why do deliveries to our warehouses arrive late, and is it always the fault of the supplier?",
+  "scores": [
+   9.0,
+   9.0,
+   8.0,
+   10.0,
+   9.0
+  ],
+  "rag": 50.0,
+  "wiki_c_s": 66.66666666666667,
+  "hybrid_t": 66.66666666666667
+ },
+ {
+  "set": "fridge-exam",
+  "key": "e4",
+  "kind": "big",
+  "question": "Which store sold the fridges that cost us the most to repair?",
+  "scores": [
+   9.0,
+   8.0,
+   8.0,
+   10.0,
+   9.0
+  ],
+  "rag": 0.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 33.333333333333336
+ },
+ {
+  "set": "cottages",
+  "key": "g1",
+  "kind": "big",
+  "question": "Which of our houses costs us the most in repairs?",
+  "scores": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "rag": 38.88888888888889,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 44.44444444444444
+ },
+ {
+  "set": "cottages",
+  "key": "g2",
+  "kind": "big",
+  "question": "How much money have we given back to guests altogether?",
+  "scores": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "rag": 0.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 83.33333333333333
+ },
+ {
+  "set": "cottages",
+  "key": "g3",
+  "kind": "big",
+  "question": "Which repairs did not last, and why?",
+  "scores": [
+   7.0,
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 83.33333333333333,
+  "hybrid_t": 83.33333333333333
+ },
+ {
+  "set": "cottages",
+  "key": "g4",
+  "kind": "big",
+  "question": "Our guests complained about bad cleaning at Heron House. Are our cleaners to blame?",
+  "scores": [
+   8.0,
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "cottages",
+  "key": "g5",
+  "kind": "big",
+  "question": "Why do guests keep running out of towels?",
+  "scores": [
+   8.0,
+   8.0,
+   8.0,
+   7.0,
+   8.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 66.66666666666667
+ },
+ {
+  "set": "cottages",
+  "key": "g6",
+  "kind": "big",
+  "question": "When guests complain that it is cold, is it always the same fault?",
+  "scores": [
+   9.0,
+   8.0,
+   8.0,
+   9.0,
+   8.0
+  ],
+  "rag": 83.33333333333333,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "cottages",
+  "key": "g7",
+  "kind": "big",
+  "question": "Which tradespeople did we pay the most?",
+  "scores": [
+   10.0,
+   8.0,
+   10.0,
+   8.0,
+   10.0
+  ],
+  "rag": 30.555555555555557,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "cottages",
+  "key": "g8",
+  "kind": "big",
+  "question": "How often did we need no outside tradespeople to solve a problem?",
+  "scores": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "rag": 16.666666666666668,
+  "wiki_c_s": 33.333333333333336,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "cottages",
+  "key": "d1",
+  "kind": "detail",
+  "question": "Why could the guests at Otter Lodge not get in?",
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "cottages",
+  "key": "d2",
+  "kind": "detail",
+  "question": "Why was the living room at Gull Cottage cold in June?",
+  "scores": [
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "cottages",
+  "key": "d3",
+  "kind": "detail",
+  "question": "What does the neighbour of Heron House want trimmed?",
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 66.66666666666667,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "cottages",
+  "key": "d4",
+  "kind": "detail",
+  "question": "What was wrong with one of the life jackets?",
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 66.66666666666667,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "festival",
+  "key": "f1",
+  "kind": "big",
+  "question": "What was the main reason why concerts started late?",
+  "scores": [
+   7.0,
+   5.0,
+   5.0,
+   6.0,
+   5.0
+  ],
+  "rag": 50.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 50.0
+ },
+ {
+  "set": "festival",
+  "key": "f2",
+  "kind": "big",
+  "question": "Who gave us a wrong explanation for a delay, and how do we know it was wrong?",
+  "scores": [
+   5.0,
+   6.0,
+   6.0,
+   6.0,
+   7.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "festival",
+  "key": "f3",
+  "kind": "big",
+  "question": "What did the generator cost us altogether?",
+  "scores": [
+   7.0,
+   10.0,
+   8.0,
+   8.0,
+   10.0
+  ],
+  "rag": 33.333333333333336,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "festival",
+  "key": "f4",
+  "kind": "big",
+  "question": "What did both visitors and volunteers suffer from?",
+  "scores": [
+   4.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 66.66666666666667
+ },
+ {
+  "set": "festival",
+  "key": "f5",
+  "kind": "big",
+  "question": "How much money can we hold back from a supplier, and until when must we say so?",
+  "scores": [
+   5.0,
+   2.0,
+   3.0,
+   3.0,
+   5.0
+  ],
+  "rag": 33.333333333333336,
+  "wiki_c_s": 66.66666666666667,
+  "hybrid_t": 38.88888888888889
+ },
+ {
+  "set": "festival",
+  "key": "f6",
+  "kind": "big",
+  "question": "Which stage had delays more often?",
+  "scores": [
+   9.0,
+   10.0,
+   10.0,
+   8.0,
+   10.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 77.77777777777777
+ },
+ {
+  "set": "festival",
+  "key": "f7",
+  "kind": "detail",
+  "question": "Why did the generator stop on Saturday?",
+  "scores": [
+   3.0,
+   1.0,
+   2.0,
+   1.0,
+   3.0
+  ],
+  "rag": 0.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "festival",
+  "key": "f8",
+  "kind": "detail",
+  "question": "How many visitors came to the harbour museum at night?",
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   2.0,
+   1.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 66.66666666666667,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "festival",
+  "key": "f9",
+  "kind": "detail",
+  "question": "Which invoice had been sent twice?",
+  "scores": [
+   2.0,
+   2.0,
+   3.0,
+   2.0,
+   2.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ },
+ {
+  "set": "festival",
+  "key": "f10",
+  "kind": "detail",
+  "question": "What fee was agreed with Brightwave Audio?",
+  "scores": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "rag": 100.0,
+  "wiki_c_s": 100.0,
+  "hybrid_t": 100.0
+ }
+]

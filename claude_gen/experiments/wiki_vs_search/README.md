@@ -874,6 +874,41 @@ In the middle, two tails reads twice as much as the others. So RAG alone and the
 
 **Prediction:** whole chunks bring all details to 36 of 36. On big-picture questions RAG gains little, under 5 points, because there the problem is that too few reports fit, and not their order. **If RAG gains 15 points or more there, the lead of the wiki in E16 to E22 was partly our own doing.**
 
+#### E24 to E26, results
+
+**Sharing the space by question** (practice documents, the three wikis of E22, average of 24 big-picture questions; main fact right for 36 details):
+
+| | RAG | Wiki | Half each in the middle (E24) | Share 20 to 80% (E24) | **Two tails** (E25) | **Dial** (E25) |
+|---|---|---|---|---|---|---|
+| Big picture | 53 | 87 | 81 | 79 | 79 | 85 |
+| Details | 33 and 34 | 30 and 31 | 33 | 36 | 34 | **36** |
+
+**No design is proven better than another.** At the two ends, two tails gives the AI exactly the same text as RAG alone or the wiki alone. In all 89 cases the text was identical, and still the average was 83 against 88, and 5 answers differed by 50 points or more. So differences of about 5 points between systems are noise.
+
+**The middle, where the two designs differ** (19 tries, 11 questions):
+
+| RAG | Wiki | Dial | Two tails | RAG with double space | Wiki with double space |
+|---|---|---|---|---|---|
+| 81 | 85 | 85 | **90** | **96** | **97** |
+
+Two tails is ahead there, as the user expected. But RAG alone or the wiki alone with the same double space did as well or better. **So reading more may be what helps, and not the combination.** Question mark, as agreed: 19 tries are very few.
+
+**RAG was handicapped, a little** (E26, same searches, three ways of ranking):
+
+| RAG alone | Preview | **Whole chunks** | No AI ranking |
+|---|---|---|---|
+| Big picture: fridges, cottages, festival | 44, 60, 74 | **49, 69, 76** | 43, 47, 31 |
+| Big picture, all 24 | 57 | **62** | 41 |
+| Details, main fact right | 34 of 36 | **36 of 36** | 36 of 36 |
+
+The prediction held: all details right, and about 5 points on the big picture. From now on RAG ranks whole chunks. The exams E16 to E21 used the weaker RAG, so **their leads are somewhat too large**. How much cannot be said without repeating them.
+
+**What the wiki still gets wrong** (E22, E24 and E25 together, nine tries per question):
+
+1. **Two pages for one thing, and they contradict each other.** "Brightwave" says three late arrivals and seven hours. "Brightwave Audio" says two late arrivals. It is the same company. This costs f1 (70) and f5 (62).
+2. **A rule and the cases it applies to stand side by side, and nobody applies the rule.** One page has "€500 per started late hour" and "seven hours", but not 3,500 euros (f5). The fridges: the rule about the cooling test is there, but not in how many repairs it was broken (q06, 52).
+3. **The overview takes the first place for details.** In the worst try of all four weak details (f8, d3, d4, q20) it stood first and filled the space.
+
 ### Where things stand after E12 to E21
 
 | Exam, software frozen, three builds | Documents | RAG | Wiki | Difference (95%, questions and builds) |
