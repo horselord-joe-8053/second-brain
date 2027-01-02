@@ -975,6 +975,10 @@ One new festival build. **Prediction:** the summary of the minutes names Sunday,
 
 **Prediction:** the building works. With long manuals, RAG wins the details, because a summary cannot hold 20,000 words. The wiki may win questions that compare the three models.
 
+**Questions of E29:** 6 that need several documents (m1 to m6) and 4 details (n1 to n4), in `evidence/exam-manuals/questions.json`. They were written from the original files while the wiki was being built, and **before** anyone looked at a page of it. Warning: the same agent wrote the questions and improved the wiki.
+
+**First attempt:** the repair guide failed. The analysis that comes before the pages was cut off at 5,760 tokens, and the app gave up. Now a cut-off analysis is repeated once with the room that page writing gets (16,384 tokens). The app also counts its tokens, so the cost of building is measured.
+
 ### Where things stand after E12 to E21
 
 | Exam, software frozen, three builds | Documents | RAG | Wiki | Difference (95%, questions and builds) |

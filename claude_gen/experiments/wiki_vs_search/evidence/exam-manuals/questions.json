@@ -1,0 +1,164 @@
+[
+ {
+  "key": "m1",
+  "kind": "big",
+  "question": "How long is the cooling system under warranty on each of our three fridges?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "KitchenAid: ten years on the sealed refrigeration system."
+   },
+   {
+    "key": "f1",
+    "statement": "GE: five years on the sealed refrigerating system."
+   },
+   {
+    "key": "f2",
+    "statement": "Samsung: five years on the sealed refrigeration system, and ten years for the part on the digital inverter compressor."
+   }
+  ]
+ },
+ {
+  "key": "m2",
+  "kind": "big",
+  "question": "Which of our fridges needs the strongest water pressure, and what does each one need?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "KitchenAid needs the highest minimum: 35 psi (35 to 120 psi)."
+   },
+   {
+    "key": "f1",
+    "statement": "GE: 25 to 120 psi."
+   },
+   {
+    "key": "f2",
+    "statement": "Samsung: 20 to 125 psi."
+   }
+  ]
+ },
+ {
+  "key": "m3",
+  "kind": "big",
+  "question": "A new fridge has light but does not cool. Which setting for shops could be on, and how do we switch it off on each model?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "A mode for display in shops: Showroom mode, or Cooling Off (Shop) mode on the Samsung."
+   },
+   {
+    "key": "f1",
+    "statement": "KitchenAid: press and hold LIGHT and LOCK together for 3 seconds."
+   },
+   {
+    "key": "f2",
+    "statement": "Samsung: press and hold Fridge, Freezer and Door Alarm for 5 seconds."
+   },
+   {
+    "key": "f3",
+    "statement": "GE: unplug the refrigerator and plug it back in."
+   }
+  ]
+ },
+ {
+  "key": "m4",
+  "kind": "big",
+  "question": "What should customers do with the first ice from a new fridge, for each brand?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "All three say that the first ice should be thrown away."
+   },
+   {
+    "key": "f1",
+    "statement": "KitchenAid: the first three batches."
+   },
+   {
+    "key": "f2",
+    "statement": "Samsung: the first 1 or 2 buckets."
+   },
+   {
+    "key": "f3",
+    "statement": "GE: the first few batches."
+   }
+  ]
+ },
+ {
+  "key": "m5",
+  "kind": "big",
+  "question": "What do owners praise and complain about with our Samsung and KitchenAid models?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "Owners of both praise the roomy or flexible storage space."
+   },
+   {
+    "key": "f1",
+    "statement": "Samsung: complaints about the ice maker and insufficient cooling."
+   },
+   {
+    "key": "f2",
+    "statement": "KitchenAid: complaints about at least one of these: interior lights, ice maker, water delivery, noise, doors, repeated repairs."
+   }
+  ]
+ },
+ {
+  "key": "m6",
+  "kind": "big",
+  "question": "Will the smart features that the makers announced in 2026 come to the three fridges we sell?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "No. They belong to newer models, and none was announced for our three."
+   },
+   {
+    "key": "f1",
+    "statement": "Examples are KitchenAid's Intelligent Auto Fill, GE Profile's Kitchen Assistant or camera, and Samsung's Tizen or AI Vision update."
+   }
+  ]
+ },
+ {
+  "key": "n1",
+  "kind": "detail",
+  "question": "What resistance should the freezer defrost heater of the Samsung have when error 24 appears?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "63 ohm (230 ohm for the other input power), plus or minus 7%."
+   }
+  ]
+ },
+ {
+  "key": "n2",
+  "kind": "detail",
+  "question": "After how many minutes with an open door does the KitchenAid alarm sound?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "After 5 minutes."
+   }
+  ]
+ },
+ {
+  "key": "n3",
+  "kind": "detail",
+  "question": "Is the GE GNE27JYMFS still being made?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "No, it is no longer being manufactured."
+   }
+  ]
+ },
+ {
+  "key": "n4",
+  "kind": "detail",
+  "question": "Which boards should be replaced on the Samsung for error 41, once the cable is ruled out?",
+  "facts": [
+   {
+    "key": "f0",
+    "statement": "The main PCB and the panel PCB."
+   }
+  ]
+ }
+]
