@@ -955,6 +955,26 @@ No clear difference, and the prediction (repair 2 worse by 5 or more) is not con
 
 One new festival build. **Prediction:** the summary of the minutes names Sunday, the page of the sound company has three late arrivals, and f1 rises above 80. f5 rises too, but less surely, because nobody asks for the sum any more.
 
+#### E28, results
+
+| Festival, one build, three tries | RAG | Wiki | Two tails | Dial |
+|---|---|---|---|---|
+| Big picture | 68 | 68 | 79 | 68 |
+| Details, main fact right | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 |
+
+- **The day rule works here:** the summary of the minutes names Sunday, and the page of the sound company says "late on three days". f1 rose from 50 to 83, as predicted. One build is not proof.
+- **f5 did not rise clearly** (44): the page about the deduction does not know the late hours, and nobody does the sum.
+- **f3 fell from 100 to 11**, which was not predicted. The log says "fuel for the generator" without the model's name. The 260 euros stand on the page of the stage and not on the page of the generator, so the wiki says 1,540 instead of 1,800.
+- **On the festival the wiki has no lead over RAG in this build** (68 and 68). These are the mixed documents. The wiki's answers depend strongly on what one build happens to put on which page.
+
+### E29: real manuals of one company (written before the test)
+
+**Why now:** the user finds the sets so far too short, and their mixed documents too unlike a specialized company. So the 7 files of `brain/retail-md/raw` are used: 3 user guides, 1 repair guide, 3 news articles, about 64,000 words. They are copied into a new test vault. The older wiki in `brain/retail-md` stays as it is, and is not used, because it was built before the improvements.
+
+**First only the building:** how long does each file take, and is its content in the wiki? Long files do not get the page length rule (it applies only to sources that fit on one page), so they use the older instructions.
+
+**Prediction:** the building works. With long manuals, RAG wins the details, because a summary cannot hold 20,000 words. The wiki may win questions that compare the three models.
+
 ### Where things stand after E12 to E21
 
 | Exam, software frozen, three builds | Documents | RAG | Wiki | Difference (95%, questions and builds) |
