@@ -78,3 +78,16 @@ def test_ordering_can_see_whole_texts() -> None:
 
     strong_search(Side(), "Who reported the missing life jacket?", Ai(), whole_texts=True)
     assert LONG in asked[-1]
+
+
+def test_every_chunk_can_name_its_document(tmp_path) -> None:
+    """A part of a manual often does not say which product it is about."""
+    from evals.wiki_vs_search.search import RawSearch, pretend_embed
+
+    texts = {"ge-user-guide": "Press the pad. " * 300, "other-guide": "Turn the knob. " * 300}
+    plain = RawSearch(texts, pretend_embed, tmp_path / "plain")
+    named = RawSearch(texts, pretend_embed, tmp_path / "named", named=True)
+    assert len(named.rows) == len(plain.rows) > 2
+    assert all(r["text"].startswith("From: ge user guide\n\nPress") for r in named.rows if r["chunk_id"].startswith("ge"))
+    assert not any("From:" in r["text"] for r in plain.rows)
+    assert named.search("ge user guide")[0].key.startswith("ge-user-guide#")

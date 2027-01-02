@@ -979,6 +979,8 @@ One new festival build. **Prediction:** the summary of the minutes names Sunday,
 
 **First attempt:** the repair guide failed. The analysis that comes before the pages was cut off at 5,760 tokens, and the app gave up. Now a cut-off analysis is repeated once with the room that page writing gets (16,384 tokens). The app also counts its tokens, so the cost of building is measured.
 
+**Two changes for long documents, decided before the test:** (1) the reading budget is 2,500 tokens instead of 550, for all systems. 550 tokens hold a single chunk of a manual; 2,500 hold about five, and are still only 2 to 3% of all the text. (2) Every chunk starts with the name of its document, because a part of a manual often does not say which fridge it is about. Both are usual in RAG, and without them RAG would be handicapped.
+
 ### Where things stand after E12 to E21
 
 | Exam, software frozen, three builds | Documents | RAG | Wiki | Difference (95%, questions and builds) |

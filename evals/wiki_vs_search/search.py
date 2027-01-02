@@ -65,11 +65,14 @@ def pretend_embed(texts: list[str]) -> list[list[float]]:
 class RawSearch:
     """Search by meaning and by words over the raw documents, merged."""
 
-    def __init__(self, documents: dict[str, str], embed: Embed, folder: Path) -> None:
-        """Split the documents and build both indexes in ``folder``."""
+    def __init__(self, documents: dict[str, str], embed: Embed, folder: Path, *, named: bool = False) -> None:
+        """Split the documents and build both indexes in ``folder``.
+
+        With ``named``, every chunk starts with the name of its document, as is usual for long ones.
+        """
         self.embed = embed
         self.rows = [
-            {"chunk_id": f"{key}#{i}", "text": piece}
+            {"chunk_id": f"{key}#{i}", "text": f"From: {key.replace('-', ' ')}\n\n{piece}" if named else piece}
             for key, text in documents.items()
             for i, piece in enumerate(chunk_text_windows(text))
         ]
