@@ -62,6 +62,11 @@ For "wiki in chunks" and "one index for both", our code read the wiki's Markdown
 
 **Now proven for these questions (E31, asked for by the user):** the app's search picked its 20 best pages, and only those were read in chunks. The big-picture score rose from 60 to 88, as good as with our own search (92 and 86). So the app's search finds the right pages. The reading was the fault.
 
+## Where the two searches come from
+
+- **The app's search** with RRF was written by the original author of LLM Wiki, and added on 25 April 2026 (commit `3948169`). No commit in the fork's history shows a change to that file by us.
+- **Our search** (RRF, BM25 with Tantivy, ranking by an AI) was built in Second Brain in October 2026 for the repair tickets and the manuals. The test code uses those parts again.
+
 ## What was not tested
 
 - **The app's own chat box.** It has its own prompts and its own way of choosing pages. We do not know how it would do on these ten questions.
