@@ -344,6 +344,7 @@ This order replaces going straight to phase 5. Phases 5 to 9 stay below as the l
   - [ ] 2f-3. Write questions with several parts, and see whether the simple version fails on them
   - [ ] 2f-4. Only if it does: split the question, score each part, answer dependent parts in order
 - [ ] **Step 3b.** Search the wiki in chunks, like the documents, and use one index for both as the standard hybrid (E30). First repeat it on the three small sets, then decide whether the score of the question is still needed
+- [x] **Step 3b-1.** Is the app's search or our reading at fault? The reading (E31). Both routers repeated with the wiki in chunks: 93 and 90, not distinguishable from the wiki alone
 - [ ] **Step 3c.** Two more builds of the manuals and more questions, written by someone who does not know the wiki
 - [x] **Step 3.** Done (E29, E30). The 7 long files of `brain/retail-md/raw` (4 manuals, 3 news articles, about 64,000 words) in a new vault under `runs/`. Chosen by the user on 2 January 2027: the short sets are too short, and their mixed documents do not resemble one specialized company. No new documents, no PDFs. First the repair guide alone, to measure the time
 - [ ] **Step 4.** Hundreds of documents, then the final proof on unseen ones (phases 5 to 9), only if the small steps support it

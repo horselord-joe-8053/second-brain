@@ -1021,6 +1021,40 @@ Same wiki, corrected questions, 3 tries. **Prediction:** the wiki in chunks rise
 
 **Limits:** the chunked wiki was searched by the test's own search, the one RAG uses, and not by the app's search. So two things changed at once: the chunks and the search. Two expected answers were corrected after E29, for reasons that stand in the manual. The same agent wrote the questions and the software.
 
+### E31: the app's search with chunks, and the two routers again (written before the test)
+
+**Asked for by the user:** in E30 two things changed at once, the search and the reading. So now the app's own search picks its 20 best pages, only those are cut into chunks, and everything after that is as in "wiki in chunks". In the same run, two tails and the dial get the wiki in chunks. Same wiki, same ten questions, 3 tries.
+
+**Prediction:** the app's search with chunks reaches at least 85 on the big picture, close to our own search (92). Then the reading was the fault, and not the app's search. Below 75, the app's search would be a real part of it. Two tails and the dial rise from 58 and 57 to above 80.
+
+#### E31, results, and everything measured on the real manuals
+
+All rounds used the same wiki, the same 7 files and the same 10 questions (6 big-picture, 4 details), with 2,500 tokens to read.
+
+| System | Router | What is searched | Who searches | How it is read | E29 (2 tries) | E30 (3 tries) | E31 (3 tries) | Details right |
+|---|---|---|---|---|---|---|---|---|
+| RAG alone | no | original files | our code | chunks | 81 | 83 | | 19 of 20 |
+| Wiki, whole pages | no | wiki pages | **the app** | pages from the top | 49 | 60 | | 16 of 20 |
+| **Wiki, app's top 20 pages in chunks** | no | wiki pages | **the app** | chunks | | | **88** | 12 of 12 |
+| **Wiki in chunks** | no | wiki pages | our code | chunks | | 92 | 86 | 24 of 24 |
+| One index for both | no | files and wiki | our code | chunks | | 87 | | 12 of 12 |
+| Two tails, whole pages | **yes** | files or wiki, or both | our code and the app | files in chunks, wiki from the top | 58 | | | 8 of 8 |
+| Dial, whole pages | **yes** | files and wiki | our code and the app | files in chunks, wiki from the top | 57 | | | 7 of 8 |
+| **Two tails, wiki in chunks** | **yes** | files or wiki, or both | our code | chunks | | | **93** | 10 of 12 |
+| **Dial, wiki in chunks** | **yes** | files and wiki | our code | chunks | | | **90** | 12 of 12 |
+
+The columns E29, E30 and E31 show the big-picture score. In E29, two expected answers were still wrong, so it cannot be compared exactly with the other two.
+
+**What it says:**
+
+1. **The reading was the fault, not the app's search.** With the same search of the app, reading chunks instead of whole pages brings 88 instead of 60. The app's search (88) and ours (92 and 86, together 89) are equally good here. The prediction held.
+2. **Both routers recovered**, from 58 and 57 to 93 and 90, as predicted.
+3. **The five ways that read the wiki in chunks cannot be told apart.** They score 86 to 93, and the very same system scored 92 and 86 in two rounds. In 14 of 18 big-picture tries, two tails read exactly the same text as the wiki alone, so its 93 against 86 is mostly chance.
+4. **RAG alone is a little behind**, 83 against 86 to 93. It was not run again in E31. That is a hint, not a proof.
+5. **No real difference in details.** The three misses of RAG and two tails were the answer "63 ohm, plus or minus 7%" without the second value, 230 ohm, for the other voltage. They were graded as wrong, but are half right.
+
+**What follows:** read the wiki in chunks, always. Whether a router is worth it can only be seen with questions that are harder than these: at 90 of 100 there is little room left.
+
 ### Where things stand after E12 to E21
 
 | Exam, software frozen, three builds | Documents | RAG | Wiki | Difference (95%, questions and builds) |

@@ -1,10 +1,10 @@
-# How the LLM Wiki app was used in the test of the real manuals (E29, E30)
+# How the LLM Wiki app was used in the test of the real manuals (E29 to E31)
 
 Asked for by the user on 2 January 2027. Everything here was read from the code, not from memory.
 
 ## The short answer
 
-**The app wrote the wiki in every test. Its search was used for only one of the four results in round 2. Its chat box was never used.** All ranking, reading and answering was done by our own test code, outside the app.
+**The app wrote the wiki in every test. Its search was used for only one of the four results in round 2, and for one more in round 3 (E31). Its chat box was never used.** All ranking, reading and answering was done by our own test code, outside the app.
 
 | Step | RAG alone | Wiki, whole pages | Wiki in chunks | One index for both |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@ Asked for by the user on 2 January 2027. Everything here was read from the code,
 | **Big picture (6 questions)** | 83 | 60 | **92** | 87 |
 | **Details right (4 questions, 3 tries)** | 11 of 12 | 9 of 12 | **12 of 12** | **12 of 12** |
 
-Two tails and the dial ran only in round 1 (E29). Their wiki part was "whole pages", so they used the app's search for it, and our search for the documents.
+Two tails and the dial ran only in round 1 (E29). Their wiki part was "whole pages", so they used the app's search for it, and our search for the documents. In E31 they ran again with the wiki in chunks, and with our search for both. The full table of all rounds is in the [notebook](README.md), chapter E31.
 
 ## The AI calls for one question
 
@@ -60,12 +60,11 @@ For "wiki in chunks" and "one index for both", our code read the wiki's Markdown
 
 **Our reading is the most visible fault, not the app's search.** For KitchenAid's warranty, the fact stood in line 506 of a page with 4,694 words. Our code read pages from the top until the budget was full.
 
-**Not proven:** between "whole pages" and "wiki in chunks", the search and the reading changed at the same time. So the test does not say how much is the app's search and how much is our reading. To separate them: keep the app's search, but read only the fitting chunks of the pages that it returns.
+**Now proven for these questions (E31, asked for by the user):** the app's search picked its 20 best pages, and only those were read in chunks. The big-picture score rose from 60 to 88, as good as with our own search (92 and 86). So the app's search finds the right pages. The reading was the fault.
 
 ## What was not tested
 
 - **The app's own chat box.** It has its own prompts and its own way of choosing pages. We do not know how it would do on these ten questions.
-- **Two tails and the dial with the wiki in chunks.**
 
 ## Where it is in the code
 
