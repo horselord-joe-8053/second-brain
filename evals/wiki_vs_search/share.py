@@ -62,3 +62,22 @@ def fill_by_range(wiki: list[Hit], reports: list[Hit], limit: int, score: float)
     if score >= ONLY_WIKI:
         return fill_summaries_first(wiki, limit)
     return _both(wiki, reports, limit, 0.5)
+
+
+def fill_two_tails(wiki: list[Hit], reports: list[Hit], limit: int, score: float) -> str:
+    """One side alone at both ends. Between them both sides in full, which is twice the text."""
+    if score <= ONLY_REPORTS:
+        return fill_text(reports, limit)
+    if score >= ONLY_WIKI:
+        return fill_summaries_first(wiki, limit)
+    return f"Wiki pages:\n\n{fill_summaries_first(wiki, limit).rstrip()}\n\nReports:\n\n{fill_text(reports, limit)}"
+
+
+def fill_dial(wiki: list[Hit], reports: list[Hit], limit: int, score: float) -> str:
+    """1 is only reports, 2 leaves about 10% to the wiki, and so on up to 10, only wiki."""
+    share = (score - 1) / 9
+    if share <= 0:
+        return fill_text(reports, limit)
+    if share >= 1:
+        return fill_summaries_first(wiki, limit)
+    return _both(wiki, reports, limit, share)

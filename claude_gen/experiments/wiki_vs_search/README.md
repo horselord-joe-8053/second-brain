@@ -845,6 +845,21 @@ Two versions, both with the number from E23:
 
 **Prediction:** both reach 85 or more on big-picture questions (the fixed half: 79) and all details. By range is slightly better on the big picture, because 20% for reports costs the wiki one or two summaries. By score is safer where the number is wrong, such as f4 and f5.
 
+### E25: two tails or a dial (written before the test, while E24 was running)
+
+**Why:** in E24 the agent had built the middle range as half the space for each side. The user meant something else: in the middle **both methods run in full**. The user's reason: with a divided space neither method can have its full effect, which is a half measure for both.
+
+| | 1 | 2 | 3 | 4 to 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|
+| **Two tails** | RAG | RAG | RAG | **both, each with the full 550 tokens** | wiki | wiki | wiki |
+| **Dial**, share of the wiki | 0% | 11% | 22% | 33% to 67% | 78% | 89% | 100% |
+
+In the middle, two tails reads twice as much as the others. So RAG alone and the wiki alone also get 1,100 tokens on the middle questions. Otherwise a gain could come from reading more, and not from combining.
+
+**Prediction:** two tails is the best hybrid, close to the wiki alone on big-picture questions and with all details right. In the middle it beats RAG with 1,100 tokens, but perhaps not the wiki with 1,100. The dial comes second.
+
+**Question mark, asked for by the user:** few questions fall into the middle, perhaps six. Whatever comes out there is a hint and not a result.
+
 ### Where things stand after E12 to E21
 
 | Exam, software frozen, three builds | Documents | RAG | Wiki | Difference (95%, questions and builds) |

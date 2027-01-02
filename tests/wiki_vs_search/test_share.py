@@ -3,7 +3,7 @@
 import pytest
 
 from evals.wiki_vs_search.search import Hit
-from evals.wiki_vs_search.share import LEAST, fill_by_range, fill_by_score, how_big, wiki_share
+from evals.wiki_vs_search.share import LEAST, fill_by_range, fill_by_score, fill_dial, fill_two_tails, how_big, wiki_share
 
 WIKI = [Hit("w", "WIKI " * 2000, documents=3)]
 REPORTS = [Hit("r", "REPORT " * 2000)]
@@ -59,3 +59,20 @@ def test_ranges_use_one_side_at_the_ends_and_both_between(score: float, wiki: bo
     text = fill_by_range(WIKI, REPORTS, 550, score)
     assert ("WIKI" in text, "REPORT" in text) == (wiki, reports)
     assert len(text) <= 550 * 4
+
+
+@pytest.mark.parametrize(
+    ("score", "wiki", "reports", "times"), [(1, False, True, 1), (3, False, True, 1), (4, True, True, 2), (7, True, True, 2), (8, True, False, 1)]
+)
+def test_two_tails_give_both_sides_their_full_space_in_the_middle(score: float, wiki: bool, reports: bool, times: int) -> None:
+    text = fill_two_tails(WIKI, REPORTS, 550, score)
+    assert ("WIKI" in text, "REPORT" in text) == (wiki, reports)
+    assert 550 * 4 * times * 0.95 < len(text) <= 550 * 4 * times + 40
+
+
+@pytest.mark.parametrize(("score", "low", "high"), [(1, 0, 0), (2, 0.08, 0.13), (5.5, 0.45, 0.52), (9, 0.85, 0.92), (10, 1, 1)])
+def test_the_dial_goes_from_one_side_to_the_other(score: float, low: float, high: float) -> None:
+    text = fill_dial(WIKI, REPORTS, 550, score)
+    assert len(text) <= 550 * 4
+    wiki, reports = len("WIKI ") * text.count("WIKI"), len("REPORT ") * text.count("REPORT")
+    assert low <= wiki / (wiki + reports) <= high

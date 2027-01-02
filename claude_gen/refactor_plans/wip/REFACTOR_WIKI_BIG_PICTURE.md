@@ -335,7 +335,7 @@ This order replaces going straight to phase 5. Phases 5 to 9 stay below as the l
 - [x] **Step 2i.** Order by the best matching passage, for both sides. Wiki +7 (0 to +16), RAG +6, details of the cottages 6 to 10 of 12 (E22)
 - [ ] **Step 2j.** A new exam with unseen documents for the improved software, frozen, three builds
 - [ ] **Step 2f.** The question decides how the hybrid shares its space. Design and reasons: "How the hybrid chooses" below
-  - [ ] 2f-1. Test the score alone: is it stable, and does it point to the side that answered better? (E23, a few cents)
+  - [x] 2f-1. Test the score alone: is it stable, and does it point to the side that answered better? (E23, a few cents)
   - [ ] 2f-2. Build it for whole questions, test-first, and compare it with the fixed half-and-half hybrid and with each side alone
   - [ ] 2f-3. Write questions with several parts, and see whether the simple version fails on them
   - [ ] 2f-4. Only if it does: split the question, score each part, answer dependent parts in order
@@ -358,6 +358,13 @@ After each step: result into the notebook, then decide with the user.
 | **Score the whole question, even when it is split later** | Parts asked together explain each other. Scored alone, they lose that | user |
 | **Dependent parts are answered in order, and the last step sees the full question** | "Which store cost us the most, and what broke in its last repair?" The second part cannot be searched before the store is known. A number for the whole question alone does not solve this | agent |
 | **Test the number before building on it** | An AI may say 4 once and 7 the next time. That costs cents to find out and would spoil everything built on it | agent |
+
+**Changed by the user after the first results (same day):** dividing the space is a half measure, because neither method can then have its full effect. Two designs are compared:
+
+1. **Two tails:** 1 to 3 only RAG, 8 to 10 only the wiki. Between them both run in full and the last step reads both. It costs more, but only for the questions in the middle.
+2. **Dial:** the number sets the share, 1 only RAG, 2 about 10% wiki, 9 about 10% RAG, 10 only the wiki.
+
+The user expects the first to be better and wants a question mark behind any result from such a small sample. The decision above that "each side always keeps a little" therefore no longer holds at 1 and 10.
 
 **Not decided:** what happens with a question that needs neither side, and whether the number may look at the first search results.
 
