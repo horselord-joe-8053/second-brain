@@ -1096,6 +1096,49 @@ Raw answers: `evidence/E32-manuals-answers.jsonl`.
 
 **The prediction held:** whole pages last, chunks within 6 points, RAG a few points behind, no clear difference in details.
 
+### E33: what each system costs, in time and in money (written before the full run)
+
+**Asked for by the user.** In E32 the systems shared their searches, so only the total was known. Now every system answers every question on its own, with only the steps that it needs: same 9 systems, 10 questions, 5 tries each. Measured per answer: seconds, US dollars and AI requests. Not counted: the judge, which exists only for the test, and the time that one answer waits for another one's search. The routers look on one side only when they will read only one side.
+
+**Prediction, after a trial with two questions:** every system without a router takes 10 to 20 seconds and about 0.3 cents per question. Two tails and the dial take about 1.5 times as long and as much, when they search both sides. Facts found stay close to E32, which makes this a second check of it.
+
+#### E33, results, together with E32
+
+**How to read it:** the facts come from both runs, E32 and E33, so 10 tries per question and 100 answers per system: 190 facts for the big-picture questions, 50 for the details. Time and money come from E33 and are averages per question, over all 10 questions.
+
+| System | Big-picture questions: facts found | Detail questions: facts found | Complete answers | Wrong statements | Seconds per question | US cents per question | AI requests per question |
+|---|---|---|---|---|---|---|---|
+| **Wiki, app's top 20 pages in chunks** | **170 of 190 (89%)** | 49 of 50 | **81 of 100** | 2 | 15.3 | 0.33 | 4 |
+| Two tails, wiki in chunks | 170 of 190 (89%) | 46 of 50 | 73 of 100 | 6 | 17.8 | 0.40 | 7 or 10 |
+| **Wiki in chunks** | 169 of 190 (89%) | 49 of 50 | 75 of 100 | 5 | **12.3** | 0.32 | 4 |
+| Dial, wiki in chunks | 166 of 190 (87%) | 49 of 50 | 77 of 100 | 1 | 23.0 | 0.54 | 7 or 10 |
+| One index for both | 163 of 190 (86%) | 50 of 50 | 74 of 100 | 4 | 12.5 | 0.33 | 4 |
+| RAG alone | 156 of 190 (82%) | 45 of 50 | 69 of 100 | 3 | 12.5 | 0.35 | 4 |
+| Two tails, whole wiki pages | 106 of 190 (56%) | 45 of 50 | 59 of 100 | 56 | 20.1 | 0.37 | 7 or 10 |
+| Wiki, whole pages | 86 of 190 (45%) | 34 of 50 | 46 of 100 | 50 | 18.4 | 0.25 | 7 |
+| Dial, whole wiki pages | 85 of 190 (45%) | 44 of 50 | 44 of 100 | 51 | 24.2 | 0.44 | 7 or 10 |
+
+Each search also needs one very cheap embedding request, about 9 per question. They are in the time and the money, but not in the last column. When the app searches, it makes that request itself, so it is missing from the money: far below a hundredth of a cent.
+
+**Paid once, before the first question:**
+
+| | Time | Money |
+|---|---|---|
+| The app writes the wiki from the 7 files | about 33 minutes | 0.64 dollars |
+| Index for RAG, 7 files | 2 to 6 seconds | 0.2 cents |
+| Index for the chunks of the wiki | 2 to 5 seconds | 0.1 cents |
+
+**What it says:**
+
+1. **A wiki question costs the same as a RAG question**, in time and in money. The difference is the building: 0.64 dollars, as much as about 190 questions.
+2. **The routers cost more and find no more.** Two tails takes about 1.4 times as long as the wiki alone, the dial almost twice. Three requests that rate the question add about 5 seconds before any search.
+3. **The app's own search takes about 3 seconds longer per question than ours.** The app ran as an unfinished developer build, which is slower than a normal one. How much of the 3 seconds that explains was not measured.
+4. **RAG's distance became smaller.** In E33 alone, it found 80 of 95, the same as one index for both, and 2 to 6 facts less than the other four ways with chunks. Over both runs it is 7 to 14 facts of 190 behind. The direction is the same in both runs, but the lead is modest.
+
+**A disturbance, and what was done:** after about 200 answers, macOS began to index files and to make a backup, and searches became up to 6 times slower. The run was stopped. All answers from number 191 on were put aside, whatever their result, and repeated when the computer was calm. They are kept in `evidence/E33-first-part-with-slow-answers.jsonl`. Searches took 0.31 seconds each before, and 0.29 after.
+
+**The prediction:** right about the systems without a router (12 to 18 seconds, 0.25 to 0.35 cents). Too low for the dial, which takes 1.9 times as long as the wiki alone, not 1.5.
+
 ### Where things stand after E12 to E21
 
 | Exam, software frozen, three builds | Documents | RAG | Wiki | Difference (95%, questions and builds) |
